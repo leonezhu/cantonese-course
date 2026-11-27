@@ -5,594 +5,627 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>第3課 閒話潮流服飾 — 粵語速成 中級</title>
 <style>
-*{ margin:0;padding:0;box-sizing:border-box; }
-body{ font-family:"Noto Serif TC","Source Han Serif TC","PMingLiu",serif;background:#fdfdfd;color:#333;line-height:1.8; }
-.container{ max-width:800px;margin:0 auto;padding:20px; }
-h1{ font-size:1.8em;text-align:center;margin:30px 0 10px; }
-.subtitle{ text-align:center;color:#888;margin-bottom:30px;font-size:0.9em; }
-.section{ margin:40px 0; }
-.section-title{ font-size:1.4em;border-bottom:2px solid #ddd;padding-bottom:8px;margin-bottom:20px; }
-.dialogue-block{ margin:20px 0;padding:15px;background:#fafafa;border-radius:8px; }
-.speaker{ font-weight:bold;color:#c0392b;margin-bottom:8px;font-size:1.1em; }
-.line{ display:flex;gap:20px;margin:8px 0;flex-wrap:wrap; }
-.pinyin{ flex:1;min-width:250px;color:#666;font-size:0.95em; }
-.cantonese{ flex:1;min-width:250px;font-size:1.1em; }
-.mandarin{ flex:1;min-width:250px;color:#888;font-size:0.95em; }
-.audio-bar{ margin:15px 0;display:flex;align-items:center;gap:10px; }
-.audio-bar label{ font-weight:bold;color:#555;white-space:nowrap; }
-.audio-bar audio{ flex:1;height:40px; }
-.vocab-table{ width:100%;border-collapse:collapse; }
-.vocab-table th{ background:#eee;padding:10px;text-align:left;font-weight:bold; }
-.vocab-table td{ padding:8px 10px;border-bottom:1px solid #eee; }
-.vocab-table tr:hover{ background:#f9f9f9; }
-.word{ font-size:1.1em;font-weight:bold;color:#2c3e50; }
-.jyutping{ color:#888;font-size:0.9em; }
-.meaning{ color:#555; }
-.nav{ position:sticky;top:0;background:#fff;border-bottom:1px solid #eee;padding:10px 0;z-index:100; }
-.nav a{ margin-right:15px;text-decoration:none;color:#666;font-size:0.9em; }
-.nav a:hover{ color:#c0392b; }
+:root{ --fs-xs:.8125rem; --fs-sm:.875rem; --fs-md:.9375rem; --fs-base:1rem; --fs-body:1.0625rem; --fs-lg:1.25rem; --fs-xl:1.5rem; --fs-2xl:2rem;
+  --ink:#2a2a2a; --ink-2:#5a5a5a; --ink-3:#8c8c8c; --paper:#fdfcfa; --panel:#f5f4f0; --line:#e4e2dc; --line-2:#c9c7c0;
+  --accent:#b23b2e; --accent-soft:#f8ebe8; --nav-h:2.85rem; }
+*{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{ margin:0; font-family:"Noto Serif TC","Source Han Serif TC","PMingLiu","Songti TC",serif; font-size:var(--fs-body); line-height:1.7; color:var(--ink); background:var(--paper); overflow-wrap:break-word; }
+.container{ max-width:50rem; margin:0 auto; padding:0 1.25rem 3rem; }
+h1{ font-size:var(--fs-2xl); font-weight:700; line-height:1.3; text-align:center; margin:2.5rem 0 .5rem; text-wrap:balance; }
+.subtitle{ margin:0 0 2rem; text-align:center; font-size:var(--fs-sm); color:var(--ink-3); }
+.nav{ position:sticky; top:0; z-index:100; display:flex; flex-wrap:wrap; gap:.25rem 1.5rem; margin:0 -1.25rem 1rem; padding:.65rem 1.25rem; background:rgba(253,252,250,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); font-size:var(--fs-sm); }
+.nav a{ color:var(--ink-2); text-decoration:none; }
+.nav a:hover{ color:var(--accent); }
+.section{ margin:3rem 0; scroll-margin-top:calc(var(--nav-h) + 1rem); }
+.section-title{ margin:0 0 .75rem; padding-bottom:.5rem; font-size:var(--fs-xl); font-weight:600; line-height:1.3; border-bottom:2px solid var(--line-2); text-wrap:balance; }
+h3{ margin:1.75rem 0 .5rem; font-size:var(--fs-base); font-weight:600; line-height:1.4; color:var(--ink-2); }
 
-#global-stop{ position:fixed;bottom:20px;right:20px;background:#c0392b;color:#fff;border:none;border-radius:50%;width:50px;height:50px;font-size:1.5em;cursor:pointer;z-index:9999;box-shadow:0 2px 10px rgba(0,0,0,0.3);display:none;align-items:center;justify-content:center; }
-#global-stop:hover{ background:#e74c3c; }
-footer{ text-align:center;margin-top:60px;padding:20px;color:#aaa;font-size:0.8em; }
-.phonetic-table td{ padding:6px 10px;border-bottom:1px solid #eee; }
-.phonetic-table td:first-child{ font-weight:bold; }
+audio[data-section]{ display:none; }
+
+.dialogue{ display:grid; gap:.875rem; }
+.line-block{ margin:0; padding:.8rem 1rem .9rem 1.1rem; background:var(--panel); border-inline-start:3px solid transparent; border-radius:0 .5rem .5rem 0; transition:background-color .2s, border-color .2s; }
+.line-block.active{ background:var(--accent-soft); border-inline-start-color:var(--accent); }
+.line-head{ margin-bottom:.1rem; }
+.speaker{ font-size:var(--fs-base); font-weight:600; color:var(--accent); }
+.playable{ cursor:pointer; }
+.line-block:focus-visible, tr[data-audio]:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+.cn{ margin:0; font-size:var(--fs-lg); line-height:1.75; }
+.cn ruby{ ruby-position:over; ruby-align:center; margin-inline:.04em; }
+.cn rt{ font-size:.58em; font-family:inherit; font-weight:400; line-height:1.3; letter-spacing:0; color:var(--ink-2); }
+.md{ margin:.2rem 0 0; font-size:var(--fs-md); line-height:1.65; color:var(--ink-2); text-wrap:pretty; }
+.notes p{ margin:.5rem 0; }
+
+.table-wrap{ max-width:100%; margin:0 0 1.5rem; border:1px solid var(--line); border-radius:.375rem; container-type:inline-size; }
+table{ width:100%; border-collapse:separate; border-spacing:0; font-size:var(--fs-md); }
+th, td{ padding:.45rem .8rem; line-height:1.5rem; text-align:start; vertical-align:top; border-bottom:1px solid var(--line); }
+thead th{ position:sticky; top:var(--nav-h); z-index:1; background:var(--panel); color:var(--ink-2); font-size:var(--fs-sm); font-weight:600; white-space:nowrap; border-bottom:1px solid var(--line-2); }
+tbody th{ font-size:var(--fs-base); font-weight:600; color:var(--ink); white-space:nowrap; }
+tbody tr:last-child > *{ border-bottom:0; }
+tbody tr:nth-child(even){ background:rgba(0,0,0,.02); }
+tbody tr:hover{ background:var(--accent-soft); }
+tbody tr.active{ background:var(--accent-soft); box-shadow:inset 3px 0 0 var(--accent); }
+tbody th.active, tbody td.active{ background:var(--accent-soft); }
+.jyutping{ color:var(--ink-2); font-size:var(--fs-sm); }
+.meaning{ color:var(--ink-2); }
+.tbl-2 col:nth-child(1){ width:40%; } .tbl-2 col:nth-child(2){ width:60%; }
+.tbl-3 col:nth-child(1){ width:30%; } .tbl-3 col:nth-child(2){ width:32%; } .tbl-3 col:nth-child(3){ width:38%; }
+.tbl-4 col:nth-child(1){ width:14%; } .tbl-4 col:nth-child(2){ width:30%; } .tbl-4 col:nth-child(3){ width:26%; } .tbl-4 col:nth-child(4){ width:30%; }
+@container (width < 30rem){
+  thead{ display:none; }
+  table, tbody, tr, th, td{ display:block; }
+  tr{ padding:.5rem .8rem; border-bottom:1px solid var(--line); }
+  tbody tr:last-child{ border-bottom:0; }
+  th, td{ padding:.1rem 0; border:0; }
+  tbody th{ font-size:var(--fs-body); white-space:normal; }
+  td.jyutping, td.meaning{ display:flex; gap:.6rem; }
+  td.jyutping::before, td.meaning::before{ content:var(--label, ""); flex:none; min-width:2.6rem; padding-top:.25rem; font-size:var(--fs-xs); font-weight:600; color:var(--ink-3); }
+  td:empty{ display:none; }
+}
+
+#global-stop{ position:fixed; right:1.25rem; bottom:1.25rem; display:none; align-items:center; justify-content:center; min-width:3rem; min-height:3rem; aspect-ratio:1; padding:0; border:0; border-radius:50%; background:var(--accent); color:#fff; font-size:1.25rem; line-height:1; cursor:pointer; z-index:9999; box-shadow:0 .25rem .75rem rgba(0,0,0,.25); }
+#global-stop:hover{ background:#9a3025; }
+footer{ margin-top:4rem; padding:1.25rem 0; text-align:center; font-size:var(--fs-xs); color:var(--ink-3); }
 </style>
 </head>
 <body>
 <div class="container">
 <h1>第3課 閒話潮流服飾</h1>
 <p class="subtitle">粵語速成 中級教材</p>
-<div class="nav">
+<nav class="nav" aria-label="課文章節">
   <a href="../index.html">目錄</a>
   <a href="#lesson">課文</a>
   <a href="#vocab">生詞</a>
   <a href="#difficult">難讀字詞</a>
   <a href="#extra">附加詞彙</a>
   <a href="#phonetic">語音練習</a>
+</nav>
+<section class="section" id="lesson">
+  <h2 class="section-title" id="lesson-title">1 課文</h2>
+  <audio data-section="lesson" preload="none" src="../audio/Lesson03_1.mp3"></audio>
+<div class="dialogue">
+  <article class="line-block" data-audio="lesson" data-start="10.40" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>好多<rt>hóudō</rt></ruby><ruby>人嚟<rt>yàhnlàih</rt></ruby><ruby>到<rt>dou</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby>，<ruby>都<rt>dōu</rt></ruby><ruby>覺得<rt>gokdāk</rt></ruby><ruby>香港人<rt>hēunggóngyàhn</rt></ruby><ruby>着衫<rt>jeuhksāam</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>靚<rt>leng</rt></ruby>；<ruby>特別<rt>dahkbiht</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>商業<rt>sēungyihp</rt></ruby><ruby>區同<rt>kēuitùhng</rt></ruby><ruby>遊客<rt>yàuhhaak</rt></ruby><ruby>區<rt>kēui</rt></ruby>，<ruby>多數<rt>dōsou</rt></ruby><ruby>人<rt>yàhn</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>執得<rt>jāpdāk</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>正<rt>jing</rt></ruby>。</p>
+    <p class="md" lang="zh">很多人来到香港，都觉得香港人穿衣很漂亮；特别是在商业区和游客区，大多数人都打扮得很齐整。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="20.84" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>梗係<rt>gánghaih</rt></ruby><ruby>啦<rt>lā</rt></ruby>，<ruby>俗語話<rt>juhkyúhwah</rt></ruby>「<ruby>先敬羅衣後敬人<rt>sīnginglòhyīhauhgingyàhn</rt></ruby>」<ruby>吖<rt>ā</rt></ruby><ruby>嘛<rt>ma</rt></ruby>。</p>
+    <p class="md" lang="zh">当然啦，俗语说“先敬罗衣后敬人”嘛。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="25.80" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>喺<rt>hái</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby>，<ruby>如果<rt>yùhgwó</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>着得<rt>jeuhkdāk</rt></ruby><ruby>唔好<rt>mhóu</rt></ruby>，<ruby>入<rt>yahp</rt></ruby><ruby>到<rt>dou</rt></ruby><ruby>高級<rt>gōukāp</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>酒樓<rt>jáulàuh</rt></ruby><ruby>或者<rt>waahkjé</rt></ruby><ruby>餐廳<rt>chāantēng</rt></ruby>，<ruby>啲<rt>dī</rt></ruby><ruby>夥記<rt>fógei</rt></ruby><ruby>對<rt>deui</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>招呼<rt>jīufū</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>會<rt>wuih</rt></ruby><ruby>冇<rt>móuh</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>好<rt>hóu</rt></ruby>。</p>
+    <p class="md" lang="zh">在香港，如果你穿得不好，走进高级的酒楼或餐厅，伙计对你的态度就会没那么好。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="34.89" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>嗱<rt>nàh</rt></ruby>，<ruby>你<rt>néih</rt></ruby><ruby>話<rt>wah</rt></ruby><ruby>唔<rt>m</rt></ruby><ruby>着得<rt>jeuhkdāk</rt></ruby><ruby>整齊<rt>jíngchàih</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>點得<rt>dímdāk</rt></ruby><ruby>呢<rt>nē</rt></ruby>？</p>
+    <p class="md" lang="zh">喏，你说不穿得整齐一点怎么行呢？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="38.87" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>不過<rt>bātgwo</rt></ruby>，<ruby>唔係<rt>mhaih</rt></ruby><ruby>個個<rt>gogo</rt></ruby><ruby>香港人<rt>hēunggóngyàhn</rt></ruby><ruby>對衣着<rt>deuiyījeuhk</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>講究<rt>gónggau</rt></ruby><ruby>㗎<rt>ga</rt></ruby>。</p>
+    <p class="md" lang="zh">不过，也不是每个香港人对穿着都这么讲究。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="43.69" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>有啲<rt>yáuhdī</rt></ruby><ruby>人<rt>yàhn</rt></ruby><ruby>買<rt>máaih</rt></ruby><ruby>衫<rt>sāam</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>買<rt>máaih</rt></ruby><ruby>外國<rt>ngoihgwok</rt></ruby><ruby>名牌<rt>mìhngpàaih</rt></ruby><ruby>貨<rt>fo</rt></ruby>，<ruby>但係<rt>daahnhaih</rt></ruby><ruby>有啲<rt>yáuhdī</rt></ruby><ruby>人<rt>yàhn</rt></ruby><ruby>啱啱<rt>ngāamngāam</rt></ruby><ruby>相反<rt>sēungfáan</rt></ruby>，<ruby>佢<rt>kéuih</rt></ruby><ruby>哋<rt>deih</rt></ruby><ruby>鍾意<rt>jūngyi</rt></ruby><ruby>去<rt>heui</rt></ruby><ruby>街邊<rt>gāaibīn</rt></ruby><ruby>執平貨<rt>jāppìhngfo</rt></ruby>，<ruby>或者<rt>waahkjé</rt></ruby><ruby>季尾<rt>gwaiméih</rt></ruby><ruby>先<rt>sīn</rt></ruby><ruby>去<rt>heui</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>大<rt>daaih</rt></ruby><ruby>公司<rt>gūngsī</rt></ruby><ruby>買<rt>máaih</rt></ruby><ruby>減價<rt>gáamga</rt></ruby><ruby>貨<rt>fo</rt></ruby>。</p>
+    <p class="md" lang="zh">有些人买衣服一定要买外国名牌，但也有些人恰恰相反，他们喜欢在街边捡便宜货，或者等到季末才去大公司买减价货。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="58.19" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>香港<rt>hēunggóng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>製衣廠<rt>jaiyīchóng</rt></ruby><ruby>多數<rt>dōsou</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>已經<rt>yíhgīng</rt></ruby><ruby>搬去<rt>būnheui</rt></ruby><ruby>大陸<rt>daaihluhk</rt></ruby>，<ruby>但係<rt>daahnhaih</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>時裝<rt>sìhjōng</rt></ruby><ruby>設計<rt>chitgai</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>比<rt>béi</rt></ruby><ruby>以前<rt>yíhchìhn</rt></ruby><ruby>進步<rt>jeunbouh</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>好多<rt>hóudō</rt></ruby>，<ruby>有啲<rt>yáuhdī</rt></ruby><ruby>牌子<rt>pàaihjí</rt></ruby><ruby>甚至<rt>sahmji</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>海外<rt>hóingoih</rt></ruby><ruby>都好<rt>dōuhóu</rt></ruby><ruby>出名<rt>chēutméng</rt></ruby>；<ruby>而<rt>yìh</rt></ruby><ruby>做服裝<rt>jouhfuhkjōng</rt></ruby><ruby>生意<rt>sāangyi</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>香港人<rt>hēunggóngyàhn</rt></ruby><ruby>更加<rt>ganggā</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>數之不盡<rt>sóujībātjeuhn</rt></ruby>。</p>
+    <p class="md" lang="zh">香港的制衣厂大多已经搬到大陆去了，但香港的时装设计却比以前进步了很多，有些牌子甚至在海外也很有名；而做服装生意的香港人更是多得数不胜数。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="77.65" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>幾年前<rt>géinìhnchìhn</rt></ruby>，<ruby>呂安返<rt>léuihōnfáan</rt></ruby><ruby>東莞<rt>dūnggún</rt></ruby><ruby>開製衣廠<rt>hōijaiyīchóng</rt></ruby>。<ruby>雖然<rt>sēuiyìhn</rt></ruby><ruby>離<rt>lèih</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>唔係<rt>mhaih</rt></ruby><ruby>幾遠<rt>géiyúhn</rt></ruby>，<ruby>又<rt>yauh</rt></ruby><ruby>時時<rt>sìhsìh</rt></ruby><ruby>兩頭<rt>léuhngtàuh</rt></ruby><ruby>走<rt>jáu</rt></ruby>，<ruby>但係<rt>daahnhaih</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>總係<rt>júnghaih</rt></ruby><ruby>搵<rt>wán</rt></ruby><ruby>唔到<rt>mdou</rt></ruby><ruby>時間<rt>sìhgaan</rt></ruby><ruby>同班<rt>tùhngbāan</rt></ruby><ruby>老友記<rt>lóuhyáuhgei</rt></ruby><ruby>聚吓<rt>jeuihhá</rt></ruby>。<ruby>呢<rt>nē</rt></ruby><ruby>幾日<rt>géiyaht</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>趁住<rt>chanjyuh</rt></ruby><ruby>訂單<rt>dehngdāan</rt></ruby><ruby>唔係<rt>mhaih</rt></ruby><ruby>幾趕<rt>géigón</rt></ruby>，<ruby>約<rt>yeuk</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>幾個<rt>géigo</rt></ruby><ruby>傾得埋<rt>kīngdākmàaih</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>舊<rt>gauh</rt></ruby><ruby>同學<rt>tùhnghohk</rt></ruby><ruby>去<rt>heui</rt></ruby><ruby>半島<rt>bundóu</rt></ruby><ruby>酒店<rt>jáudim</rt></ruby><ruby>食<rt>sihk</rt></ruby><ruby>午餐<rt>ńghchāan</rt></ruby>。</p>
+    <p class="md" lang="zh">几年前，吕安回东莞开制衣厂。虽然离香港不是很远，又经常两头跑，但就是总找不到时间跟老朋友们聚一聚。这几天他趁着订单不是很急，约了几个聊得来的老同学去半岛酒店吃午餐。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="101.94" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>呂安<rt>léuihōn</rt></ruby><ruby>去到<rt>heuidou</rt></ruby><ruby>半島<rt>bundóu</rt></ruby><ruby>酒店<rt>jáudim</rt></ruby>，<ruby>侍應<rt>sihying</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>開門<rt>hōimùhn</rt></ruby>。<ruby>佢<rt>kéuih</rt></ruby><ruby>行入<rt>hàahngyahp</rt></ruby><ruby>餐廳<rt>chāantēng</rt></ruby>，<ruby>一眼<rt>yātngáahn</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>見到<rt>gindóu</rt></ruby><ruby>黃小薇<rt>wòhngsíumèih</rt></ruby>。</p>
+    <p class="md" lang="zh">吕安到了半岛酒店，侍应替他开门。他走进餐厅，一眼就看到了黄小薇。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="111.23" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>黃小薇同<rt>wòhngsíumèihtùhng</rt></ruby><ruby>以前<rt>yíhchìhn</rt></ruby><ruby>差唔多<rt>chāmdō</rt></ruby>，<ruby>冇<rt>móuh</rt></ruby><ruby>乜<rt>māt</rt></ruby><ruby>變樣<rt>binyeuhng</rt></ruby>，<ruby>仲係<rt>juhnghaih</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>樸素<rt>poksou</rt></ruby>，<ruby>短<rt>dýun</rt></ruby><ruby>頭髮<rt>tàuhfaat</rt></ruby><ruby>冇<rt>móuh</rt></ruby><ruby>染<rt>yíhm</rt></ruby><ruby>亦都<rt>yihkdōu</rt></ruby><ruby>冇<rt>móuh</rt></ruby><ruby>電<rt>dihn</rt></ruby>。</p>
+    <p class="md" lang="zh">黄小薇和以前差不多，没什么变化，还是那么朴素，短发没有染也没有烫。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="120.75" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>坐<rt>chóh</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>旁邊<rt>pòhngbīn</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>莊志明<rt>jōngjimìhng</rt></ruby>。<ruby>佢<rt>kéuih</rt></ruby><ruby>着住<rt>jeuhkjyuh</rt></ruby><ruby>套<rt>tou</rt></ruby><ruby>新款<rt>sānfún</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>衫<rt>sāam</rt></ruby>，<ruby>剪<rt>jín</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>最時<rt>jeuisìh</rt></ruby><ruby>髦嘅<rt>mòuhge</rt></ruby><ruby>髮型<rt>faatyìhng</rt></ruby>，<ruby>仲戴<rt>juhngdaai</rt></ruby><ruby>住<rt>jyuh</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>黑超<rt>hākchīu</rt></ruby>，<ruby>比<rt>béi</rt></ruby><ruby>以前<rt>yíhchìhn</rt></ruby><ruby>仲型仔<rt>juhngyìhngjái</rt></ruby>。</p>
+    <p class="md" lang="zh">坐在她旁边的是庄志明。他穿着一身新款的衣服，剪了个最时髦的发型，还戴着一副墨镜，比以前更帅了。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="132.83" tabindex="0">
+    <div class="line-head"><span class="speaker">莊志明</span></div>
+    <p class="cn"><ruby>喂<rt>wai</rt></ruby>，<ruby>阿安<rt>ōōn</rt></ruby>，<ruby>好耐<rt>hóunoih</rt></ruby><ruby>冇<rt>móuh</rt></ruby><ruby>見<rt>gin</rt></ruby>，<ruby>近來<rt>gahnlòih</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>嗎<rt>máh</rt></ruby>？</p>
+    <p class="md" lang="zh">喂，阿安，好久不见，最近好吗？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="137.54" tabindex="0">
+    <div class="line-head"><span class="speaker">呂安</span></div>
+    <p class="cn"><ruby>幾<rt>géi</rt></ruby><ruby>好<rt>hóu</rt></ruby>，<ruby>你哋<rt>néihdeih</rt></ruby><ruby>呢<rt>nē</rt></ruby>？<ruby>乜<rt>māt</rt></ruby><ruby>瑪麗<rt>máhlaih</rt></ruby><ruby>仲<rt>juhng</rt></ruby><ruby>未<rt>meih</rt></ruby><ruby>到<rt>dou</rt></ruby><ruby>㗎<rt>ga</rt></ruby>？</p>
+    <p class="md" lang="zh">挺好的，你们呢？怎么玛丽还没到？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="141.65" tabindex="0">
+    <div class="line-head"><span class="speaker">黃小薇</span></div>
+    <p class="cn"><ruby>梗係<rt>gánghaih</rt></ruby><ruby>執<rt>jāp</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>半日<rt>bunyaht</rt></ruby><ruby>先至<rt>sīnji</rt></ruby><ruby>出<rt>chēut</rt></ruby><ruby>門口<rt>mùhnháu</rt></ruby><ruby>嘅<rt>ge</rt></ruby>。</p>
+    <p class="md" lang="zh">肯定还在家打扮了半天才出门呢。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="145.46" tabindex="0">
+    <div class="line-head"><span class="speaker">呂安</span></div>
+    <p class="cn"><ruby>阿莊<rt>ōjōng</rt></ruby>，<ruby>我<rt>ngóh</rt></ruby><ruby>幾乎<rt>gēifùh</rt></ruby><ruby>唔<rt>m</rt></ruby><ruby>認得<rt>yihngdāk</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>添<rt>tīm</rt></ruby>，<ruby>乜<rt>māt</rt></ruby><ruby>而家<rt>yìhgā</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>靚仔<rt>lengjái</rt></ruby><ruby>呀<rt>ā</rt></ruby>？<ruby>拍拖<rt>paaktō</rt></ruby><ruby>未<rt>meih</rt></ruby><ruby>呀<rt>ā</rt></ruby>？</p>
+    <p class="md" lang="zh">阿庄，我几乎认不出你了，怎么现在这么帅？拍拖了没有？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="152.66" tabindex="0">
+    <div class="line-head"><span class="speaker">莊志明</span></div>
+    <p class="cn"><ruby>唔好<rt>mhóu</rt></ruby><ruby>講笑<rt>góngsiu</rt></ruby><ruby>呀<rt>ā</rt></ruby>，<ruby>呢個<rt>nēgo</rt></ruby><ruby>款式<rt>fúnsīk</rt></ruby><ruby>而家<rt>yìhgā</rt></ruby><ruby>興<rt>hīng</rt></ruby><ruby>呀<rt>ā</rt></ruby>！<ruby>你<rt>néih</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>整<rt>jíng</rt></ruby><ruby>返件<rt>fáangihn</rt></ruby><ruby>着下<rt>jeuhkhah</rt></ruby><ruby>吖<rt>ā</rt></ruby>，<ruby>咪<rt>mī</rt></ruby><ruby>成日<rt>sìhngyaht</rt></ruby><ruby>着<rt>jeuhk</rt></ruby><ruby>晒<rt>saai</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>老土<rt>lóuhtóu</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>衫<rt>sāam</rt></ruby><ruby>至得<rt>jidāk</rt></ruby><ruby>嘅<rt>ge</rt></ruby>。</p>
+    <p class="md" lang="zh">别开玩笑了，这个款式现在流行啊！你也弄一件穿穿，别整天穿那些老土的衣服才行。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="163.79" tabindex="0">
+    <div class="line-head"><span class="speaker">呂安</span></div>
+    <p class="cn"><ruby>我<rt>ngóh</rt></ruby><ruby>日日<rt>yahtyaht</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>廠<rt>chóng</rt></ruby><ruby>開工<rt>hōigūng</rt></ruby>，<ruby>唔使<rt>msái</rt></ruby><ruby>見客<rt>ginhaak</rt></ruby><ruby>嗰<rt>gó</rt></ruby><ruby>時<rt>sìh</rt></ruby><ruby>着衫<rt>jeuhksāam</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>隨便<rt>chèuihbihn</rt></ruby><ruby>嘅<rt>ge</rt></ruby>，<ruby>牛仔衫褲<rt>ngàuhjáisāamfu</rt></ruby><ruby>搞掂<rt>gáaudihm</rt></ruby>。</p>
+    <p class="md" lang="zh">我天天在厂里上班，不用见客的时候穿得很随便，牛仔衣裤就行了。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="172.64" tabindex="0">
+    <div class="line-head"><span class="speaker">莊志明</span></div>
+    <p class="cn"><ruby>咁<rt>gam</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>去<rt>heui</rt></ruby><ruby>美國<rt>méihgwok</rt></ruby><ruby>公幹<rt>gūnggon</rt></ruby><ruby>嗰<rt>gó</rt></ruby><ruby>陣時<rt>jahnsìh</rt></ruby><ruby>呢<rt>nē</rt></ruby>？</p>
+    <p class="md" lang="zh">那你去美国出差的时候呢？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="176.51" tabindex="0">
+    <div class="line-head"><span class="speaker">呂安</span></div>
+    <p class="cn"><ruby>啲<rt>dī</rt></ruby><ruby>外國人<rt>ngoihgwokyàhn</rt></ruby><ruby>呢<rt>nē</rt></ruby>，<ruby>着得<rt>jeuhkdāk</rt></ruby><ruby>靚<rt>leng</rt></ruby><ruby>靚<rt>leng</rt></ruby>、<ruby>整<rt>jíng</rt></ruby><ruby>整齊齊<rt>jíngchàihchàih</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>有<rt>yáuh</rt></ruby>，<ruby>着<rt>jeuhk</rt></ruby><ruby>到<rt>dou</rt></ruby><ruby>爛身爛世<rt>laahnsānlaahnsai</rt></ruby>、<ruby>污糟邋遢<rt>wūjōulaahttaat</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>有<rt>yáuh</rt></ruby>。<ruby>冇<rt>móuh</rt></ruby><ruby>人<rt>yàhn</rt></ruby><ruby>會<rt>wuih</rt></ruby><ruby>理<rt>léih</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>着<rt>jeuhk</rt></ruby><ruby>乜<rt>māt</rt></ruby>，<ruby>就算<rt>jauhsyun</rt></ruby><ruby>着得<rt>jeuhkdāk</rt></ruby><ruby>幾<rt>géi</rt></ruby><ruby>古怪<rt>gúgwaai</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>冇<rt>móuh</rt></ruby><ruby>所謂<rt>sówaih</rt></ruby>，<ruby>非常<rt>fēisèuhng</rt></ruby><ruby>自由<rt>jihyàuh</rt></ruby>。<ruby>係<rt>haih</rt></ruby><ruby>嘞<rt>lāak</rt></ruby>，<ruby>你哋<rt>néihdeih</rt></ruby><ruby>兩<rt>léuhng</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>有冇<rt>yáuhmóuh</rt></ruby><ruby>轉工<rt>jyungūng</rt></ruby><ruby>吖<rt>ā</rt></ruby><ruby>嘛<rt>ma</rt></ruby>？</p>
+    <p class="md" lang="zh">那些外国人，穿得漂漂亮亮、整整齐齐的有，穿得破破烂烂、脏兮兮的也有。没人会管你穿什么，就算穿得很古怪也无所谓，非常自由。对了，你们两个有没有换工作啊？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="197.07" tabindex="0">
+    <div class="line-head"><span class="speaker">黃小薇</span></div>
+    <p class="cn"><ruby>我<rt>ngóh</rt></ruby><ruby>仲係<rt>juhnghaih</rt></ruby><ruby>教緊書<rt>gaaugánsȳu</rt></ruby>。<ruby>阿莊<rt>ōjōng</rt></ruby><ruby>而家<rt>yìhgā</rt></ruby><ruby>做<rt>jouh</rt></ruby><ruby>時裝<rt>sìhjōng</rt></ruby><ruby>設計<rt>chitgai</rt></ruby>，<ruby>佢<rt>kéuih</rt></ruby><ruby>炒<rt>cháau</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>老細<rt>lóuhsai</rt></ruby><ruby>魷魚<rt>yàuhyùh</rt></ruby>，<ruby>準備<rt>jéunbeih</rt></ruby><ruby>自己<rt>jihgéi</rt></ruby><ruby>做<rt>jouh</rt></ruby><ruby>老細<rt>lóuhsai</rt></ruby><ruby>添<rt>tīm</rt></ruby><ruby>呀<rt>ā</rt></ruby>。<ruby>呢<rt>nē</rt></ruby><ruby>餐<rt>chāan</rt></ruby><ruby>唔使<rt>msái</rt></ruby><ruby>講<rt>góng</rt></ruby><ruby>都係<rt>dōuhaih</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>請<rt>chíng</rt></ruby><ruby>㗎<rt>ga</rt></ruby><ruby>啦<rt>lā</rt></ruby>。</p>
+    <p class="md" lang="zh">我还在教书。阿庄现在做时装设计，他把老板炒了，准备自己当老板呢。这顿饭不用说也是他请啦。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="209.40" tabindex="0">
+    <div class="line-head"><span class="speaker">呂安</span></div>
+    <p class="cn"><ruby>嘩<rt>wā</rt></ruby>！<ruby>小薇<rt>síumèih</rt></ruby>，<ruby>你<rt>néih</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>屈<rt>wāt</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>呀<rt>ā</rt></ruby>？<ruby>不如<rt>bātyùh</rt></ruby><ruby>仲係<rt>juhnghaih</rt></ruby><ruby>好似<rt>hóuchíh</rt></ruby><ruby>以前<rt>yíhchìhn</rt></ruby><ruby>噉<rt>gám</rt></ruby> AA <ruby>啦<rt>lā</rt></ruby>。</p>
+    <p class="md" lang="zh">哇！小薇，你这么让他吃亏啊？不如还是像以前那样AA吧。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="216.97" tabindex="0">
+    <div class="line-head"><span class="speaker">莊志明</span></div>
+    <p class="cn"><ruby>莊志明<rt>jōngjimìhng</rt></ruby><ruby>拍<rt>paak</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>呂安<rt>léuihōn</rt></ruby><ruby>膊頭<rt>boktàuh</rt></ruby><ruby>話<rt>wah</rt></ruby>：<ruby>冇<rt>móuh</rt></ruby><ruby>所謂<rt>sówaih</rt></ruby>，<ruby>一於<rt>yātyū</rt></ruby><ruby>噉<rt>gám</rt></ruby><ruby>話啦<rt>wahlā</rt></ruby>！<ruby>呂安<rt>léuihōn</rt></ruby>，<ruby>今日<rt>gāmyaht</rt></ruby><ruby>我<rt>ngóh</rt></ruby><ruby>請<rt>chíng</rt></ruby>，<ruby>第日<rt>daihyaht</rt></ruby><ruby>去到<rt>heuidou</rt></ruby><ruby>東莞<rt>dūnggún</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>請<rt>chíng</rt></ruby>。<ruby>係<rt>haih</rt></ruby><ruby>呀<rt>ā</rt></ruby>，<ruby>我<rt>ngóh</rt></ruby><ruby>計劃<rt>gaiwaahk</rt></ruby><ruby>開<rt>hōi</rt></ruby><ruby>一間<rt>yāthàahn</rt></ruby><ruby>時裝<rt>sìhjōng</rt></ruby><ruby>店<rt>dim</rt></ruby>，<ruby>專賣皮草同皮具<rt>jȳunmaaihpèihchóutùhngpèihgeuih</rt></ruby>，<ruby>仲會<rt>juhngwuih</rt></ruby><ruby>賣<rt>maaih</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>女人<rt>néuihyán</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>飾物<rt>sīkmaht</rt></ruby>。<ruby>可惜<rt>hósīk</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>趕住<rt>gónjyuh</rt></ruby><ruby>返<rt>fáan</rt></ruby><ruby>大陸<rt>daaihluhk</rt></ruby>。<ruby>如果<rt>yùhgwó</rt></ruby><ruby>唔係<rt>mhaih</rt></ruby>，<ruby>開幕<rt>hōimohk</rt></ruby><ruby>嗰<rt>gó</rt></ruby><ruby>日<rt>yaht</rt></ruby>，<ruby>請<rt>chíng</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>嚟<rt>làih</rt></ruby><ruby>參觀<rt>chāamgūn</rt></ruby><ruby>吓<rt>há</rt></ruby>，<ruby>捧吓場<rt>púngháchèuhng</rt></ruby><ruby>吖<rt>ā</rt></ruby><ruby>嘛<rt>ma</rt></ruby>。</p>
+    <p class="md" lang="zh">庄志明拍了拍吕安的肩膀说：无所谓，就这么说定了！吕安，今天我请，改天到了东莞就你请。对了，我正计划开一家时装店，专卖皮草和皮具，还会卖一些女士饰品。可惜你急着回大陆，不然开幕那天请你来参观捧场。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="245.44" tabindex="0">
+    <div class="line-head"><span class="speaker">黃小薇</span></div>
+    <p class="cn"><ruby>你哋<rt>néihdeih</rt></ruby><ruby>睇<rt>tái</rt></ruby>，<ruby>瑪麗<rt>máhlaih</rt></ruby><ruby>嚟<rt>làih</rt></ruby><ruby>喇<rt>la</rt></ruby>。</p>
+    <p class="md" lang="zh">你们看，玛丽来了。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="248.93" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>呂安<rt>léuihōn</rt></ruby><ruby>跟住<rt>gānjyuh</rt></ruby><ruby>望<rt>mohng</rt></ruby><ruby>過去<rt>gwoheui</rt></ruby>，<ruby>見到<rt>gindóu</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>打扮得<rt>dábaahndāk</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>高貴<rt>gōugwai</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>女人<rt>néuihyán</rt></ruby><ruby>行緊嚟<rt>hohnggánlàih</rt></ruby>。<ruby>佢<rt>kéuih</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>衫<rt>sāam</rt></ruby>、<ruby>裙<rt>kwàhn</rt></ruby>、<ruby>頸巾<rt>génggān</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>款式<rt>fúnsīk</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>顏色<rt>ngàahnsīk</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>配搭得<rt>puidaapdāk</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>靚<rt>leng</rt></ruby>。<ruby>手袋<rt>sáudoih</rt></ruby><ruby>同皮鞋<rt>tùhngpèihhàaih</rt></ruby><ruby>亦都<rt>yihkdōu</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>相襯<rt>sēungchan</rt></ruby>，<ruby>頭髮<rt>tàuhfaat</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>梳得<rt>sōdāk</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>靚<rt>leng</rt></ruby>。<ruby>不過<rt>bātgwo</rt></ruby><ruby>呂安<rt>léuihōn</rt></ruby><ruby>覺得<rt>gokdāk</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>化<rt>fa</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>妝<rt>jōng</rt></ruby><ruby>就濃<rt>jauhnùhng</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>啲<rt>dī</rt></ruby>，<ruby>面<rt>mihn</rt></ruby><ruby>上便<rt>seuhngbihn</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>粉太厚<rt>fántaaiháuh</rt></ruby>。</p>
+    <p class="md" lang="zh">吕安顺着望过去，看到一位打扮得很高贵的女士正走过来。她的衣服、裙子、颈巾的款式和颜色都搭配得很漂亮，手袋和皮鞋也很相衬，头发也梳得很漂亮。不过吕安觉得她化的妆浓了一点，脸上的粉太厚。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="272.17" tabindex="0">
+    <div class="line-head"><span class="speaker">呂安</span></div>
+    <p class="cn"><ruby>瑪麗<rt>máhlaih</rt></ruby>，<ruby>好耐<rt>hóunoih</rt></ruby><ruby>冇<rt>móuh</rt></ruby><ruby>見<rt>gin</rt></ruby>！<ruby>乜<rt>māt</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>靚<rt>leng</rt></ruby><ruby>呀<rt>ā</rt></ruby>！</p>
+    <p class="md" lang="zh">玛丽，好久不见！怎么这么漂亮啊！</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="276.34" tabindex="0">
+    <div class="line-head"><span class="speaker">瑪麗</span></div>
+    <p class="cn"><ruby>幾<rt>géi</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>嗎<rt>máh</rt></ruby>，<ruby>呂安<rt>léuihōn</rt></ruby>？「<ruby>人靠衣裝<rt>yàhnkaauyījōng</rt></ruby>」<ruby>㗎<rt>ga</rt></ruby><ruby>嘛<rt>ma</rt></ruby>！<ruby>女人<rt>néuihyán</rt></ruby><ruby>唔<rt>m</rt></ruby><ruby>打扮吓<rt>dábaahnhá</rt></ruby><ruby>點得<rt>dímdāk</rt></ruby><ruby>㗎<rt>ga</rt></ruby>。</p>
+    <p class="md" lang="zh">还好吗，吕安？“人靠衣装”嘛！女人不打扮一下怎么行。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="283.47" tabindex="0">
+    <div class="line-head"><span class="speaker">莊志明</span></div>
+    <p class="cn"><ruby>嘩<rt>wā</rt></ruby>！<ruby>你<rt>néih</rt></ruby><ruby>呢<rt>nē</rt></ruby><ruby>套係<rt>touhaih</rt></ruby><ruby>名牌<rt>mìhngpàaih</rt></ruby><ruby>呀<rt>ā</rt></ruby><ruby>噃<rt>bo</rt></ruby>！</p>
+    <p class="md" lang="zh">哇！你这身是名牌啊！</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="288.91" tabindex="0">
+    <div class="line-head"><span class="speaker">黃小薇</span></div>
+    <p class="cn"><ruby>當然<rt>dōngyìhn</rt></ruby><ruby>啦<rt>lā</rt></ruby>！<ruby>瑪麗<rt>máhlaih</rt></ruby><ruby>着<rt>jeuhk</rt></ruby><ruby>開<rt>hōi</rt></ruby><ruby>都係<rt>dōuhaih</rt></ruby><ruby>外國<rt>ngoihgwok</rt></ruby><ruby>名牌<rt>mìhngpàaih</rt></ruby><ruby>貨<rt>fo</rt></ruby>，<ruby>行出<rt>hàahngchēut</rt></ruby><ruby>嚟<rt>làih</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>唔知<rt>mjī</rt></ruby><ruby>幾威<rt>géiwāi</rt></ruby>。</p>
+    <p class="md" lang="zh">当然啦！玛丽穿的一向都是外国名牌，走出来不知道多威风。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="296.56" tabindex="0">
+    <div class="line-head"><span class="speaker">瑪麗</span></div>
+    <p class="cn"><ruby>唔係<rt>mhaih</rt></ruby><ruby>噉<rt>gám</rt></ruby><ruby>講<rt>góng</rt></ruby>，<ruby>不過<rt>bātgwo</rt></ruby><ruby>我<rt>ngóh</rt></ruby><ruby>覺得<rt>gokdāk</rt></ruby><ruby>本地<rt>búndeih</rt></ruby><ruby>貨<rt>fo</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>質素<rt>jātsou</rt></ruby>，<ruby>始終<rt>chíjūng</rt></ruby><ruby>冇<rt>móuh</rt></ruby><ruby>人哋<rt>yàhndeih</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>好<rt>hóu</rt></ruby>。<ruby>一分錢<rt>yātfānchín</rt></ruby>，<ruby>一分貨<rt>yātfānfo</rt></ruby>，<ruby>外國<rt>ngoihgwok</rt></ruby><ruby>貨係<rt>fohaih</rt></ruby><ruby>物有所值<rt>mahtyáuhsójihk</rt></ruby><ruby>嘅<rt>ge</rt></ruby>。<ruby>仲有<rt>juhngyáuh</rt></ruby>，<ruby>着啲<rt>jeuhkdī</rt></ruby><ruby>平嘢<rt>pìhngyéh</rt></ruby><ruby>好容易<rt>hóuyùhngyih</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>人<rt>yàhn</rt></ruby><ruby>撞衫<rt>johngsāam</rt></ruby><ruby>㗎<rt>ga</rt></ruby>。</p>
+    <p class="md" lang="zh">不是这么说，不过我觉得本地货的质量，始终没有人家的好。一分钱一分货，外国货是物有所值的。还有，穿些便宜货很容易跟别人撞衫。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="315.85" tabindex="0">
+    <div class="line-head"><span class="speaker">呂安</span></div>
+    <p class="cn"><ruby>其實<rt>kèihsaht</rt></ruby><ruby>好多<rt>hóudō</rt></ruby><ruby>外國<rt>ngoihgwok</rt></ruby><ruby>名牌<rt>mìhngpàaih</rt></ruby>，<ruby>唔係<rt>mhaih</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>中國<rt>jūnggwok</rt></ruby><ruby>製造<rt>jaijouh</rt></ruby><ruby>嘅<rt>ge</rt></ruby>？<ruby>東莞<rt>dūnggún</rt></ruby><ruby>大把<rt>daaihbá</rt></ruby><ruby>呢啲<rt>nēdī</rt></ruby><ruby>幫<rt>bōng</rt></ruby><ruby>出便<rt>chēutbihn</rt></ruby><ruby>加工服裝<rt>gāgūngfuhkjōng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>廠<rt>chóng</rt></ruby>。</p>
+    <p class="md" lang="zh">其实很多外国名牌，不都是在中国制造的吗？东莞多的是这类替外面加工服装的厂。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="326.04" tabindex="0">
+    <div class="line-head"><span class="speaker">莊志明</span></div>
+    <p class="cn"><ruby>下<rt>hah</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>禮拜<rt>láihbaai</rt></ruby><ruby>有<rt>yáuh</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>時裝<rt>sìhjōng</rt></ruby><ruby>表演<rt>bíuyín</rt></ruby>，<ruby>你哋<rt>néihdeih</rt></ruby><ruby>想<rt>séung</rt></ruby><ruby>唔想<rt>mséung</rt></ruby><ruby>去<rt>heui</rt></ruby><ruby>睇<rt>tái</rt></ruby><ruby>呀<rt>ā</rt></ruby>？<ruby>今次<rt>gāmchi</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>主題<rt>jýutàih</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>日常<rt>yahtsèuhng</rt></ruby><ruby>便服同<rt>bihnfuhktùhng</rt></ruby><ruby>晚裝<rt>máahnjōng</rt></ruby>，<ruby>參加<rt>chāamgā</rt></ruby><ruby>表演<rt>bíuyín</rt></ruby><ruby>嘅<rt>ge</rt></ruby>，<ruby>都係<rt>dōuhaih</rt></ruby><ruby>世界<rt>saigaai</rt></ruby><ruby>各國<rt>gokgwok</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>超級<rt>chīukāp</rt></ruby><ruby>名模<rt>mìhngmòuh</rt></ruby>。<ruby>你哋<rt>néihdeih</rt></ruby><ruby>有<rt>yáuh</rt></ruby><ruby>興趣<rt>hingcheui</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>話<rt>wah</rt></ruby>，<ruby>我<rt>ngóh</rt></ruby><ruby>俾<rt>béi</rt></ruby><ruby>門票<rt>mùhnpiu</rt></ruby><ruby>你哋<rt>néihdeih</rt></ruby>。</p>
+    <p class="md" lang="zh">下个星期有一场时装表演，你们想不想去看？这次的主题是日常便服和晚装，参加表演的都是世界各国的超级名模。你们有兴趣的话，我给你们门票。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="344.33" tabindex="0">
+    <div class="line-head"><span class="speaker">呂安</span></div>
+    <p class="cn"><ruby>好<rt>hóu</rt></ruby>，<ruby>多謝<rt>dōjeh</rt></ruby>！<ruby>講<rt>góng</rt></ruby><ruby>開<rt>hōi</rt></ruby><ruby>又<rt>yauh</rt></ruby><ruby>講<rt>góng</rt></ruby>，<ruby>唔知<rt>mjī</rt></ruby><ruby>明年<rt>mìhngnìhn</rt></ruby><ruby>流行<rt>làuhhàhng</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>乜<rt>māt</rt></ruby><ruby>嘢<rt>yéh</rt></ruby><ruby>款<rt>fún</rt></ruby><ruby>呢<rt>nē</rt></ruby>？<ruby>我<rt>ngóh</rt></ruby><ruby>都係<rt>dōuhaih</rt></ruby><ruby>時候<rt>sìhhauh</rt></ruby><ruby>入貨<rt>yahpfo</rt></ruby><ruby>喇<rt>la</rt></ruby>。</p>
+    <p class="md" lang="zh">好，谢谢！说起来，不知道明年流行什么款式呢？我也是时候进货了。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="355.09" tabindex="0">
+    <div class="line-head"><span class="speaker">莊志明</span></div>
+    <p class="cn"><ruby>懷舊<rt>wàaihgauh</rt></ruby><ruby>今年<rt>gāmnìhn</rt></ruby><ruby>流行<rt>làuhhàhng</rt></ruby><ruby>過<rt>gwo</rt></ruby><ruby>喇<rt>la</rt></ruby>，<ruby>明年<rt>mìhngnìhn</rt></ruby><ruby>會<rt>wuih</rt></ruby><ruby>流行<rt>làuhhàhng</rt></ruby><ruby>前衛<rt>chìhnwaih</rt></ruby>、<ruby>性感<rt>singgám</rt></ruby>。<ruby>你<rt>néih</rt></ruby><ruby>嗰<rt>gó</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>皮草<rt>pèihchóu</rt></ruby>、<ruby>毛衫<rt>mòuhsāam</rt></ruby>，<ruby>可以<rt>hóyíh</rt></ruby><ruby>攞<rt>ló</rt></ruby><ruby>出嚟著得<rt>chēutlàihjyudāk</rt></ruby><ruby>喇<rt>la</rt></ruby>。</p>
+    <p class="md" lang="zh">怀旧今年流行过了，明年会流行前卫、性感。你那些皮草、毛衣可以拿出来穿了。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="370.12" tabindex="0">
+    <div class="line-head"><span class="speaker">瑪麗</span></div>
+    <p class="cn"><ruby>我<rt>ngóh</rt></ruby><ruby>唔著<rt>mjyu</rt></ruby><ruby>舊衫<rt>gauhsāam</rt></ruby><ruby>嘅<rt>ge</rt></ruby>，<ruby>俾<rt>béi</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>姊妹<rt>jímuih</rt></ruby><ruby>睇到<rt>táidou</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>冇<rt>móuh</rt></ruby><ruby>飛士<rt>fēisih</rt></ruby><ruby>嗜<rt>si</rt></ruby>。<ruby>再<rt>joi</rt></ruby><ruby>講<rt>góng</rt></ruby>，<ruby>著到<rt>jyudou</rt></ruby><ruby>殘<rt>chàahn</rt></ruby>，<ruby>都<rt>dōu</rt></ruby><ruby>唔見<rt>mgin</rt></ruby><ruby>得<rt>dāk</rt></ruby><ruby>人<rt>yàhn</rt></ruby><ruby>喇<rt>la</rt></ruby>。</p>
+    <p class="md" lang="zh">我不穿旧衣服的，让姐妹们看到很没面子呢。再说，穿到破旧，也见不得人了。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="376.98" tabindex="0">
+    <div class="line-head"><span class="speaker">黃小薇</span></div>
+    <p class="cn"><ruby>唔著<rt>mjyu</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>舊衫<rt>gauhsāam</rt></ruby>，<ruby>可以<rt>hóyíh</rt></ruby><ruby>捐<rt>gȳun</rt></ruby><ruby>俾<rt>béi</rt></ruby><ruby>救世軍囉<rt>gausaigwānlō</rt></ruby>……</p>
+    <p class="md" lang="zh">不穿的旧衣服，可以捐给救世军啦……</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="381.14" tabindex="0">
+    <div class="line-head"><span class="speaker">呂安</span></div>
+    <p class="cn"><ruby>喂<rt>wai</rt></ruby>，<ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>今日<rt>gāmyaht</rt></ruby><ruby>唔係<rt>mhaih</rt></ruby><ruby>嚟<rt>làih</rt></ruby><ruby>研究<rt>yìhngau</rt></ruby><ruby>時裝<rt>sìhjōng</rt></ruby>，<ruby>係<rt>haih</rt></ruby><ruby>嚟<rt>làih</rt></ruby><ruby>食飯<rt>sihkfaahn</rt></ruby><ruby>㗎<rt>ga</rt></ruby>。<ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>先<rt>sīn</rt></ruby><ruby>叫<rt>giu</rt></ruby><ruby>嘢<rt>yéh</rt></ruby><ruby>食<rt>sihk</rt></ruby>，<ruby>一邊<rt>yātbīn</rt></ruby><ruby>食<rt>sihk</rt></ruby><ruby>一邊<rt>yātbīn</rt></ruby><ruby>傾啦<rt>kīnglā</rt></ruby>。</p>
+    <p class="md" lang="zh">喂，我们今天不是来研究时装的，是来吃饭的。我们先点菜，边吃边聊吧。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="390.70" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>於是<rt>yūsih</rt></ruby>，<ruby>佢<rt>kéuih</rt></ruby><ruby>哋<rt>deih</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>叫夥記過<rt>giufógeigwo</rt></ruby><ruby>嚟<rt>làih</rt></ruby><ruby>叫<rt>giu</rt></ruby><ruby>嘢<rt>yéh</rt></ruby><ruby>食<rt>sihk</rt></ruby>。</p>
+    <p class="md" lang="zh">于是，他们就把伙记叫过来点菜。</p>
+  </article>
 </div>
-
-<!-- ======================== SECTION 1: 課文 ======================== -->
-<div class="section" id="lesson">
-  <div class="section-title">1 課文</div>
-  <div class="audio-bar"><label>🔊 全文朗讀：</label><audio controls preload="none"><source src="../audio/Lesson03_1.mp3" type="audio/mpeg"></audio></div>
-
-  <div class="dialogue-block">
-    <div class="speaker">旁白</div>
-    <div class="line"><span class="pinyin">Hóudō yàhn làihdou Hèunggóng, dōu gokdāk Hèunggóngyàhn jeuk sāam hóu leng; dahkbiht haih hai dī sěungvihp tùhng yàuhhaakkéui, dósou yàhn dōu jǎpdāk hóu jeng.</span></div>
-    <div class="line"><span class="cantonese">好多人嚟到香港，都覺得香港人着衫好靚；特別係啲嘅商業同遊客區，多數人都執得好正。</span></div>
-    <div class="line"><span class="mandarin">好多人来到香港，都觉得香港人着衫好靓；特别系啲的商业同游客区，多数人都着得好整齐。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Gánghaih lā, juhkyúh wah "Sīnging lòhyī hauw ging yàhn" à máh.</span></div>
-    <div class="line"><span class="cantonese">梗係啦，俗語話"先着羅衣後敬人"㖞嗎。</span></div>
-    <div class="line"><span class="mandarin">当然啦，俗语话"先着罗衣后敬人"嘛。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Hái Hèunggóng, yùhgwó néih jeukdāk nhóu, yahpdou gōukāp ge jǎulauh waahkjé chǎntěng, dī fǒgei deui néih ge jīufū jauh wúih móuh gam hóu.</span></div>
-    <div class="line"><span class="cantonese">係香港，如果你着得唔好，入到高級嘅酒樓或者餐廳，啲夥記對你嘅招呼就會有咗好。</span></div>
-    <div class="line"><span class="mandarin">在香港，如果你着得不好，入到高级的酒楼或者餐厅，伙计对你的招呼就会有区别。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Gám, néih wah njiekudāk jingchàihdí dim dāk nē?</span></div>
-    <div class="line"><span class="cantonese">嗱，你話唔着得整齊啲點得呢？</span></div>
-    <div class="line"><span class="mandarin">哎，你话不着得整齐点怎么行呢？</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">旁白</div>
-    <div class="line"><span class="pinyin">Bātgwo, mnhaih gogo Hèunggóngyàhn deui yijeuk dōu gam gǒnggau ge.</span></div>
-    <div class="line"><span class="cantonese">不過，唔係個個香港人對衣着都咁講究㖞。</span></div>
-    <div class="line"><span class="mandarin">不过，不是个个香港人对衣着都这么讲究的。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Yáuhdí yàhn máaihchǎn sāam dōu yiu máaih ngoihgwok mhingpàaih fo, daahnaih yáuhdí yành āmāam séungfāan, kéuihdeih jungyi heui gǎaibīn jǎp pěngfo, waahkjé gwaiméih sinji heui dī daaih gúngsí máaih yuthhahfo.</span></div>
-    <div class="line"><span class="cantonese">有啲人買衫都要買外國名牌貨，但係有啲人喺啱相反，佢哋鍾意去街邊執平貨，或者季尾光先去啲大公司買月下貨。</span></div>
-    <div class="line"><span class="mandarin">有些人买衫都要买外国名牌货，但是有些人恰恰相反，他们喜欢去街边捡便宜货，或者季末先去大公司买尾货。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Hēunggóng ge jaiyíchóngg dósou dōu yīhging būnhei daaihluhk, daahnaih Hēunggóng ge sihjōng chitgai jauh bei yīhchihn jeunbouhjō hóudō, yáuhdí pàaihji sahmji hai hōingoh dōu hóu chéutměng; yih jouh fuhkjōng sāangyi ge Hèunggóngyàhn ganggā haih sóujībājcuṇ.</span></div>
-    <div class="line"><span class="cantonese">香港嘅製衣廠多數都已經搬去大陸，但係香港嘅時裝設計就比以前進步咗好多，有啲牌子甚至喺海外都好出名；而做服裝生意嘅香港人更加係數之不盡。</span></div>
-    <div class="line"><span class="mandarin">香港的制衣厂多数都已经搬去大陆，但是香港的时装设计就比以前进步了好多，有些牌子甚至在海外都好出名；而做服装生意的香港人更加是数之不尽。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">旁白</div>
-    <div class="line"><span class="pinyin">Géinihn chihnn, Léuih Ön fāan Dūnggún hōi jaiyíchóng. Sèuyihn lèih Hèunggóng nīhaih géi yūhn, yauih síhsih léuhngtāuh jáu, daahnnaih jauhh āanghaih wānnéhóu sihgaan tùhng bāan lóuyháuhgei jeeuihháh. Nī géiyauh kéuih chanhyuh dehngdāan ihnaih géigón, yeukjó géing kínkdāk māaih ge gauh tùnghohhk heui Bundóu Jāudim síhk aanjaau.</span></div>
-    <div class="line"><span class="cantonese">幾年前，呂安返東莞開製衣廠。雖然離香港唔係幾遠，又時時兩頭走，但係就硬係埋頭倒時間同班老友記聚吓。呢幾日佢起住訂單唔係幾趕，約咗幾個傾得埋嘅舊同學去半島酒店食茶畫。</span></div>
-    <div class="line"><span class="mandarin">几年前，吕安返东莞开制衣厂。虽然离香港不是几远，又时时两头走，但是就硬是埋头倒时间同班老朋友聚吓。呢几日他趁着订单不是几赶，约了几个谈得来的旧同学去半岛酒店饮茶。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Léuih Ön heuidou Bundóu Jāudim, síhjái tùhng kéuih hōumihn. Kéuih háanhgdouyahp cháanténg, yāt ngáahn jauhh gindóu Wòhng Siu-mèih.</span></div>
-    <div class="line"><span class="cantonese">呂安去到半島酒店，侍仔同佢開門。佢行到入餐廳，一眼就見倒黃小筱。</span></div>
-    <div class="line"><span class="mandarin">吕安去到半岛酒店，侍应同他开门。他行到入餐厅，一眼就见到黄小薇。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Wòhng Siu-mèih tùhng yihchihhn cháinnhó, móuh māat bin yéung, juhnghaih gam poksou, dyún tāuhfaat móuh yihm yihkdóu móuh dihnn.</span></div>
-    <div class="line"><span class="cantonese">黃小筱同以前差唔多，冇乜變樣，仲係咁樸素，短頭髮有染亦都有電。</span></div>
-    <div class="line"><span class="mandarin">黄小薇同以前差不多，没什么变样，还是那么朴素，短头发有染也有电。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Chóhhái kéuih pòhngbín ge haih Jòng Ji-mihng. Kéuih jeukjyuh tou sānfún ge sāam, jinjó go jéui síhmóu ge faatyihng, juhng daaijyuh go hāakchúu, béi yihchihnn juhng yhngjái.</span></div>
-    <div class="line"><span class="cantonese">坐喺佢旁邊嘅係莊志明。佢着住套新款嘅衫，剪咗個最新髦嘅髮型，仲戴住個黑超，比以前仲型仔。</span></div>
-    <div class="line"><span class="mandarin">坐在她旁边的係庄志明。他着住套新款的衫，剪咗个最新的发型，仲戴住个墨镜，比以前仲型仔。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">莊志明</div>
-    <div class="line"><span class="pinyin">Wai, A-Ōn, hóu noih móuh gin, ganlöhóu hóu ma?</span></div>
-    <div class="line"><span class="cantonese">喂，阿安，好耐冇見，近來好嗎？</span></div>
-    <div class="line"><span class="mandarin">喂，阿安，好久冇见，近来好吗？</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">呂安</div>
-    <div class="line"><span class="pinyin">Géi hóu, néihdeih ne? Māt Máhlaih juhng meih dou gé?</span></div>
-    <div class="line"><span class="cantonese">幾好，你哋呢？瑪莉黎黎仲未到的？</span></div>
-    <div class="line"><span class="mandarin">几好，你们呢？玛丽丽丽还没到的？</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Gānghaih jjíng bunyāt sinjí chēut mūnhnáu ding la.</span></div>
-    <div class="line"><span class="cantonese">梗係望半日先至出門口定嘅。</span></div>
-    <div class="line"><span class="mandarin">当然是望半天才出门口的。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">A-Jóng, ngóh géifúh hyihlngdāk néih tíim, māat yihgā gam lengjáí a? Paakto meih a?</span></div>
-    <div class="line"><span class="cantonese">阿莊，我幾乎唔認得你添，乜而家咁靚仔呀？拍拖未呀？</span></div>
-    <div class="line"><span class="mandarin">阿庄，我几乎唔认得你添，乜而家咁靓仔呀？拍拖未呀？</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">莊志明</div>
-    <div class="line"><span class="pinyin">M̀hou góngsiu la, nígō fúnsik yihgā hing jé! Néih dóu jingfāan gihn jekuah ā, máih séhngyaht jeukmāihsaai di gam lóuhóu ge sāam jidāk gā.</span></div>
-    <div class="line"><span class="cantonese">唔好講笑呀，呢個款式而家興呀！你都整返件着下吖，咪成日埋着晒啲咁老土嘅衫至得嘅。</span></div>
-    <div class="line"><span class="mandarin">唔好讲笑呀，呢个款式而家兴呀！你都整返件着下吖，咪成日埋着晒啲咁老土的衫至得嘅。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">呂安</div>
-    <div class="line"><span class="pinyin">Ngóh yahtyaht hái chóng hōigúng, msái ginhaak gósí jeuk sāam hóu chèuihbin ge, ngàuhjáí sāmfu gāaudihm.</span></div>
-    <div class="line"><span class="cantonese">我日日喺廠開工，唔使我見客嗰時着衫好隨便嘅。牛仔衫褲搞掂。</span></div>
-    <div class="line"><span class="mandarin">我日日喺厂开工，唔使我见客嗰时着衫好随便嘅。牛仔衫裤搞掂。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">莊志明</div>
-    <div class="line"><span class="pinyin">Gám nèih heui Méihgwok gūnggon jójahnsih nē?</span></div>
-    <div class="line"><span class="cantonese">嗰你唔去美國公幹嗰陣時呢？</span></div>
-    <div class="line"><span class="mandarin">那你唔去美国公干嗰阵时呢？</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">呂安</div>
-    <div class="line"><span class="pinyin">Dī ngoihgowkáhn nē, jeukdāk léngleng, jingjingchāihchāih ge yáu, jeukdou laahnsān laahnsai, wújöu laahntaaat ge dóu yáu. Móuh yành wūih léih nèih jek māt, jauhsyun kèhléh gügwaaì dōu móuh sóuaih, tēiseuhng jihyáuh. Haih laak, nèihdeih léuhnggò móuh jyunggōng ā ma?</span></div>
-    <div class="line"><span class="cantonese">啲外國人呢，着得零零，整整齊齊嘅有，着到爛身爛世，污糟妹㕲嘅都有。有人會理你着乜，就算喺呢古怪有所謂，非常自由。係嘢，你哋兩個有轉工叮嘛？</span></div>
-    <div class="line"><span class="mandarin">啲外国人呢，着得零零，整整齐齐的有，着到烂衫烂裤，污糟妹㕲嘅都有。有人理会你着乜，就算喺呢古怪有所谓，非常自由。是的，你哋两个有转工叮嘛？</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">黃小薇</div>
-    <div class="line"><span class="pinyin">Ngoh juhngnhaii gaaugān syù. A-Jông yihgā jouh sihjōng chitgai, kèuih chāaujó lóuhsai yáuhyú, jéunbeih jihgái jouh lóuhsai tīm a. Nichāan rnsái gōng dōu haih kèuih chèng la.</span></div>
-    <div class="line"><span class="cantonese">我仲係教緊書。阿莊而家做時裝設計，佢炒咗老細就魚，準備自己做老細添呀。呢餐唔使講都係佢請諸。</span></div>
-    <div class="line"><span class="mandarin">我还係教紧书。阿庄而家做时装设计，佢炒咗老细就鱼，准备自己做老细添呀。呢餐唔使讲都係佢请诸。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">呂安</div>
-    <div class="line"><span class="pinyin">Wā! Siu-mèih, nèih gám wāt kèuih āh? Bātyùh juhngnhaii húuchih jihchìhn lám AA lā.</span></div>
-    <div class="line"><span class="cantonese">嘩！小薇，你做咗咁呀？不如仲係好似以前嗰 AA 啦。</span></div>
-    <div class="line"><span class="mandarin">哗！小薇，你做咗咁呀？不如仲係好似以前嗰AA啦。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">莊志明</div>
-    <div class="line"><span class="pinyin">Móuh sówaih, yātyú gám wah lā! Léuih Ōn, gāmyaht ngōh chèng, daihyaih heuidou Dūnggūn jauh néih chèng. Haih la, ngōh gaiwaahkgān hōi gaan sihjōngdīm, jyün maaih péihchóu tùngh péihlāu, juhng wūih maaih dī nèuihyán ge sīkmaht. Hōsīk néih gōnjyuh fāan daaiihluk, yùhgwó nhaihāi, hōimohk gōyāt, chèng nèih lāih chāamungūnhāh, pūngnhāchèung ā ma.</span></div>
-    <div class="line"><span class="cantonese">冇所謂，一於嗱話啦！呂安，今日我請，第日去到東莞就你請。係呀，我計劃緊問問時裝店，專賣皮革成衣樓，仲會賣啲女人嘅飾物。可惜你趕住返大陸。如果唔係，開幕嗰日，請你嚟參觀吓，捧吓場叮嘛。</span></div>
-    <div class="line"><span class="mandarin">冇所谓，一于嗱话啦！吕安，今日我请，第日去到东莞就你请。是的，我计划紧问问时装店，专卖皮革成衣楼，仲会卖啲女人的饰物。可惜你赶住返大陆。如果唔係，开幕嗰日，请你嚟参观吓，捧吓场叮嘛。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">黃小薇</div>
-    <div class="line"><span class="pinyin">Ei, nèihdeih tāihāh, Māhlaih lāihgān la.</span></div>
-    <div class="line"><span class="cantonese">哎，你哋太早，瑪麗黎黎噠。</span></div>
-    <div class="line"><span class="mandarin">哎，你们太早，玛丽丽丽到啦。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">旁白</div>
-    <div class="line"><span class="pinyin">Léuih Ōn gánjyuh mohnggwohei, gindou go dåbaandåk hóu gòugwai ge néuihyán hâahnggán måaihliih. Kéuihge sääm, kwahn, génggän ge fünsik tùhng ngâahnsik dôu puidapdåk hóu leng. Sáudói tùhng péihhàih yihkdõu hóu chan, tàuhfaat dôu sódåk hóu leng. Båtgo Léuih Ōn gokdäk kéuih fa ge jông jauh nùhngjó dī, mihn seuhngbihn ge fǎn tăih hàuh.</span></div>
-    <div class="line"><span class="cantonese">呂安跟住望過去，見例個打扮得好高貴嘅女人行緊理嚟。佢嘅衫、裙、頭巾嘅款式同顏色都配搭得好靚。手袋同皮鞋亦都好靚，頭髮都梳得好靚。不過呂安覺得佢化嘅妝就濃咗啲，面上便嘅粉太厚。</span></div>
-    <div class="line"><span class="mandarin">吕安跟住望过去，见到个打扮得好高贵的女人行紧嚟。佢的衫、裙、头巾的款式同颜色都搭配得好靓。手袋同皮鞋也好靓，头发都梳得好靓。不过吕安觉得佢化嘅妆就浓咗啲，面上便的粉太厚。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">呂安</div>
-    <div class="line"><span class="pinyin">Måilhàih, hóu noih móuh gin! Māt gam leng a!</span></div>
-    <div class="line"><span class="cantonese">瑪麗，好耐冇見！乜咁靚呀！</span></div>
-    <div class="line"><span class="mandarin">玛丽，好久冇见！乜咁靓呀！</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">瑪麗</div>
-    <div class="line"><span class="pinyin">Géihóu ma, Léuih Ōn? "Yàhn kaau yī jōng" à màh! Néuihyán ndåbaahnahh dim däk ga.</span></div>
-    <div class="line"><span class="cantonese">幾好嗎，呂安？"人靠衣裳"㗎嘛！女人唔打扮吓點得㗎。</span></div>
-    <div class="line"><span class="mandarin">几好吗，吕安？"人靠衣裳"嘛！女人唔打扮吓点得㗎。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">莊志明</div>
-    <div class="line"><span class="pinyin">Wa! Néih gótou haih mihngpàaih yéh làih ge bo!</span></div>
-    <div class="line"><span class="cantonese">嘩！你啱套係名牌呀噃噃噃！</span></div>
-    <div class="line"><span class="mandarin">哗！你啱套是名牌呀噃噃噃！</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">黃小薇</div>
-    <div class="line"><span class="pinyin">Gånghaiih là! Måilhàih jeukchån dôu haih ngoihwok mihngpàaihfo, hâahngcheutlàih dôu mìjgéi wāi.</span></div>
-    <div class="line"><span class="cantonese">靚仔啦！瑪麗着靚都係外國名牌貨，行出嚟都唔知幾威。</span></div>
-    <div class="line"><span class="mandarin">靓仔啦！玛丽着靓都係外国名牌货，行出嚟都唔知几威。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">瑪麗</div>
-    <div class="line"><span class="pinyin">Mhaih gám góng, båtgo nóhg gokdäk búndeihfo ge jätsou, chijúng móuh yàndeih gam hóu. Yāt fǎn chiln, yāt fǎn fo, ngoihwokfo haih maht yáuh sójhk gé. Juhngyáuh, jeuk dī pèhngyéh hóu yùhngyih tùhng yàhn johngsåam ga.</span></div>
-    <div class="line"><span class="cantonese">唔係噉講，不過我覺得本地貨質素，始終有人哋咁好。一分錢，一分貨，外國貨係物有所值呢。仲有，着啲平野好容易同人撞衫㗎。</span></div>
-    <div class="line"><span class="mandarin">唔系咁讲，不过我觉得本地货质素，始终有人哋咁好。一分钱，一分货，外国货是物有所值呢。仲有，着啲平野好容易同人撞衫㗎。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">呂安</div>
-    <div class="line"><span class="pinyin">Kéisahnt hóudõ ngoihwok mihngpàaii yauh maih Jònggwok jajjouh? Dūnggùn daaihþå nidi tùhng cheutbihn gågüng fuhkjōng ge chóng.</span></div>
-    <div class="line"><span class="cantonese">其實好多外國名牌又喺中國製造？東莞大把呢啲同出便加工服裝嘅廠。</span></div>
-    <div class="line"><span class="mandarin">其实好多外国名牌又喺中国制造？东莞大把呢啲同出便加工服装的厂。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">莊志明</div>
-    <div class="line"><span class="pinyin">Hah go láihbaai yáuh go sìhlōng biuyn, néihdeih séung ínséung heui táiháh a? Nìchi ge jyútaìh haii yahtsèuhng bihnfuhk tàng mahngjōng. Chāamgā biuyn ge, dōu haii saigaai gokgwok ge chīukāp mihngmóuh. Néihdeih yauh hingcheui ge wah, ngōh bēi fēi néihdeih heui táilā.</span></div>
-    <div class="line"><span class="cantonese">下個禮拜有個時裝表演，你哋想唔想去睇呀？呢啲的具體係時尚舒服大方兼有。參加表演的，都係來自世界各地的知名模特。你哋有興趣的話，我帶你哋去睇啦。</span></div>
-    <div class="line"><span class="mandarin">下个礼拜有个时装表演，你们想唔想去睇呀？呢啲的具体係时尚舒服大方兼有。参加表演的，都係来自世界各地的知名模特。你们有兴趣的话，我带你哋去睇啦。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">瑪麗</div>
-    <div class="line"><span class="pinyin">Hóu, dójeh! Gōnghói yauh góng la, nǒt chēutnin hīng dī matyèh fún nē? Ngōh dōu haii sih hau yahpīan dī fo laik.</span></div>
-    <div class="line"><span class="cantonese">好，多謝！講開又講啦，唔好錯過咗呢啲難得嘅機會呀。我都係時常留意呢啲消息㗎。</span></div>
-    <div class="line"><span class="mandarin">好，多谢！讲开又讲啦，唔好错过咗呢啲难得的机遇呀。我都係时常留意呢啲消息㗎。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">莊志明</div>
-    <div class="line"><span class="pinyin">Wáaihgaau gámnihn jau hīnggwo laik, chēutnin wùih láuh hāng chihnwaìh singgā. Néih gódì pèi a, paaumāhn a, hóyih chaaufāan chēutláih laik.</span></div>
-    <div class="line"><span class="cantonese">懷舊歌幾年前有唱過啦，出街會惹來好多目光。你打扮吓啦，怕怕吓啦，可以趁早出街啦。</span></div>
-    <div class="line"><span class="mandarin">怀旧歌几年前有唱过啦，出街会惹来好多目光。你打扮吓啦，怕怕吓啦，可以趁早出街啦。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">瑪麗</div>
-    <div class="line"><span class="pinyin">Ngōh njeuk gauhsāam ga, bēi dī jīmuī táidóu hóu móuh fèisi jē. Joíngg jeukddo chāhnsaai dōu míngdākyāhn lā.</span></div>
-    <div class="line"><span class="cantonese">我著緊救世軍啦，俾啲姊妹睇倒好冇飛士嗜。著緊着到殘衫都會明咗啦。</span></div>
-    <div class="line"><span class="mandarin">我着紧救世军啦，俾啲姊妹看到好冇面子嗜。着紧着到残衫都会明白啦。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">黃小薇</div>
-    <div class="line"><span class="pinyin">Mjeuk ge gauhsāam, hóyih gyūn bēi Gausaìgwān bo...</span></div>
-    <div class="line"><span class="cantonese">着緊救世軍，可以捐俾救世軍啦……</span></div>
-    <div class="line"><span class="mandarin">着紧救世军，可以捐畀救世军啦……</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">呂安</div>
-    <div class="line"><span class="pinyin">Wai, ngōhdeih gāmyaht làih nìhaìh yìhngau sìhōng, haii làih sìhkfaahn ga. Ngōhdeìh giu yèh sìhk sǐn, yātbìhn sìhk yātbìhn kīng lā.</span></div>
-    <div class="line"><span class="cantonese">哎，我哋都係嚟研究時裝，係嚟食飯㗎。我哋都係食新，食乜食精啦。</span></div>
-    <div class="line"><span class="mandarin">哎，我哋都係嚟研究时装，係嚟食饭㗎。我哋都係食新，食乜食精啦。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Yūsih, kéuihdeìh jau giu sìhjāi gwolāih giu yèh sìhk laik.</span></div>
-    <div class="line"><span class="cantonese">於是，佢哋就叫夥記過嚟叫野食啦。</span></div>
-    <div class="line"><span class="mandarin">于是，佢哋就叫伙记过来叫野食啦。</span></div>
-  </div>
-
-  <h3 style="margin:20px 0 10px;color:#555;">語法詞義註釋</h3>
-  <div class="dialogue-block">
-    <p><strong>我幾乎唔認得你添！</strong> 我都幾乎不認得你了呢！"添"是句末語氣助詞，有強調的語氣。如："我以為你出街添。"（"我還以為你上街了呢。""哎呀，八達通冇曬錢添！"（"哎呀，八達通裏沒錢了！"）</p>
-  </div>
-
-  <div class="dialogue-block">
-    <p><strong>一於嘥話</strong> 就這麼說定了。"一於"有"不管那麼多，堅決這麼辦"的意思，普通話中並無唯一的對應詞，如："唔理邊個打電話嚟，我一於唔聽。"意思是"不管誰打電話來，我打定主意不聽"，"一於係嘅做啦"意思是"就這麼辦吧"，"今晚一於玩返夠本"意思是"今晚一定要玩個夠。"</p>
-  </div>
-
-  <div class="dialogue-block">
-    <p><strong>唔係唔講</strong> 話不能這麼說。</p>
-  </div>
-
-  <div class="dialogue-block">
-    <p><strong>俾啲姊妹睇倒好有飛士嗜</strong> 讓姐妹們看見很沒面子喲。"嗜"是句末語氣助詞，它的含義包括：（一）表示"僅此而已"；（二）使語氣比較陰柔，比較嗲，可以表達說話人的多種情緒，多為女性喜用。有時發 jēk 音，如："你好衰嘅喲！"（你好壞哦！）本文中為第二義。</p>
-  </div>
-
-  <h3 style="margin:20px 0 10px;color:#555;">文化背景註釋</h3>
-  <div class="dialogue-block">
-    <h4>救世軍（Gausigwān）</h4>
-    <p>國際性基督教組織，以軍隊形式為架構及行政方針，在香港設有軍區。現為慈善組織。</p>
-  </div>
+<div class="notes">
+<h3 style="margin:20px 0 10px;color:#555;">語法詞義註釋</h3>
+<p><strong>我幾乎唔認得你添！</strong> 我都幾乎不認得你了呢！"添"是句末語氣助詞，有強調的語氣。如："我以為你出街添。"（"我還以為你上街了呢。""哎呀，八達通冇曬錢添！"（"哎呀，八達通裏沒錢了！"）</p>
+<p><strong>一於嘥話</strong> 就這麼說定了。"一於"有"不管那麼多，堅決這麼辦"的意思，普通話中並無唯一的對應詞，如："唔理邊個打電話嚟，我一於唔聽。"意思是"不管誰打電話來，我打定主意不聽"，"一於係嘅做啦"意思是"就這麼辦吧"，"今晚一於玩返夠本"意思是"今晚一定要玩個夠。"</p>
+<p><strong>唔係唔講</strong> 話不能這麼說。</p>
+<p><strong>俾啲姊妹睇倒好有飛士嗜</strong> 讓姐妹們看見很沒面子喲。"嗜"是句末語氣助詞，它的含義包括：（一）表示"僅此而已"；（二）使語氣比較陰柔，比較嗲，可以表達說話人的多種情緒，多為女性喜用。有時發 jēk 音，如："你好衰嘅喲！"（你好壞哦！）本文中為第二義。</p>
+<h3 style="margin:20px 0 10px;color:#555;">文化背景註釋</h3>
+<p>國際性基督教組織，以軍隊形式為架構及行政方針，在香港設有軍區。現為慈善組織。</p>
 </div>
-
-<!-- ======================== SECTION 2: 生詞 ======================== -->
-<div class="section" id="vocab">
-  <div class="section-title">2.1 生詞</div>
-  <div class="audio-bar"><label>🔊 生詞朗讀：</label><audio controls preload="none"><source src="../audio/Lesson03_2.mp3" type="audio/mpeg"></audio></div>
-  <table class="vocab-table">
-<tr><th>詞語</th><th>粵拼</th><th>釋義</th></tr>
-  <tr><td class="word">執得正</td><td class="jyutping">jäpdäk jeng</td><td class="meaning">穿戴得整齊好看</td></tr>
-  <tr><td class="word">執平貨</td><td class="jyutping">jäp pèhngfo</td><td class="meaning">撿便宜貨</td></tr>
-  <tr><td class="word">季尾</td><td class="jyutping">gwaiméih</td><td class="meaning">季末</td></tr>
-  <tr><td class="word">月下貨</td><td class="jyutping">yuhthahfo</td><td class="meaning">因款式過時而減價出售的貨品</td></tr>
-  <tr><td class="word">硬係</td><td class="jyutping">áanghaih / ngáanghaih</td><td class="meaning">總是，硬是</td></tr>
-  <tr><td class="word">老友記</td><td class="jyutping">lóuhyáhgei</td><td class="meaning">老朋友，好夥伴</td></tr>
-  <tr><td class="word">傾得埋</td><td class="jyutping">kīngdākmaaih</td><td class="meaning">談得來</td></tr>
-  <tr><td class="word">侍應</td><td class="jyutping">sihying</td><td class="meaning">服務員，服務生</td></tr>
-  <tr><td class="word">型仔</td><td class="jyutping">yiṅgjái</td><td class="meaning">帥，灑灑</td></tr>
-  <tr><td class="word">齋整</td><td class="jyutping">záijíng</td><td class="meaning">過於悉心地打扮</td></tr>
-  <tr><td class="word">拍拖</td><td class="jyutping">paaktō</td><td class="meaning">談戀愛</td></tr>
-  <tr><td class="word">整</td><td class="jyutping">jéng</td><td class="meaning">弄</td></tr>
-  <tr><td class="word">老土</td><td class="jyutping">lóuhtóu</td><td class="meaning">土，土氣</td></tr>
-  <tr><td class="word">爛身爛世</td><td class="jyutping">laahnsān laahnsai</td><td class="meaning">（衣着）破破爛爛</td></tr>
-  <tr><td class="word">污糟辣辣</td><td class="jyutping">wūjōu laahttaat</td><td class="meaning">髒兮兮</td></tr>
-  <tr><td class="word">古靈精怪</td><td class="jyutping">gūlingjinggwai</td><td class="meaning">怪裏怪氣</td></tr>
-  <tr><td class="word">跳槽</td><td class="jyutping">tiu4cou</td><td class="meaning">跳槽</td></tr>
-  <tr><td class="word">炒老細鮑魚</td><td class="jyutping">cháau lóusai jáuhyùh</td><td class="meaning">辭職不幹</td></tr>
-  <tr><td class="word">鬱</td><td class="jyutping">jyut</td><td class="meaning">硬逼；冤枉</td></tr>
-  <tr><td class="word">膊頭</td><td class="jyutping">boktaau</td><td class="meaning">肩膀</td></tr>
-  <tr><td class="word">趕住</td><td class="jyutping">gónjyuh</td><td class="meaning">趕着，急着</td></tr>
-  <tr><td class="word">皮褸</td><td class="jyutping">pèihláuh / pèiláuh</td><td class="meaning">皮外套</td></tr>
-  <tr><td class="word">梳</td><td class="jyutping">sō</td><td class="meaning">梳；梳子</td></tr>
-  <tr><td class="word">威</td><td class="jyutping">wāi</td><td class="meaning">精神，神氣；威風</td></tr>
-  <tr><td class="word">質素</td><td class="jyutping">jat1so</td><td class="meaning">質量；素質</td></tr>
-  <tr><td class="word">撞衫</td><td class="jyutping">zong6saam1</td><td class="meaning">恰巧和別人穿同樣的衣服</td></tr>
-  <tr><td class="word">大把</td><td class="jyutping">daaihjá</td><td class="meaning">很多</td></tr>
-  <tr><td class="word">入貨</td><td class="jyutping">jat6fo3</td><td class="meaning">進貨</td></tr>
-  <tr><td class="word">搵</td><td class="jyutping">wan2</td><td class="meaning">找，搜，翻</td></tr>
-  <tr><td class="word">殘</td><td class="jyutping">caan4</td><td class="meaning">（衣服）舊了，不再光鮮了</td></tr>
+</section>
+<section class="section" id="vocab">
+  <h2 class="section-title" id="vocab-title">2.1 生詞</h2>
+  <audio data-section="vocab" preload="none" src="../audio/Lesson03_2.mp3"></audio>
+<div class="table-wrap" role="region" aria-labelledby="vocab">
+<table class="tbl-3">
+<colgroup><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th><th scope="col">釋義</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="vocab" data-start="9.13" tabindex="0"><th class="word" scope="row">執得正</th><td class="jyutping" style='--label:"粵拼"'>jāpdākjing</td><td class="meaning" style='--label:"釋義"'>穿戴得整齊好看</td></tr>
+    <tr data-audio="vocab" data-start="15.32" tabindex="0"><th class="word" scope="row">執平貨</th><td class="jyutping" style='--label:"粵拼"'>jāppìhngfo</td><td class="meaning" style='--label:"釋義"'>撿便宜貨</td></tr>
+    <tr data-audio="vocab" data-start="19.45" tabindex="0"><th class="word" scope="row">季尾</th><td class="jyutping" style='--label:"粵拼"'>gwaiméih</td><td class="meaning" style='--label:"釋義"'>季末</td></tr>
+    <tr data-audio="vocab" data-start="27.91" tabindex="0"><th class="word" scope="row">月下貨</th><td class="jyutping" style='--label:"粵拼"'>yuhtháhfo</td><td class="meaning" style='--label:"釋義"'>因款式過時而減價出售的貨品</td></tr>
+    <tr data-audio="vocab" data-start="33.29" tabindex="0"><th class="word" scope="row">硬係</th><td class="jyutping" style='--label:"粵拼"'>ngáanghaih</td><td class="meaning" style='--label:"釋義"'>總是，硬是</td></tr>
+    <tr data-audio="vocab" data-start="40.20" tabindex="0"><th class="word" scope="row">老友記</th><td class="jyutping" style='--label:"粵拼"'>lóuhyáuhgei</td><td class="meaning" style='--label:"釋義"'>老朋友，好夥伴</td></tr>
+    <tr data-audio="vocab" data-start="45.34" tabindex="0"><th class="word" scope="row">傾得埋</th><td class="jyutping" style='--label:"粵拼"'>kīngdākmàaih</td><td class="meaning" style='--label:"釋義"'>談得來</td></tr>
+    <tr data-audio="vocab" data-start="50.90" tabindex="0"><th class="word" scope="row">侍仔</th><td class="jyutping" style='--label:"粵拼"'>sihjái</td><td class="meaning" style='--label:"釋義"'>服務員，服務生</td></tr>
+    <tr data-audio="vocab" data-start="56.53" tabindex="0"><th class="word" scope="row">型仔</th><td class="jyutping" style='--label:"粵拼"'>yìhngjái</td><td class="meaning" style='--label:"釋義"'>帥，灑灑</td></tr>
+    <tr data-audio="vocab" data-start="62.08" tabindex="0"><th class="word" scope="row">齋整</th><td class="jyutping" style='--label:"粵拼"'>jāaijíng</td><td class="meaning" style='--label:"釋義"'>過於悉心地打扮</td></tr>
+    <tr data-audio="vocab" data-start="65.85" tabindex="0"><th class="word" scope="row">拍拖</th><td class="jyutping" style='--label:"粵拼"'>paaktō</td><td class="meaning" style='--label:"釋義"'>談戀愛</td></tr>
+    <tr data-audio="vocab" data-start="74.06" tabindex="0"><th class="word" scope="row">整</th><td class="jyutping" style='--label:"粵拼"'>jíng</td><td class="meaning" style='--label:"釋義"'>弄</td></tr>
+    <tr data-audio="vocab" data-start="80.15" tabindex="0"><th class="word" scope="row">老土</th><td class="jyutping" style='--label:"粵拼"'>lóuhtóu</td><td class="meaning" style='--label:"釋義"'>土，土氣</td></tr>
+    <tr data-audio="vocab" data-start="86.24" tabindex="0"><th class="word" scope="row">爛身爛世</th><td class="jyutping" style='--label:"粵拼"'>laahnsānlaahnsai</td><td class="meaning" style='--label:"釋義"'>（衣着）破破爛爛</td></tr>
+    <tr data-audio="vocab" data-start="93.05" tabindex="0"><th class="word" scope="row">污糟辣辣</th><td class="jyutping" style='--label:"粵拼"'>wūjōulaahtlaaht</td><td class="meaning" style='--label:"釋義"'>髒兮兮</td></tr>
+    <tr data-audio="vocab" data-start="99.54" tabindex="0"><th class="word" scope="row">古靈精怪</th><td class="jyutping" style='--label:"粵拼"'>gúlìhngjīnggwaai</td><td class="meaning" style='--label:"釋義"'>怪裏怪氣</td></tr>
+    <tr data-audio="vocab" data-start="105.24" tabindex="0"><th class="word" scope="row">轉工</th><td class="jyutping" style='--label:"粵拼"'>jyungūng</td><td class="meaning" style='--label:"釋義"'>跳槽</td></tr>
+    <tr data-audio="vocab" data-start="108.83" tabindex="0"><th class="word" scope="row">炒老細鮑魚</th><td class="jyutping" style='--label:"粵拼"'>cháau lóuhsai bāauyùh</td><td class="meaning" style='--label:"釋義"'>辭職不幹</td></tr>
+    <tr data-audio="vocab" data-start="117.71" tabindex="0"><th class="word" scope="row">鬱</th><td class="jyutping" style='--label:"粵拼"'>wāt</td><td class="meaning" style='--label:"釋義"'>硬逼；冤枉</td></tr>
+    <tr data-audio="vocab" data-start="123.14" tabindex="0"><th class="word" scope="row">膊頭</th><td class="jyutping" style='--label:"粵拼"'>boktàuh</td><td class="meaning" style='--label:"釋義"'>肩膀</td></tr>
+    <tr data-audio="vocab" data-start="128.80" tabindex="0"><th class="word" scope="row">趕住</th><td class="jyutping" style='--label:"粵拼"'>gónjyuh</td><td class="meaning" style='--label:"釋義"'>趕着，急着</td></tr>
+    <tr data-audio="vocab" data-start="134.46" tabindex="0"><th class="word" scope="row">皮褸</th><td class="jyutping" style='--label:"粵拼"'>péilāu</td><td class="meaning" style='--label:"釋義"'>皮外套</td></tr>
+    <tr data-audio="vocab" data-start="142.96" tabindex="0"><th class="word" scope="row">梳</th><td class="jyutping" style='--label:"粵拼"'>sō</td><td class="meaning" style='--label:"釋義"'>梳；梳子</td></tr>
+    <tr data-audio="vocab" data-start="148.64" tabindex="0"><th class="word" scope="row">威</th><td class="jyutping" style='--label:"粵拼"'>wāi</td><td class="meaning" style='--label:"釋義"'>精神，神氣；威風</td></tr>
+    <tr data-audio="vocab" data-start="154.67" tabindex="0"><th class="word" scope="row">質素</th><td class="jyutping" style='--label:"粵拼"'>jātsou</td><td class="meaning" style='--label:"釋義"'>質量；素質</td></tr>
+    <tr data-audio="vocab" data-start="160.51" tabindex="0"><th class="word" scope="row">撞衫</th><td class="jyutping" style='--label:"粵拼"'>johngsāam</td><td class="meaning" style='--label:"釋義"'>恰巧和別人穿同樣的衣服</td></tr>
+    <tr data-audio="vocab" data-start="166.08" tabindex="0"><th class="word" scope="row">大把</th><td class="jyutping" style='--label:"粵拼"'>daaihbá</td><td class="meaning" style='--label:"釋義"'>很多</td></tr>
+    <tr data-audio="vocab" data-start="169.59" tabindex="0"><th class="word" scope="row">入貨</th><td class="jyutping" style='--label:"粵拼"'>yahpfo</td><td class="meaning" style='--label:"釋義"'>進貨</td></tr>
+    <tr data-audio="vocab" data-start="177.89" tabindex="0"><th class="word" scope="row">搵</th><td class="jyutping" style='--label:"粵拼"'>wan</td><td class="meaning" style='--label:"釋義"'>找，搜，翻</td></tr>
+    <tr data-audio="vocab" data-start="183.40" tabindex="0"><th class="word" scope="row">殘</th><td class="jyutping" style='--label:"粵拼"'>chàahn</td><td class="meaning" style='--label:"釋義"'>（衣服）舊了，不再光鮮了</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section class="section" id="difficult">
+  <h2 class="section-title" id="difficult-title">2.2 難讀字詞</h2>
+  <audio data-section="difficult" preload="none" src="../audio/Lesson03_3.mp3"></audio>
+<div class="table-wrap" role="region" aria-labelledby="difficult">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">字詞</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="difficult" data-start="7.61" tabindex="0"><th class="word" scope="row">高級</th><td class="jyutping" style='--label:"粵拼"'>gōukāp</td></tr>
+    <tr data-audio="difficult" data-start="12.84" tabindex="0"><th class="word" scope="row">設計</th><td class="jyutping" style='--label:"粵拼"'>chitgai</td></tr>
+    <tr data-audio="difficult" data-start="19.25" tabindex="0"><th class="word" scope="row">東莞</th><td class="jyutping" style='--label:"粵拼"'>dūnggún</td></tr>
+    <tr data-audio="difficult" data-start="23.62" tabindex="0"><th class="word" scope="row">樣衫</th><td class="jyutping" style='--label:"粵拼"'>yeuhngsāam</td></tr>
+    <tr data-audio="difficult" data-start="32.36" tabindex="0"><th class="word" scope="row">髮型</th><td class="jyutping" style='--label:"粵拼"'>faatyìhng</td></tr>
+    <tr data-audio="difficult" data-start="38.04" tabindex="0"><th class="word" scope="row">開幕</th><td class="jyutping" style='--label:"粵拼"'>hōimohk</td></tr>
+    <tr data-audio="difficult" data-start="44.17" tabindex="0"><th class="word" scope="row">始終</th><td class="jyutping" style='--label:"粵拼"'>chíjūng</td></tr>
+    <tr data-audio="difficult" data-start="50.63" tabindex="0"><th class="word" scope="row">物有所值</th><td class="jyutping" style='--label:"粵拼"'>mahtyáuhsójihk</td></tr>
+    <tr data-audio="difficult" data-start="57.90" tabindex="0"><th class="word" scope="row">懷舊</th><td class="jyutping" style='--label:"粵拼"'>wàaihgauh</td></tr>
+    <tr data-audio="difficult" data-start="64.26" tabindex="0"><th class="word" scope="row">研究</th><td class="jyutping" style='--label:"粵拼"'>yìhngau</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section class="section" id="extra">
+  <h2 class="section-title" id="extra-title">3 附加詞彙</h2>
+  <audio data-section="extra" preload="none" src="../audio/Lesson03_4.mp3"></audio>
+<h3 id="extra-1">3.1 圖案與花樣</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-1">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="extra" data-start="10.96" tabindex="0"><th class="word" scope="row">公仔</th><td class="jyutping" style='--label:"粵拼"'>gūngjái</td></tr>
+    <tr data-audio="extra" data-start="13.15" tabindex="0"><th class="word" scope="row">波點</th><td class="jyutping" style='--label:"粵拼"'>bōdím</td></tr>
+    <tr data-audio="extra" data-start="15.47" tabindex="0"><th class="word" scope="row">間作</th><td class="jyutping" style='--label:"粵拼"'>hàahnjok</td></tr>
+    <tr data-audio="extra" data-start="17.86" tabindex="0"><th class="word" scope="row">橫間作</th><td class="jyutping" style='--label:"粵拼"'>wàahnghàahnjok</td></tr>
+    <tr data-audio="extra" data-start="20.62" tabindex="0"><th class="word" scope="row">直間作</th><td class="jyutping" style='--label:"粵拼"'>jihkhàahnjok</td></tr>
+    <tr data-audio="extra" data-start="23.05" tabindex="0"><th class="word" scope="row">大花</th><td class="jyutping" style='--label:"粵拼"'>daaihfā</td></tr>
+    <tr data-audio="extra" data-start="28.54" tabindex="0"><th class="word" scope="row">迷彩</th><td class="jyutping" style='--label:"粵拼"'>màihchói</td></tr>
+    <tr data-audio="extra" data-start="31.16" tabindex="0"><th class="word" scope="row">格仔</th><td class="jyutping" style='--label:"粵拼"'>gaakjái</td></tr>
+    <tr data-audio="extra" data-start="33.47" tabindex="0"><th class="word" scope="row">豹紋</th><td class="jyutping" style='--label:"粵拼"'>paaumàhn</td></tr>
+    <tr data-audio="extra" data-start="55.74" tabindex="0"><th class="word" scope="row">碎花</th><td class="jyutping" style='--label:"粵拼"'>seuifā</td></tr>
+    <tr data-audio="extra" data-start="75.25" tabindex="0"><th class="word" scope="row">淨色</th><td class="jyutping" style='--label:"粵拼"'>jihngsīk</td></tr>
+  </tbody>
 </table>
 </div>
 
-<!-- ======================== SECTION 2.2: 難讀字詞 ======================== -->
-<div class="section" id="difficult">
-  <div class="section-title">2.2 難讀字詞</div>
-  <div class="audio-bar"><label>🔊 難讀字詞：</label><audio controls preload="none"><source src="../audio/Lesson03_3.mp3" type="audio/mpeg"></audio></div>
-  <table class="vocab-table">
-<tr><th>字詞</th><th>粵拼</th></tr>
-  <tr><td class="word">高級</td><td class="jyutping">gōngkap1</td></tr>
-  <tr><td class="word">設計</td><td class="jyutping">sau3gai3</td></tr>
-  <tr><td class="word">東莞</td><td class="jyutping">Dūnggūn2</td></tr>
-  <tr><td class="word">樣衫</td><td class="jyutping">joeng6saam1</td></tr>
-  <tr><td class="word">髮型</td><td class="jyutping">faat3jing4</td></tr>
-  <tr><td class="word">開幕</td><td class="jyutping">moi1mu6</td></tr>
-  <tr><td class="word">始終</td><td class="jyutping">sīn2cung4</td></tr>
-  <tr><td class="word">物有所值</td><td class="jyutping">mat6ju5so2zi6</td></tr>
-  <tr><td class="word">懷舊</td><td class="jyutping">waai6gau3</td></tr>
-  <tr><td class="word">研究</td><td class="jyutping">nyū1gāu1</td></tr>
+<h3 id="extra-2">3.2 衣料及相關詞彙</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-2">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="extra" data-start="43.92" tabindex="0"><th class="word" scope="row">純棉</th><td class="jyutping" style='--label:"粵拼"'>sèuhnmìhn</td></tr>
+    <tr data-audio="extra" data-start="46.19" tabindex="0"><th class="word" scope="row">真皮</th><td class="jyutping" style='--label:"粵拼"'>jānpéi</td></tr>
+    <tr data-audio="extra" data-start="48.40" tabindex="0"><th class="word" scope="row">真絲</th><td class="jyutping" style='--label:"粵拼"'>jānsī</td></tr>
+    <tr data-audio="extra" data-start="50.61" tabindex="0"><th class="word" scope="row">純羊毛</th><td class="jyutping" style='--label:"粵拼"'>sèuhnyèuhngmòuh</td></tr>
+    <tr data-audio="extra" data-start="53.23" tabindex="0"><th class="word" scope="row">絲絨</th><td class="jyutping" style='--label:"粵拼"'>sīyúng</td></tr>
+    <tr data-audio="extra" data-start="58.23" tabindex="0"><th class="word" scope="row">熒衫</th><td class="jyutping" style='--label:"粵拼"'>yìhngsāam</td></tr>
+    <tr data-audio="extra" data-start="62.06" tabindex="0"><th class="word" scope="row">咖士咩</th><td class="jyutping" style='--label:"粵拼"'>kāsihmē</td></tr>
+    <tr data-audio="extra" data-start="73.07" tabindex="0"><th class="word" scope="row">尼龍</th><td class="jyutping" style='--label:"粵拼"'>nèihlùhng</td></tr>
+    <tr data-audio="extra" data-start="79.69" tabindex="0"><th class="word" scope="row">喱士</th><td class="jyutping" style='--label:"粵拼"'>lēisí</td></tr>
+    <tr data-audio="extra" data-start="89.62" tabindex="0"><th class="word" scope="row">甩色</th><td class="jyutping" style='--label:"粵拼"'>lātsīk</td></tr>
+    <tr data-audio="extra" data-start="113.84" tabindex="0"><th class="word" scope="row">襟</th><td class="jyutping" style='--label:"粵拼"'>kām</td></tr>
+    <tr data-audio="extra" data-start="186.27" tabindex="0"><th class="word" scope="row">袋</th><td class="jyutping" style='--label:"粵拼"'>doih</td></tr>
+    <tr data-audio="extra" data-start="64.47" tabindex="0"><th class="word" scope="row">有彈力</th><td class="jyutping" style='--label:"粵拼"'>yáuhdaahnlihk</td></tr>
+    <tr data-audio="extra" data-start="81.75" tabindex="0"><th class="word" scope="row">起毛粒</th><td class="jyutping" style='--label:"粵拼"'>héimòuhlāp</td></tr>
+    <tr data-audio="extra" data-start="67.19" tabindex="0"><th class="word" scope="row">易洗快乾</th><td class="jyutping" style='--label:"粵拼"'>yihsáifaaigōn</td></tr>
+    <tr data-audio="extra" data-start="84.10" tabindex="0"><th class="word" scope="row">縮水</th><td class="jyutping" style='--label:"粵拼"'>sūkséui</td></tr>
+    <tr data-audio="extra" data-start="70.30" tabindex="0"><th class="word" scope="row">唔易打理</th><td class="jyutping" style='--label:"粵拼"'>myih dáléih</td></tr>
+  </tbody>
 </table>
 </div>
 
-<!-- ======================== SECTION 3: 附加詞彙 ======================== -->
-<div class="section" id="extra">
-  <div class="section-title">3 附加詞彙</div>
-  <div class="audio-bar"><label>🔊 附加詞彙：</label><audio controls preload="none"><source src="../audio/Lesson03_4.mp3" type="audio/mpeg"></audio></div>
-
-  <h3 style="margin:20px 0 10px;color:#555;">3.1 圖案與花樣</h3>
-  <table class="vocab-table">
-    <tr><th>詞語</th><th>粵拼</th></tr>
-    <tr><td class="word">公仔</td><td class="jyutping">gūngjáí</td></tr>
-    <tr><td class="word">波點</td><td class="jyutping">bōdim</td></tr>
-    <tr><td class="word">間作</td><td class="jyutping">gaántiu</td></tr>
-    <tr><td class="word">橫間作</td><td class="jyutping">wáahng gaántiu</td></tr>
-    <tr><td class="word">直間作</td><td class="jyutping">jihk gaántiu</td></tr>
-    <tr><td class="word">大花</td><td class="jyutping">daaihfa</td></tr>
-    <tr><td class="word">迷彩</td><td class="jyutping">máihchóí</td></tr>
-    <tr><td class="word">格仔</td><td class="jyutping">gaakjáí</td></tr>
-    <tr><td class="word">豹紋</td><td class="jyutping">paaumàhn</td></tr>
-    <tr><td class="word">碎花</td><td class="jyutping">seuifā</td></tr>
-    <tr><td class="word">淨色</td><td class="jyutping">jihngsīk</td></tr>
-  </table>
-
-  <h3 style="margin:20px 0 10px;color:#555;">3.2 衣料及相關詞彙</h3>
-  <table class="vocab-table">
-    <tr><th>詞語</th><th>粵拼</th></tr>
-    <tr><td class="word">純棉</td><td class="jyutping">sèuhnmihn</td></tr>
-    <tr><td class="word">真皮</td><td class="jyutping">jānpéi</td></tr>
-    <tr><td class="word">真絲</td><td class="jyutping">jānsī</td></tr>
-    <tr><td class="word">純羊毛</td><td class="jyutping">sèuhn yèuhngmòuh</td></tr>
-    <tr><td class="word">絲絨</td><td class="jyutping">sīyùng</td></tr>
-    <tr><td class="word">熒衫</td><td class="jyutping">tongsām</td></tr>
-    <tr><td class="word">咖士咩</td><td class="jyutping">gāsihmē</td></tr>
-    <tr><td class="word">尼龍</td><td class="jyutping">nēihlùhng / nàihlùhng</td></tr>
-    <tr><td class="word">喱士</td><td class="jyutping">lēisi</td></tr>
-    <tr><td class="word">甩色</td><td class="jyutping">lātsīk</td></tr>
-    <tr><td class="word">襟</td><td class="jyutping">kām</td></tr>
-    <tr><td class="word">袋</td><td class="jyutping">chāauh</td></tr>
-    <tr><td class="word">有彈力</td><td class="jyutping">yáuh daahnlìhk</td></tr>
-    <tr><td class="word">起毛粒</td><td class="jyutping">héi mǒunāp</td></tr>
-    <tr><td class="word">易洗快乾</td><td class="jyutping">yihsái faaigōn</td></tr>
-    <tr><td class="word">縮水</td><td class="jyutping">súkséui</td></tr>
-    <tr><td class="word">唔易打理</td><td class="jyutping">niyih dáleih</td></tr>
-  </table>
-
-  <h3 style="margin:20px 0 10px;color:#555;">3.3 配飾</h3>
-  <table class="vocab-table">
-    <tr><th>詞語</th><th>粵拼</th></tr>
-    <tr><td class="word">襪褲</td><td class="jyutping">mahtfu</td></tr>
-    <tr><td class="word">頸鏈</td><td class="jyutping">génglìn</td></tr>
-    <tr><td class="word">腰帶</td><td class="jyutping">yīudāi</td></tr>
-    <tr><td class="word">髮夾</td><td class="jyutping">faatgāp / faatgép / faatgip</td></tr>
-    <tr><td class="word">心口針</td><td class="jyutping">sāmháujaam</td></tr>
-    <tr><td class="word">橡筋</td><td class="jyutping">jeuhnggān</td></tr>
-    <tr><td class="word">耳環</td><td class="jyutping">yihwāan</td></tr>
-    <tr><td class="word">頭箍</td><td class="jyutping">tàuhkū</td></tr>
-    <tr><td class="word">戒指</td><td class="jyutping">gaaiji</td></tr>
-    <tr><td class="word">太陽眼鏡</td><td class="jyutping">taaiyèuhng ngāahngéng</td></tr>
-    <tr><td class="word">手鐲</td><td class="jyutping">sáunggāak</td></tr>
-    <tr><td class="word">黑超</td><td class="jyutping">hāakchīu</td></tr>
-    <tr><td class="word">手鏈</td><td class="jyutping">sáulin</td></tr>
-  </table>
-
-  <h3 style="margin:20px 0 10px;color:#555;">3.4 髮型及頭髮護理</h3>
-  <table class="vocab-table">
-    <tr><th>詞語</th><th>粵拼</th></tr>
-    <tr><td class="word">直髮</td><td class="jyutping">jiikfaat</td></tr>
-    <tr><td class="word">鬈髮</td><td class="jyutping">lyünfaat</td></tr>
-    <tr><td class="word">陸軍裝</td><td class="jyutping">luhrkwānjōng</td></tr>
-    <tr><td class="word">光頭</td><td class="jyutping">gwōngtàuh</td></tr>
-    <tr><td class="word">紫馬尾</td><td class="jyutping">jaat máhméih</td></tr>
-    <tr><td class="word">梳髻</td><td class="jyutping">sōgai</td></tr>
-    <tr><td class="word">梳辮</td><td class="jyutping">sōbīn</td></tr>
-    <tr><td class="word">蔭</td><td class="jyutping">yām</td></tr>
-    <tr><td class="word">的水</td><td class="jyutping">dikséui</td></tr>
-    <tr><td class="word">電髮</td><td class="jyutping">dihnaat</td></tr>
-    <tr><td class="word">吹頭髮</td><td class="jyutping">chēui tǎuhfaat</td></tr>
-    <tr><td class="word">焗油</td><td class="jyutping">guhkyàuh</td></tr>
-    <tr><td class="word">gel頭</td><td class="jyutping">gel tǎuh</td></tr>
-    <tr><td class="word">恤髮</td><td class="jyutping">sēutfaat</td></tr>
-    <tr><td class="word">偷薄</td><td class="jyutping">tāubohk</td></tr>
-    <tr><td class="word">髮型屋</td><td class="jyutping">faatyihng'ük / faatyihngngük</td></tr>
-    <tr><td class="word">染髮</td><td class="jyutping">yíhmfaat</td></tr>
-    <tr><td class="word">飛髮鋪</td><td class="jyutping">fēifaatpóu</td></tr>
-  </table>
-
-  <h3 style="margin:20px 0 10px;color:#555;">3.5 訂製服裝</h3>
-  <table class="vocab-table">
-    <tr><th>詞語</th><th>粵拼</th></tr>
-    <tr><td class="word">試衫</td><td class="jyutping">sisāam</td></tr>
-    <tr><td class="word">大碼</td><td class="jyutping">daaih MÁH</td></tr>
-    <tr><td class="word">車衫</td><td class="jyutping">chē sāam</td></tr>
-    <tr><td class="word">加大碼</td><td class="jyutping">gādāaih MÁH</td></tr>
-    <tr><td class="word">裁縫</td><td class="jyutping">choihfūng</td></tr>
-    <tr><td class="word">闊</td><td class="jyutping">fut</td></tr>
-    <tr><td class="word">度身訂做</td><td class="jyutping">dohk sǎn dehngjǒu</td></tr>
-    <tr><td class="word">窄</td><td class="jyutping">jaak</td></tr>
-    <tr><td class="word">碼數</td><td class="jyutping">máhsou</td></tr>
-    <tr><td class="word">緊</td><td class="jyutping">gán</td></tr>
-    <tr><td class="word">細碼</td><td class="jyutping">saimáh</td></tr>
-    <tr><td class="word">啱身</td><td class="jyutping">āamsǎn / ngāamsǎn</td></tr>
-    <tr><td class="word">中碼</td><td class="jyutping">jūngmáh</td></tr>
-    <tr><td class="word">好 fit</td><td class="jyutping">hǒu fit</td></tr>
-  </table>
-
-  <h3 style="margin:20px 0 10px;color:#555;">3.6 附加詞彙粵普對照表</h3>
-  <table class="vocab-table">
-    <tr><th>粵語</th><th></th><th>释义</th><th></th></tr>
-    <tr><td class="word">公仔</td><td class="jyutping"></td><td class="meaning">人物圖案；毛絨玩具，玩具娃娃；人形模特</td></tr>
-    <tr><td class="word">咖士咩</td><td class="jyutping"></td><td class="meaning">開司米</td></tr>
-    <tr><td class="word">喱士</td><td class="jyutping"></td><td class="meaning">蕾絲</td></tr>
-    <tr><td class="word">打理</td><td class="jyutping"></td><td class="meaning">保養（衣物、頭髮、物品）；維持（髮型）；照管（生意）</td></tr>
-    <tr><td class="word">甩色</td><td class="jyutping"></td><td class="meaning">掉色</td></tr>
-    <tr><td class="word">襠</td><td class="jyutping"></td><td class="meaning">耐穿；耐用</td></tr>
-    <tr><td class="word">渠</td><td class="jyutping"></td><td class="meaning">皺</td></tr>
-    <tr><td class="word">襪褲</td><td class="jyutping"></td><td class="meaning">褲襪</td></tr>
-    <tr><td class="word">心口針</td><td class="jyutping"></td><td class="meaning">胸針</td></tr>
-    <tr><td class="word">手釧</td><td class="jyutping"></td><td class="meaning">手鐲</td></tr>
-    <tr><td class="word">黑超</td><td class="jyutping"></td><td class="meaning">墨鏡的俗稱</td></tr>
-    <tr><td class="word">陸軍裝</td><td class="jyutping"></td><td class="meaning">板寸，寸頭</td></tr>
-    <tr><td class="word">蔭</td><td class="jyutping"></td><td class="meaning">劉海</td></tr>
-    <tr><td class="word">的水</td><td class="jyutping"></td><td class="meaning">鬢角</td></tr>
-    <tr><td class="word">gel頭</td><td class="jyutping"></td><td class="meaning">用啫喱固定髮型</td></tr>
-    <tr><td class="word">偷薄</td><td class="jyutping"></td><td class="meaning">把頭髮剪薄</td></tr>
-    <tr><td class="word">電髮</td><td class="jyutping"></td><td class="meaning">燙髮</td></tr>
-    <tr><td class="word">恤髮</td><td class="jyutping"></td><td class="meaning">稍加修剪或修飾</td></tr>
-    <tr><td class="word">飛髮鋪</td><td class="jyutping"></td><td class="meaning">理髮店</td></tr>
-    <tr><td class="word">車衫</td><td class="jyutping"></td><td class="meaning">用縫紉機做衣服</td></tr>
-    <tr><td class="word">啱身</td><td class="jyutping"></td><td class="meaning">合身</td></tr>
-    <tr><td class="word">fit</td><td class="jyutping"></td><td class="meaning">合身</td></tr>
-  </table>
+<h3 id="extra-3">3.3 配飾</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-3">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="extra" data-start="92.23" tabindex="0"><th class="word" scope="row">襪褲</th><td class="jyutping" style='--label:"粵拼"'>mahtfu</td></tr>
+    <tr data-audio="extra" data-start="108.92" tabindex="0"><th class="word" scope="row">頸鏈</th><td class="jyutping" style='--label:"粵拼"'>génglihn</td></tr>
+    <tr data-audio="extra" data-start="94.54" tabindex="0"><th class="word" scope="row">腰帶</th><td class="jyutping" style='--label:"粵拼"'>yīudaai</td></tr>
+    <tr data-audio="extra" data-start="111.11" tabindex="0"><th class="word" scope="row">髮夾</th><td class="jyutping" style='--label:"粵拼"'>faatgíp</td></tr>
+    <tr data-audio="extra" data-start="96.70" tabindex="0"><th class="word" scope="row">心口針</th><td class="jyutping" style='--label:"粵拼"'>sāmháujām</td></tr>
+    <tr data-audio="extra" data-start="97.80" tabindex="0"><th class="word" scope="row">橡筋</th><td class="jyutping" style='--label:"粵拼"'>jeuhnggān</td></tr>
+    <tr data-audio="extra" data-start="99.24" tabindex="0"><th class="word" scope="row">耳環</th><td class="jyutping" style='--label:"粵拼"'>yíhwáan</td></tr>
+    <tr data-audio="extra" data-start="100.13" tabindex="0"><th class="word" scope="row">頭箍</th><td class="jyutping" style='--label:"粵拼"'>tàuhkū</td></tr>
+    <tr data-audio="extra" data-start="101.42" tabindex="0"><th class="word" scope="row">戒指</th><td class="jyutping" style='--label:"粵拼"'>gaaijí</td></tr>
+    <tr data-audio="extra" data-start="123.45" tabindex="0"><th class="word" scope="row">太陽眼鏡</th><td class="jyutping" style='--label:"粵拼"'>taaiyèuhngngáahngéng</td></tr>
+    <tr data-audio="extra" data-start="103.64" tabindex="0"><th class="word" scope="row">手鐲</th><td class="jyutping" style='--label:"粵拼"'>sáujuhk</td></tr>
+    <tr data-audio="extra" data-start="126.28" tabindex="0"><th class="word" scope="row">黑超</th><td class="jyutping" style='--label:"粵拼"'>hākchīu</td></tr>
+    <tr data-audio="extra" data-start="106.18" tabindex="0"><th class="word" scope="row">手鏈</th><td class="jyutping" style='--label:"粵拼"'>sáulín</td></tr>
+  </tbody>
+</table>
 </div>
 
-<!-- ======================== SECTION 4: 語音練習 ======================== -->
-<div class="section" id="phonetic">
-  <div class="section-title">4 語音練習：粵普聲母相異字例</div>
-  <div class="audio-bar"><label>🔊 語音練習：</label><audio controls preload="none"><source src="../audio/Lesson03_5.mp3" type="audio/mpeg"></audio></div>
-
-  <h3 style="margin:20px 0 10px;color:#555;">4.1 g - k</h3>
-  <table class="vocab-table phonetic-table">
-  <tr><td>丐 koi</td><td>乞丐 hātkoi</td></tr>
-  <tr><td>鈣 koi</td><td>鈣質 koijāt</td></tr>
-  <tr><td>概 koi</td><td>大概 daaihkoi</td></tr>
-  </table>
-
-  <h3 style="margin:20px 0 10px;color:#555;">4.2 g - w</h3>
-  <table class="vocab-table phonetic-table">
-  <tr><td>鍋 wō</td><td>火鍋 fówō</td></tr>
-  </table>
-
-  <h3 style="margin:20px 0 10px;color:#555;">4.3 h - w</h3>
-  <table class="vocab-table phonetic-table">
-  <tr><td>話 wá</td><td>說話 syutwah</td></tr>
-  <tr><td>話 wah</td><td>或者 waahkjé</td></tr>
-  <tr><td>或 waahk</td><td>還錢 wàahnchín</td></tr>
-  <tr><td>還 wàahn</td><td>環境 wàahnging</td></tr>
-  <tr><td>環 wàahn</td><td>飛來橫禍 fēiláihuàahngwoh</td></tr>
-  <tr><td>橫 wàahng</td><td>懷孕 wàaihyahn</td></tr>
-  <tr><td>懷 wáaih</td><td>壞人 waaiahyàn</td></tr>
-  <tr><td>壞 waaiah</td><td>靈魂 lihngwáhn</td></tr>
-  <tr><td>魂 wāhn</td><td>宏觀調控 wàhngguān tiáohuòng</td></tr>
-  <tr><td>宏 wàhng</td><td>恩惠 yānwai</td></tr>
-  <tr><td>惠 wai</td><td>智慧 jiwi</td></tr>
-  <tr><td>慧 wai</td><td>聰慧 chūngwaih</td></tr>
-  <tr><td>慧 waih</td><td>和尚 wòhséung</td></tr>
-  <tr><td>和 wòh</td><td>禍不單行 wohbátdaanbàhng</td></tr>
-  <tr><td>禍 wòh</td><td>黃葉 wòngyihp</td></tr>
-  <tr><td>黃 wòng</td><td>皇家飯 wòngggáfaahn</td></tr>
-  <tr><td>皇 wòng</td><td>戶口 wuhháú</td></tr>
-  <tr><td>戶 wuh</td><td>胡同 wùhtúhng</td></tr>
-  <tr><td>胡 wùh</td><td>二胡 yihwú</td></tr>
-  <tr><td>胡 wú</td><td>一塌糊塗 yàttaapwùhtòuh</td></tr>
-  <tr><td>糊 wùh</td><td>五湖四海 nghwùhseihói</td></tr>
-  <tr><td>湖 wùh</td><td>回應 wùihying</td></tr>
-  <tr><td>回 wùih</td><td>大會堂 daaih wuihtòng</td></tr>
-  <tr><td>會 wuih</td><td>生活 sāngwuht</td></tr>
-  <tr><td>活 wuht</td><td></td></tr>
-  </table>
-
-  <h3 style="margin:20px 0 10px;color:#555;">4.4 h - f</h3>
-  <table class="vocab-table phonetic-table">
-  <tr><td>花 fà</td><td>花花公子 fàfà gūngjí</td></tr>
-  <tr><td>化 fà</td><td>食古不化 sihkgú bátfà</td></tr>
-  <tr><td>輝 fái</td><td>輝煌 fáiwohnng</td></tr>
-  <tr><td>婚 fān</td><td>盲婚啞嫁 máahngfān ága</td></tr>
-  <tr><td>昏 fān</td><td>昏花 fānfà</td></tr>
-  <tr><td>忽 fāt</td><td>忽左忽右 fājiò fatyauk</td></tr>
-  <tr><td>火 fó</td><td>火雞 fógāi</td></tr>
-  <tr><td>伙 fó</td><td>伙記 fóghei</td></tr>
-  <tr><td>顆 fó</td><td>一顆心 yāt fò sām</td></tr>
-  <tr><td>貨 fo</td><td>貨真價實 fojān gasaht</td></tr>
-  <tr><td>慌 fōng</td><td>慌失失 fōngsātsāt</td></tr>
-  <tr><td>谎 fōng</td><td>謊言 fōngyīhn</td></tr>
-  <tr><td>呼 fū</td><td>嗚呼哀哉 wūfū oījōi</td></tr>
-  <tr><td>乎 fùh</td><td>之手者也 jīfùhjúéh</td></tr>
-  <tr><td>虎 fù</td><td>虎頭蛇尾 fùtàuh sèméih</td></tr>
-  <tr><td>灰 fùì</td><td>灰頭灰腦 fùìtàuh fùìnouh</td></tr>
-  <tr><td>恢 fùì</td><td>恢復 fùìfuhk</td></tr>
-  <tr><td>悔 fui</td><td>悔不當初 fui būtdōngchō</td></tr>
-  </table>
-
+<h3 id="extra-4">3.4 髮型及頭髮護理</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-4">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="extra" data-start="136.96" tabindex="0"><th class="word" scope="row">直髮</th><td class="jyutping" style='--label:"粵拼"'>jihkfaat</td></tr>
+    <tr data-audio="extra" data-start="139.23" tabindex="0"><th class="word" scope="row">鬈髮</th><td class="jyutping" style='--label:"粵拼"'>kỳuhnfaat</td></tr>
+    <tr data-audio="extra" data-start="141.55" tabindex="0"><th class="word" scope="row">陸軍裝</th><td class="jyutping" style='--label:"粵拼"'>luhkgwānjōng</td></tr>
+    <tr data-audio="extra" data-start="143.98" tabindex="0"><th class="word" scope="row">光頭</th><td class="jyutping" style='--label:"粵拼"'>gwōngtàuh</td></tr>
+    <tr data-audio="extra" data-start="146.36" tabindex="0"><th class="word" scope="row">紫馬尾</th><td class="jyutping" style='--label:"粵拼"'>jímáhméih</td></tr>
+    <tr data-audio="extra" data-start="148.81" tabindex="0"><th class="word" scope="row">梳髻</th><td class="jyutping" style='--label:"粵拼"'>sōgai</td></tr>
+    <tr data-audio="extra" data-start="151.55" tabindex="0"><th class="word" scope="row">梳辮</th><td class="jyutping" style='--label:"粵拼"'>sōbīn</td></tr>
+    <tr data-audio="extra" data-start="154.35" tabindex="0"><th class="word" scope="row">蔭</th><td class="jyutping" style='--label:"粵拼"'>yam</td></tr>
+    <tr data-audio="extra" data-start="156.52" tabindex="0"><th class="word" scope="row">的水</th><td class="jyutping" style='--label:"粵拼"'>dīkséui</td></tr>
+    <tr data-audio="extra" data-start="170.09" tabindex="0"><th class="word" scope="row">電髮</th><td class="jyutping" style='--label:"粵拼"'>dihnfaat</td></tr>
+    <tr data-audio="extra" data-start="159.20" tabindex="0"><th class="word" scope="row">吹頭髮</th><td class="jyutping" style='--label:"粵拼"'>chēuitàuhfaat</td></tr>
+    <tr data-audio="extra" data-start="172.81" tabindex="0"><th class="word" scope="row">焗油</th><td class="jyutping" style='--label:"粵拼"'>guhkyàuh</td></tr>
+    <tr data-audio="extra" data-start="161.92" tabindex="0"><th class="word" scope="row">gel頭</th><td class="jyutping" style='--label:"粵拼"'>tàuh</td></tr>
+    <tr data-audio="extra" data-start="116.20" tabindex="0"><th class="word" scope="row">恤髮</th><td class="jyutping" style='--label:"粵拼"'>sēutfaat</td></tr>
+    <tr data-audio="extra" data-start="164.66" tabindex="0"><th class="word" scope="row">偷薄</th><td class="jyutping" style='--label:"粵拼"'>tāubohk</td></tr>
+    <tr data-audio="extra" data-start="177.98" tabindex="0"><th class="word" scope="row">髮型屋</th><td class="jyutping" style='--label:"粵拼"'>faatyìhngūk</td></tr>
+    <tr data-audio="extra" data-start="167.52" tabindex="0"><th class="word" scope="row">染髮</th><td class="jyutping" style='--label:"粵拼"'>yíhmfaat</td></tr>
+    <tr data-audio="extra" data-start="175.17" tabindex="0"><th class="word" scope="row">飛髮鋪</th><td class="jyutping" style='--label:"粵拼"'>fēifaatpōu</td></tr>
+  </tbody>
+</table>
 </div>
+
+<h3 id="extra-5">3.5 訂製服裝</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-5">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="extra" data-start="193.53" tabindex="0"><th class="word" scope="row">試衫</th><td class="jyutping" style='--label:"粵拼"'>sisāam</td></tr>
+    <tr data-audio="extra" data-start="211.06" tabindex="0"><th class="word" scope="row">大碼</th><td class="jyutping" style='--label:"粵拼"'>daaihmáh</td></tr>
+    <tr data-audio="extra" data-start="213.94" tabindex="0"><th class="word" scope="row">車衫</th><td class="jyutping" style='--label:"粵拼"'>chēsāam</td></tr>
+    <tr data-audio="extra" data-start="220.81" tabindex="0"><th class="word" scope="row">加大碼</th><td class="jyutping" style='--label:"粵拼"'>gādaaihmáh</td></tr>
+    <tr data-audio="extra" data-start="196.38" tabindex="0"><th class="word" scope="row">裁縫</th><td class="jyutping" style='--label:"粵拼"'>chòihfúng</td></tr>
+    <tr data-audio="extra" data-start="198.88" tabindex="0"><th class="word" scope="row">闊</th><td class="jyutping" style='--label:"粵拼"'>fut</td></tr>
+    <tr data-audio="extra" data-start="198.69" tabindex="0"><th class="word" scope="row">度身訂做</th><td class="jyutping" style='--label:"粵拼"'>douhsāndihngjouh</td></tr>
+    <tr data-audio="extra" data-start="198.83" tabindex="0"><th class="word" scope="row">窄</th><td class="jyutping" style='--label:"粵拼"'>jaak</td></tr>
+    <tr data-audio="extra" data-start="201.90" tabindex="0"><th class="word" scope="row">碼數</th><td class="jyutping" style='--label:"粵拼"'>máhsou</td></tr>
+    <tr data-audio="extra" data-start="201.85" tabindex="0"><th class="word" scope="row">緊</th><td class="jyutping" style='--label:"粵拼"'>gán</td></tr>
+    <tr data-audio="extra" data-start="204.09" tabindex="0"><th class="word" scope="row">細碼</th><td class="jyutping" style='--label:"粵拼"'>saimáh</td></tr>
+    <tr data-audio="extra" data-start="204.04" tabindex="0"><th class="word" scope="row">啱身</th><td class="jyutping" style='--label:"粵拼"'>ngāamsān</td></tr>
+    <tr data-audio="extra" data-start="206.37" tabindex="0"><th class="word" scope="row">中碼</th><td class="jyutping" style='--label:"粵拼"'>jūngmáh</td></tr>
+    <tr data-audio="extra" data-start="222.81" tabindex="0"><th class="word" scope="row">好 fit</th><td class="jyutping" style='--label:"粵拼"'>hóu</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="extra-6">3.6 附加詞彙粵普對照表</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-6">
+<table class="tbl-3">
+<colgroup><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th><th scope="col">釋義</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row">公仔</th><td class="jyutping" style='--label:"粵拼"'>gūngjái</td><td class="meaning" style='--label:"釋義"'>人物圖案；毛絨玩具，玩具娃娃；人形模特</td></tr>
+    <tr><th class="word" scope="row">咖士咩</th><td class="jyutping" style='--label:"粵拼"'>kāsihmē</td><td class="meaning" style='--label:"釋義"'>開司米</td></tr>
+    <tr><th class="word" scope="row">喱士</th><td class="jyutping" style='--label:"粵拼"'>lēisí</td><td class="meaning" style='--label:"釋義"'>蕾絲</td></tr>
+    <tr><th class="word" scope="row">打理</th><td class="jyutping" style='--label:"粵拼"'>dáléih</td><td class="meaning" style='--label:"釋義"'>保養（衣物、頭髮、物品）；維持（髮型）；照管（生意）</td></tr>
+    <tr><th class="word" scope="row">甩色</th><td class="jyutping" style='--label:"粵拼"'>lātsīk</td><td class="meaning" style='--label:"釋義"'>掉色</td></tr>
+    <tr><th class="word" scope="row">襠</th><td class="jyutping" style='--label:"粵拼"'>dōng</td><td class="meaning" style='--label:"釋義"'>耐穿；耐用</td></tr>
+    <tr><th class="word" scope="row">渠</th><td class="jyutping" style='--label:"粵拼"'>kèuih</td><td class="meaning" style='--label:"釋義"'>皺</td></tr>
+    <tr><th class="word" scope="row">襪褲</th><td class="jyutping" style='--label:"粵拼"'>mahtfu</td><td class="meaning" style='--label:"釋義"'>褲襪</td></tr>
+    <tr><th class="word" scope="row">心口針</th><td class="jyutping" style='--label:"粵拼"'>sāmháujām</td><td class="meaning" style='--label:"釋義"'>胸針</td></tr>
+    <tr><th class="word" scope="row">手釧</th><td class="jyutping" style='--label:"粵拼"'>sáuchȳun</td><td class="meaning" style='--label:"釋義"'>手鐲</td></tr>
+    <tr><th class="word" scope="row">黑超</th><td class="jyutping" style='--label:"粵拼"'>hākchīu</td><td class="meaning" style='--label:"釋義"'>墨鏡的俗稱</td></tr>
+    <tr><th class="word" scope="row">陸軍裝</th><td class="jyutping" style='--label:"粵拼"'>luhkgwānjōng</td><td class="meaning" style='--label:"釋義"'>板寸，寸頭</td></tr>
+    <tr><th class="word" scope="row">蔭</th><td class="jyutping" style='--label:"粵拼"'>yam</td><td class="meaning" style='--label:"釋義"'>劉海</td></tr>
+    <tr><th class="word" scope="row">的水</th><td class="jyutping" style='--label:"粵拼"'>dīkséui</td><td class="meaning" style='--label:"釋義"'>鬢角</td></tr>
+    <tr><th class="word" scope="row">gel頭</th><td class="jyutping" style='--label:"粵拼"'>tàuh</td><td class="meaning" style='--label:"釋義"'>用啫喱固定髮型</td></tr>
+    <tr><th class="word" scope="row">偷薄</th><td class="jyutping" style='--label:"粵拼"'>tāubohk</td><td class="meaning" style='--label:"釋義"'>把頭髮剪薄</td></tr>
+    <tr><th class="word" scope="row">電髮</th><td class="jyutping" style='--label:"粵拼"'>dihnfaat</td><td class="meaning" style='--label:"釋義"'>燙髮</td></tr>
+    <tr><th class="word" scope="row">恤髮</th><td class="jyutping" style='--label:"粵拼"'>sēutfaat</td><td class="meaning" style='--label:"釋義"'>稍加修剪或修飾</td></tr>
+    <tr><th class="word" scope="row">飛髮鋪</th><td class="jyutping" style='--label:"粵拼"'>fēifaatpōu</td><td class="meaning" style='--label:"釋義"'>理髮店</td></tr>
+    <tr><th class="word" scope="row">車衫</th><td class="jyutping" style='--label:"粵拼"'>chēsāam</td><td class="meaning" style='--label:"釋義"'>用縫紉機做衣服</td></tr>
+    <tr><th class="word" scope="row">啱身</th><td class="jyutping" style='--label:"粵拼"'>ngāamsān</td><td class="meaning" style='--label:"釋義"'>合身</td></tr>
+    <tr><th class="word" scope="row">fit</th><td class="jyutping" style='--label:"粵拼"'></td><td class="meaning" style='--label:"釋義"'>合身</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section class="section" id="phonetic">
+  <h2 class="section-title" id="phonetic-title">4 語音練習：粵普聲母相異字例</h2>
+  <audio data-section="phonetic" preload="none" src="../audio/Lesson03_5.mp3"></audio>
+<h3 id="phon-1">4.1 g - k</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-1">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="15.08" tabindex="0">丐</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="15.08">koi</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="15.41" tabindex="0">乞丐</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="15.41">hātkoi</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="16.42" tabindex="0">鈣</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="16.42">koi</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="17.06" tabindex="0">鈣質</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="17.06">koijāt</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="19.91" tabindex="0">概</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="19.91">koi</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="20.52" tabindex="0">大概</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="20.52">daaihkoi</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phon-2">4.2 g - w</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-2">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="22.26" tabindex="0">鍋</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="22.26">wō</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="23.58" tabindex="0">火鍋</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="23.58">fówō</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phon-3">4.3 h - w</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-3">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="33.46" tabindex="0">話</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="33.46">wah</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="34.67" tabindex="0">說話</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="34.67">sutwah</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="38.76" tabindex="0">話</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="38.76">wah</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="38.76" tabindex="0">或者</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="38.76">waahkjé</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="42.84" tabindex="0">或</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="42.84">waahk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="42.84" tabindex="0">還錢</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="42.84">wàahnchín</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="47.31" tabindex="0">還</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="47.31">wàahn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="47.31" tabindex="0">環境</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="47.31">wàahngíng</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="51.39" tabindex="0">環</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="51.39">wàahn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="51.39" tabindex="0">飛來橫禍</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="51.39">fēilòihwàahngwoh</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="55.35" tabindex="0">橫</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="55.35">wàahng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="56.98" tabindex="0">懷孕</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="56.98">wàaihyahn</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="61.17" tabindex="0">懷</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="61.17">wàaih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="61.17" tabindex="0">壞人</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="61.17">waaihyàhn</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="61.17" tabindex="0">壞</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="61.17">waaih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="61.62" tabindex="0">靈魂</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="61.62">lìhngwàhn</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="65.52" tabindex="0">魂</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="65.52">wàhn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="68.27" tabindex="0">宏觀調控</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="68.27">wàhnggūntìuhhung</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="75.71" tabindex="0">宏</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="75.71">wàhng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="75.71" tabindex="0">恩惠</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="75.71">yānwaih</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="79.66" tabindex="0">惠</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="79.66">waih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="79.66" tabindex="0">智慧</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="79.66">jiwai</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="82.53" tabindex="0">慧</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="82.53">waih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="83.86" tabindex="0">聰慧</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="83.86">chūngwaih</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="86.58" tabindex="0">慧</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="86.58">waih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="86.79" tabindex="0">和尚</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="86.79">wòhséung</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="87.99" tabindex="0">和</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="87.99">wòh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="87.99" tabindex="0">禍不單行</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="87.99">wohbātdāanhàhng</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="92.09" tabindex="0">禍</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="92.09">woh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="97.04" tabindex="0">黃葉</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="97.04">wòhngyihp</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="101.23" tabindex="0">黃</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="101.23">wòhng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="101.23" tabindex="0">皇家飯</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="101.23">wòhnggāfaahn</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="104.69" tabindex="0">皇</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="104.69">wòhng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="104.69" tabindex="0">戶口</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="104.69">wuhháu</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="109.62" tabindex="0">戶</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="109.62">wuh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="109.62" tabindex="0">胡同</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="109.62">wùhtùhng</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="111.80" tabindex="0">胡</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="111.80">wùh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="112.03" tabindex="0">二胡</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="112.03">yihwú</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="113.06" tabindex="0">胡</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="113.06">wùh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="114.54" tabindex="0">一塌糊塗</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="114.54">yāttaapwùhtòuh</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="121.91" tabindex="0">糊</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="121.91">wùh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="121.91" tabindex="0">五湖四海</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="121.91">ńghwùhseihói</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="126.98" tabindex="0">湖</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="126.98">wùh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="126.98" tabindex="0">回應</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="126.98">wùihying</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="129.41" tabindex="0">回</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="129.41">wùih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="129.41" tabindex="0">大會堂</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="129.41">daaihwúitòhng</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="135.38" tabindex="0">會</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="135.38">wuih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="135.38" tabindex="0">生活</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="135.38">sāngwuht</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="134.03" tabindex="0">活</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="134.03">wuht</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="134.03" tabindex="0"></td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="134.03"></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phon-4">4.4 h - f</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-4">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="138.53" tabindex="0">花</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="138.53">fā</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="142.13" tabindex="0">花花公子</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="142.13">fāfāgūngjí</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="144.91" tabindex="0">化</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="144.91">fa</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="146.16" tabindex="0">食古不化</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="146.16">sihkgúbātfa</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="149.03" tabindex="0">輝</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="149.03">fāi</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="150.40" tabindex="0">輝煌</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="150.40">fāiwòhng</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="152.58" tabindex="0">婚</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="152.58">fān</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="153.89" tabindex="0">盲婚啞嫁</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="153.89">màahngfānága</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="156.98" tabindex="0">昏</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="156.98">fān</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="158.25" tabindex="0">昏花</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="158.25">fānfā</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="160.62" tabindex="0">忽</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="160.62">fāt</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="161.88" tabindex="0">忽左忽右</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="161.88">fātjófātyauh</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="164.86" tabindex="0">火</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="164.86">fó</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="166.18" tabindex="0">火雞</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="166.18">fógāi</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="168.43" tabindex="0">伙</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="168.43">fó</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="168.74" tabindex="0">伙記</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="168.74">fógei</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="172.11" tabindex="0">顆</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="172.11">fó</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="173.60" tabindex="0">一顆心</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="173.60">yātfósām</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="176.24" tabindex="0">貨</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="176.24">fo</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="176.59" tabindex="0">貨真價實</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="176.59">fojāngasaht</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="182.19" tabindex="0">慌</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="182.19">fōng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="182.19" tabindex="0">慌失失</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="182.19">fōngsātsāt</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="184.82" tabindex="0">谎</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="184.82">fōng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="185.27" tabindex="0">謊言</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="185.27">fōngyìhn</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="188.44" tabindex="0">呼</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="188.44">fū</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="188.74" tabindex="0">嗚呼哀哉</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="188.74">wūfūōijōi</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="193.16" tabindex="0">乎</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="193.16">fùh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="193.44" tabindex="0">之手者也</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="193.44">jīsáujéyáh</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="197.78" tabindex="0">虎</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="197.78">fú</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="199.35" tabindex="0">虎頭蛇尾</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="199.35">fútàuhsèhméih</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="202.57" tabindex="0">灰</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="202.57">fūi</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="204.42" tabindex="0">灰頭灰腦</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="204.42">fūitàuhfūinóuh</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="207.98" tabindex="0">恢</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="207.98">fūi</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="208.38" tabindex="0">恢復</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="208.38">fūifuhk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="213.70" tabindex="0">悔</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="213.70">fui</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="213.70" tabindex="0">悔不當初</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="213.70">fuibātdōngchō</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
 <footer>粵語速成 中級教材 · 第3課 · Generated by LeoneZhu</footer>
-
 </div>
-
-<button id="global-stop" title="停止所有音頻">❚❚</button>
-
-<script>(function(){var audio=document.querySelectorAll('audio');var btn=document.getElementById('global-stop');function updateBtn(){var any=false;audio.forEach(function(a){if(!a.paused){any=true;}});btn.style.display=any?'flex':'none'}audio.forEach(function(a){a.addEventListener('play',updateBtn);a.addEventListener('pause',updateBtn);a.addEventListener('ended',updateBtn)});btn.addEventListener('click',function(){audio.forEach(function(a){a.pause()})});window.setInterval(updateBtn,500);updateBtn()})();</script>
+<button id="global-stop" type="button" title="停止所有音頻" aria-label="停止所有音頻">❚❚</button>
+<script>(function(){
+var audios={},list=[];
+Array.prototype.forEach.call(document.querySelectorAll('audio[data-section]'),function(a){audios[a.getAttribute('data-section')]=a;list.push(a)});
+var btn=document.getElementById('global-stop');
+function updateBtn(){var any=list.some(function(a){return !a.paused});btn.style.display=any?'flex':'none'}
+document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='AUDIO'){list.forEach(function(a){if(a!==e.target){a.pause()}})}},true);
+list.forEach(function(a){a.addEventListener('play',updateBtn);a.addEventListener('pause',updateBtn);a.addEventListener('ended',updateBtn)});
+btn.addEventListener('click',function(){list.forEach(function(a){a.pause()})});
+function seek(a,t){
+  var go=function(){if(a.seekable.length&&a.seekable.end(a.seekable.length-1)>=t){a.currentTime=t;a.play();return}var p=a.play();if(p&&p.catch){p.catch(function(){})}setTimeout(go,150)};
+  if(a.readyState>=1){go()}else{a.addEventListener('loadedmetadata',go,{once:true});a.load()}}
+var targets=Array.prototype.slice.call(document.querySelectorAll('[data-start][data-audio]'));
+var lastUserScroll=0;
+['wheel','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){lastUserScroll=Date.now()},{passive:true})});
+function reveal(el){if(!el||Date.now()-lastUserScroll<2000){return}var r=el.getBoundingClientRect(),top=Math.max(80,innerHeight*0.18),bottom=innerHeight*0.82;if(r.top<top||r.bottom>bottom){el.scrollIntoView({behavior:(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'center'})}}
+targets.forEach(function(el){var a=audios[el.getAttribute('data-audio')],t=parseFloat(el.getAttribute('data-start'));if(!a||isNaN(t)){return}
+  el.classList.add('playable');
+  el.addEventListener('click',function(){seek(a,t)});
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();seek(a,t)}});
+});
+var lesson=audios.lesson;
+if(lesson){
+  var blocks=targets.filter(function(el){return el.getAttribute('data-audio')==='lesson'}),current=null;
+  function highlight(){var t=lesson.currentTime,act=null;if(!lesson.paused){for(var i=blocks.length-1;i>=0;i--){if(t>=parseFloat(blocks[i].getAttribute('data-start'))-0.05){act=blocks[i];break}}}
+    if(act!==current){if(current){current.classList.remove('active')}current=act;if(current){current.classList.add('active');reveal(current)}}}
+  lesson.addEventListener('timeupdate',highlight);lesson.addEventListener('seeked',highlight);lesson.addEventListener('pause',highlight);lesson.addEventListener('ended',highlight);
+}
+var items=targets.filter(function(el){return el.tagName!=='ARTICLE'}),item=null;
+function highlightItem(){var act=null,tt=-Infinity;list.forEach(function(a){if(!a.paused){var t=a.currentTime;items.forEach(function(el){var s=parseFloat(el.getAttribute('data-start'));if(el.getAttribute('data-audio')===a.getAttribute('data-section')&&t>=s-0.05&&s>tt){act=el;tt=s}})}});
+  if(act!==item){if(item){item.classList.remove('active')}item=act;if(item){item.classList.add('active');reveal(item)}}}
+list.forEach(function(a){a.addEventListener('timeupdate',highlightItem);a.addEventListener('seeked',highlightItem);a.addEventListener('pause',highlightItem);a.addEventListener('ended',highlightItem)});
+updateBtn()})();</script>
 </body>
 </html>

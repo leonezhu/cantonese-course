@@ -5,532 +5,563 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>第2課 體驗香港美食 — 粵語速成 中級</title>
 <style>
-*{ margin:0;padding:0;box-sizing:border-box; }
-body{ font-family:"Noto Serif TC","Source Han Serif TC","PMingLiu",serif;background:#fdfdfd;color:#333;line-height:1.8; }
-.container{ max-width:800px;margin:0 auto;padding:20px; }
-h1{ font-size:1.8em;text-align:center;margin:30px 0 10px; }
-.subtitle{ text-align:center;color:#888;margin-bottom:30px;font-size:0.9em; }
-.section{ margin:40px 0; }
-.section-title{ font-size:1.4em;border-bottom:2px solid #ddd;padding-bottom:8px;margin-bottom:20px; }
-.dialogue-block{ margin:20px 0;padding:15px;background:#fafafa;border-radius:8px; }
-.speaker{ font-weight:bold;color:#c0392b;margin-bottom:8px;font-size:1.1em; }
-.line{ display:flex;gap:20px;margin:8px 0;flex-wrap:wrap; }
-.pinyin{ flex:1;min-width:250px;color:#666;font-size:0.95em; }
-.cantonese{ flex:1;min-width:250px;font-size:1.1em; }
-.mandarin{ flex:1;min-width:250px;color:#888;font-size:0.95em; }
-.audio-bar{ margin:15px 0;display:flex;align-items:center;gap:10px; }
-.audio-bar label{ font-weight:bold;color:#555;white-space:nowrap; }
-.audio-bar audio{ flex:1;height:40px; }
-.vocab-table{ width:100%;border-collapse:collapse; }
-.vocab-table th{ background:#eee;padding:10px;text-align:left;font-weight:bold; }
-.vocab-table td{ padding:8px 10px;border-bottom:1px solid #eee; }
-.vocab-table tr:hover{ background:#f9f9f9; }
-.word{ font-size:1.1em;font-weight:bold;color:#2c3e50; }
-.jyutping{ color:#888;font-size:0.9em; }
-.meaning{ color:#555; }
-.nav{ position:sticky;top:0;background:#fff;border-bottom:1px solid #eee;padding:10px 0;z-index:100; }
-.nav a{ margin-right:15px;text-decoration:none;color:#666;font-size:0.9em; }
-.nav a:hover{ color:#c0392b; }
-footer{ text-align:center;margin-top:60px;padding:20px;color:#aaa;font-size:0.8em; }
-.phonetic-table td{ padding:6px 10px;border-bottom:1px solid #eee; }
-.phonetic-table td:first-child{ font-weight:bold; }
-.directory-table{ width:100%;max-width:500px;margin:0 auto;border-collapse:collapse; }
-.directory-table th{ background:#eee;padding:12px;text-align:left;font-weight:bold; }
-.directory-table td{ padding:10px 12px;border-bottom:1px solid #eee; }
-.directory-table tr:hover{ background:#f9f9f9; }
-.directory-table a{ color:#2c3e50;text-decoration:none;font-weight:bold; }
-.directory-table a:hover{ color:#c0392b; }
-#global-stop{ position:fixed;bottom:20px;right:20px;background:#c0392b;color:#fff;border:none;border-radius:50%;width:50px;height:50px;font-size:1.5em;cursor:pointer;z-index:9999;box-shadow:0 2px 10px rgba(0,0,0,0.3);display:none;align-items:center;justify-content:center; }
-#global-stop:hover{ background:#e74c3c; }
+:root{ --fs-xs:.8125rem; --fs-sm:.875rem; --fs-md:.9375rem; --fs-base:1rem; --fs-body:1.0625rem; --fs-lg:1.25rem; --fs-xl:1.5rem; --fs-2xl:2rem;
+  --ink:#2a2a2a; --ink-2:#5a5a5a; --ink-3:#8c8c8c; --paper:#fdfcfa; --panel:#f5f4f0; --line:#e4e2dc; --line-2:#c9c7c0;
+  --accent:#b23b2e; --accent-soft:#f8ebe8; --nav-h:2.85rem; }
+*{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; }
+body{ margin:0; font-family:"Noto Serif TC","Source Han Serif TC","PMingLiu","Songti TC",serif; font-size:var(--fs-body); line-height:1.7; color:var(--ink); background:var(--paper); overflow-wrap:break-word; }
+.container{ max-width:50rem; margin:0 auto; padding:0 1.25rem 3rem; }
+h1{ font-size:var(--fs-2xl); font-weight:700; line-height:1.3; text-align:center; margin:2.5rem 0 .5rem; text-wrap:balance; }
+.subtitle{ margin:0 0 2rem; text-align:center; font-size:var(--fs-sm); color:var(--ink-3); }
+.nav{ position:sticky; top:0; z-index:100; display:flex; flex-wrap:wrap; gap:.25rem 1.5rem; margin:0 -1.25rem 1rem; padding:.65rem 1.25rem; background:rgba(253,252,250,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); font-size:var(--fs-sm); }
+.nav a{ color:var(--ink-2); text-decoration:none; }
+.nav a:hover{ color:var(--accent); }
+.section{ margin:3rem 0; scroll-margin-top:calc(var(--nav-h) + 1rem); }
+.section-title{ margin:0 0 .75rem; padding-bottom:.5rem; font-size:var(--fs-xl); font-weight:600; line-height:1.3; border-bottom:2px solid var(--line-2); text-wrap:balance; }
+h3{ margin:1.75rem 0 .5rem; font-size:var(--fs-base); font-weight:600; line-height:1.4; color:var(--ink-2); }
+
+audio[data-section]{ display:none; }
+
+.dialogue{ display:grid; gap:.875rem; }
+.line-block{ margin:0; padding:.8rem 1rem .9rem 1.1rem; background:var(--panel); border-inline-start:3px solid transparent; border-radius:0 .5rem .5rem 0; transition:background-color .2s, border-color .2s; }
+.line-block.active{ background:var(--accent-soft); border-inline-start-color:var(--accent); }
+.line-head{ margin-bottom:.1rem; }
+.speaker{ font-size:var(--fs-base); font-weight:600; color:var(--accent); }
+.playable{ cursor:pointer; }
+.line-block:focus-visible, tr[data-audio]:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+.cn{ margin:0; font-size:var(--fs-lg); line-height:1.75; }
+.cn ruby{ ruby-position:over; ruby-align:center; margin-inline:.04em; }
+.cn rt{ font-size:.58em; font-family:inherit; font-weight:400; line-height:1.3; letter-spacing:0; color:var(--ink-2); }
+.md{ margin:.2rem 0 0; font-size:var(--fs-md); line-height:1.65; color:var(--ink-2); text-wrap:pretty; }
+.notes p{ margin:.5rem 0; }
+
+.table-wrap{ max-width:100%; margin:0 0 1.5rem; border:1px solid var(--line); border-radius:.375rem; container-type:inline-size; }
+table{ width:100%; border-collapse:separate; border-spacing:0; font-size:var(--fs-md); }
+th, td{ padding:.45rem .8rem; line-height:1.5rem; text-align:start; vertical-align:top; border-bottom:1px solid var(--line); }
+thead th{ position:sticky; top:var(--nav-h); z-index:1; background:var(--panel); color:var(--ink-2); font-size:var(--fs-sm); font-weight:600; white-space:nowrap; border-bottom:1px solid var(--line-2); }
+tbody th{ font-size:var(--fs-base); font-weight:600; color:var(--ink); white-space:nowrap; }
+tbody tr:last-child > *{ border-bottom:0; }
+tbody tr:nth-child(even){ background:rgba(0,0,0,.02); }
+tbody tr:hover{ background:var(--accent-soft); }
+tbody tr.active{ background:var(--accent-soft); box-shadow:inset 3px 0 0 var(--accent); }
+tbody th.active, tbody td.active{ background:var(--accent-soft); }
+.jyutping{ color:var(--ink-2); font-size:var(--fs-sm); }
+.meaning{ color:var(--ink-2); }
+.tbl-2 col:nth-child(1){ width:40%; } .tbl-2 col:nth-child(2){ width:60%; }
+.tbl-3 col:nth-child(1){ width:30%; } .tbl-3 col:nth-child(2){ width:32%; } .tbl-3 col:nth-child(3){ width:38%; }
+.tbl-4 col:nth-child(1){ width:14%; } .tbl-4 col:nth-child(2){ width:30%; } .tbl-4 col:nth-child(3){ width:26%; } .tbl-4 col:nth-child(4){ width:30%; }
+@container (width < 30rem){
+  thead{ display:none; }
+  table, tbody, tr, th, td{ display:block; }
+  tr{ padding:.5rem .8rem; border-bottom:1px solid var(--line); }
+  tbody tr:last-child{ border-bottom:0; }
+  th, td{ padding:.1rem 0; border:0; }
+  tbody th{ font-size:var(--fs-body); white-space:normal; }
+  td.jyutping, td.meaning{ display:flex; gap:.6rem; }
+  td.jyutping::before, td.meaning::before{ content:var(--label, ""); flex:none; min-width:2.6rem; padding-top:.25rem; font-size:var(--fs-xs); font-weight:600; color:var(--ink-3); }
+  td:empty{ display:none; }
+}
+
+#global-stop{ position:fixed; right:1.25rem; bottom:1.25rem; display:none; align-items:center; justify-content:center; min-width:3rem; min-height:3rem; aspect-ratio:1; padding:0; border:0; border-radius:50%; background:var(--accent); color:#fff; font-size:1.25rem; line-height:1; cursor:pointer; z-index:9999; box-shadow:0 .25rem .75rem rgba(0,0,0,.25); }
+#global-stop:hover{ background:#9a3025; }
+footer{ margin-top:4rem; padding:1.25rem 0; text-align:center; font-size:var(--fs-xs); color:var(--ink-3); }
 </style>
 </head>
 <body>
 <div class="container">
 <h1>第2課 體驗香港美食</h1>
 <p class="subtitle">粵語速成 中級教材</p>
-<div class="nav">
+<nav class="nav" aria-label="課文章節">
   <a href="../index.html">目錄</a>
   <a href="#lesson">課文</a>
   <a href="#vocab">生詞</a>
   <a href="#difficult">難讀字詞</a>
   <a href="#extra">附加詞彙</a>
   <a href="#phonetic">語音練習</a>
+</nav>
+<section class="section" id="lesson">
+  <h2 class="section-title" id="lesson-title">1 課文</h2>
+  <audio data-section="lesson" preload="none" src="../audio/Lesson02_1.mp3"></audio>
+<div class="dialogue">
+  <article class="line-block" data-audio="lesson" data-start="8.01" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>楊曉喺<rt>yèuhnghíuhái</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>做嘢<rt>jouhyéh</rt></ruby><ruby>已經<rt>yíhgīng</rt></ruby><ruby>幾年<rt>géinìhn</rt></ruby><ruby>喇<rt>la</rt></ruby>。</p>
+    <p class="md" lang="zh">杨晓在香港工作已经好几年了。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="11.59" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>如果<rt>yùhgwó</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>問<rt>mahn</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>對<rt>deui</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>乜<rt>māt</rt></ruby><ruby>嘢<rt>yéh</rt></ruby><ruby>印象<rt>yanjeuhng</rt></ruby><ruby>最<rt>jeui</rt></ruby><ruby>深<rt>sām</rt></ruby>，<ruby>佢<rt>kéuih</rt></ruby><ruby>一定<rt>yātdihng</rt></ruby><ruby>會<rt>wuih</rt></ruby><ruby>答<rt>daap</rt></ruby>「<ruby>係<rt>haih</rt></ruby>『<ruby>食<rt>sihk</rt></ruby>』」。</p>
+    <p class="md" lang="zh">如果你问他对香港什么印象最深，他一定会回答“是‘吃’”。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="18.09" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>點解<rt>dímgáai</rt></ruby><ruby>呢<rt>nē</rt></ruby>？</p>
+    <p class="md" lang="zh">为什么呢？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="19.42" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>喺<rt>hái</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby>，<ruby>你<rt>néih</rt></ruby><ruby>行<rt>hohng</rt></ruby><ruby>出街<rt>chēutgāai</rt></ruby><ruby>睇<rt>tái</rt></ruby><ruby>吓<rt>há</rt></ruby>，<ruby>四圍<rt>seiwàih</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>見到<rt>gindóu</rt></ruby><ruby>食<rt>sihk</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>地方<rt>deihfōng</rt></ruby>。</p>
+    <p class="md" lang="zh">在香港，你上街看看，四周都可以看到吃饭的地方。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="26.40" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>大小<rt>daaihsíu</rt></ruby><ruby>食肆<rt>sihksi</rt></ruby><ruby>通街<rt>tūnggāai</rt></ruby><ruby>都係<rt>dōuhaih</rt></ruby>。</p>
+    <p class="md" lang="zh">大大小小的餐馆满街都是。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="29.05" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>世界<rt>saigaai</rt></ruby><ruby>各國<rt>gokgwok</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>美食<rt>méihsihk</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>呢度<rt>nēdouh</rt></ruby><ruby>搵<rt>wán</rt></ruby><ruby>到<rt>dou</rt></ruby>，<ruby>真係<rt>jānhaih</rt></ruby><ruby>包羅萬有<rt>bāaulòhmaahnyáuh</rt></ruby>。</p>
+    <p class="md" lang="zh">世界各国的美食都可以在这里找到，真是应有尽有。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="34.85" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>楊曉喺家鄉<rt>yèuhnghíuháigāhēung</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>時候<rt>sìhhauh</rt></ruby>，<ruby>從來<rt>chùhnglòih</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>未<rt>meih</rt></ruby><ruby>食過風爪<rt>sihkgwofūngjáau</rt></ruby>、<ruby>鴨掌<rt>aapjéung</rt></ruby>、<ruby>蛇羹<rt>sèhgāng</rt></ruby><ruby>嗰<rt>gó</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>嘢<rt>yéh</rt></ruby>。</p>
+    <p class="md" lang="zh">杨晓在家乡的时候，从来没吃过凤爪、鸭掌、蛇羹那些东西。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="43.80" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>起先<rt>héisīn</rt></ruby>，<ruby>佢<rt>kéuih</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>唔係<rt>mhaih</rt></ruby><ruby>敢<rt>gám</rt></ruby><ruby>試<rt>si</rt></ruby>，<ruby>覺得<rt>gokdāk</rt></ruby><ruby>呢啲<rt>nēdī</rt></ruby><ruby>嘢<rt>yéh</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>核突<rt>wahtdaht</rt></ruby>，<ruby>但係<rt>daahnhaih</rt></ruby><ruby>見到<rt>gindóu</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>香港人<rt>hēunggóngyàhn</rt></ruby><ruby>個個<rt>gogo</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>食<rt>sihk</rt></ruby><ruby>到<rt>dou</rt></ruby><ruby>津津有味<rt>jēunjēunyáuhmeih</rt></ruby>，<ruby>心諗<rt>sāmnám</rt></ruby><ruby>應該<rt>yīnggōi</rt></ruby><ruby>幾<rt>géi</rt></ruby><ruby>好味<rt>hóumeih</rt></ruby>，<ruby>瞇埋眼<rt>mēimàaihngáahn</rt></ruby><ruby>放<rt>fong</rt></ruby><ruby>一嚿<rt>yātgauh</rt></ruby><ruby>入口<rt>yahpháu</rt></ruby>，<ruby>果然<rt>gwóyìhn</rt></ruby><ruby>好味道<rt>hóumeihdouh</rt></ruby>，<ruby>最後<rt>jeuihauh</rt></ruby><ruby>越食越<rt>yuhtsihkyuht</rt></ruby><ruby>覺得<rt>gokdāk</rt></ruby><ruby>好食<rt>hóusihk</rt></ruby><ruby>添<rt>tīm</rt></ruby>。</p>
+    <p class="md" lang="zh">起初他不太敢尝试，觉得这些东西很恶心，可是看到香港人个个吃得津津有味，心想应该挺好吃，就眯着眼睛放了一点进嘴，果然味道很好，他越吃越觉得好吃。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="62.69" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>而家<rt>yìhgā</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>乜<rt>māt</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>食<rt>sihk</rt></ruby>：<ruby>有時<rt>yáuhsìh</rt></ruby>，<ruby>朝早<rt>jīujóu</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>朋友<rt>pàhngyáuh</rt></ruby><ruby>去<rt>heui</rt></ruby><ruby>飲<rt>yám</rt></ruby><ruby>早茶<rt>jóuchàh</rt></ruby>，<ruby>食油炸鬼送粥<rt>sihkyàuhjagwáisungjūk</rt></ruby>；<ruby>有時<rt>yáuhsìh</rt></ruby><ruby>去油麻地食<rt>heuiyàuhmàhdeihsihk</rt></ruby><ruby>潮州打冷<rt>chìuhjāudáláahng</rt></ruby>；<ruby>天冷<rt>tīnláahng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>時候<rt>sìhhauh</rt></ruby>，<ruby>又<rt>yauh</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>朋友<rt>pàhngyáuh</rt></ruby><ruby>去<rt>heui</rt></ruby><ruby>食<rt>sihk</rt></ruby><ruby>火鍋<rt>fówō</rt></ruby><ruby>或者<rt>waahkjé</rt></ruby><ruby>打邊爐<rt>dábīnlòuh</rt></ruby>；<ruby>有時<rt>yáuhsìh</rt></ruby><ruby>簡<rt>gáan</rt></ruby><ruby>簡單<rt>gáandāan</rt></ruby><ruby>單食個<rt>dāansihkgo</rt></ruby><ruby>飯盒<rt>faahnháp</rt></ruby><ruby>都幾<rt>dōugéi</rt></ruby><ruby>滋味<rt>jīmeih</rt></ruby>。</p>
+    <p class="md" lang="zh">现在他什么都吃：有时早上和朋友去喝早茶，吃油条配粥；有时去油麻地吃潮州打冷；天冷的时候，又和朋友去吃火锅或者打边炉；有时简简单单吃个盒饭也挺有滋味。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="83.69" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>不過<rt>bātgwo</rt></ruby>，<ruby>楊曉最<rt>yèuhnghíujeui</rt></ruby><ruby>鍾意<rt>jūngyi</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>茶餐廳<rt>chàhchāantēng</rt></ruby>，<ruby>因為<rt>yānwaih</rt></ruby><ruby>幫襯<rt>bōngchan</rt></ruby><ruby>茶餐廳<rt>chàhchāantēng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>多數<rt>dōsou</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>附近<rt>fuhgahn</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>街坊<rt>gāaifōng</rt></ruby><ruby>同熟客<rt>tùhngsuhkhaak</rt></ruby>，<ruby>氣氛<rt>heifān</rt></ruby><ruby>隨意<rt>chèuihyi</rt></ruby>；<ruby>而且<rt>yìhché</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>地道<rt>deihdouh</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>口味<rt>háumeih</rt></ruby>，<ruby>選擇<rt>sýunjaahk</rt></ruby><ruby>又<rt>yauh</rt></ruby><ruby>多<rt>dō</rt></ruby>，<ruby>豐儉由人<rt>fūnggihmyàuhyàhn</rt></ruby>，<ruby>又<rt>yauh</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>自由<rt>jihyàuh</rt></ruby><ruby>配搭<rt>puidaap</rt></ruby>，<ruby>自由<rt>jihyàuh</rt></ruby><ruby>加減<rt>gāgáam</rt></ruby>。</p>
+    <p class="md" lang="zh">不过杨晓最喜欢的是茶餐厅，因为光顾茶餐厅的大多是附近的街坊和熟客，气氛随意；而且是地道的香港口味，选择又多，丰俭由人，还可以自由搭配、自由加减。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="102.46" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>佢<rt>kéuih</rt></ruby><ruby>而家<rt>yìhgā</rt></ruby><ruby>識<rt>sīk</rt></ruby><ruby>用<rt>yuhng</rt></ruby><ruby>廣東話<rt>gwóngdūngwá</rt></ruby><ruby>落<rt>lohk</rt></ruby>order，<ruby>仲識<rt>juhngsīk</rt></ruby><ruby>同夥計<rt>tùhngfógai</rt></ruby><ruby>講<rt>góng</rt></ruby><ruby>要<rt>yiu</rt></ruby>「<ruby>少油<rt>síuyàuh</rt></ruby>」、「<ruby>走甜<rt>jáutìhm</rt></ruby>」、「<ruby>烘底<rt>hongdái</rt></ruby>」<ruby>等等<rt>dángdáng</rt></ruby>，<ruby>真係<rt>jānhaih</rt></ruby><ruby>成個<rt>sèhnggo</rt></ruby><ruby>香港人<rt>hēunggóngyàhn</rt></ruby><ruby>噉<rt>gám</rt></ruby>。</p>
+    <p class="md" lang="zh">他现在会用广东话点单了，还会跟伙计说“少油”、“走甜”、“烘底”等等，真像个地道的香港人。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="113.44" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>楊曉有<rt>yèuhnghíuyáuh</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>朋友<rt>pàhngyáuh</rt></ruby><ruby>老陳<rt>lóuhchàhn</rt></ruby>，<ruby>好<rt>hóu</rt></ruby><ruby>講<rt>góng</rt></ruby><ruby>究飲食<rt>gauyámsihk</rt></ruby><ruby>嘅<rt>ge</rt></ruby>。<ruby>佢<rt>kéuih</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>太太<rt>taaitáai</rt></ruby><ruby>又<rt>yauh</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>個烹飪<rt>gopāangyahm</rt></ruby><ruby>專家<rt>jȳungā</rt></ruby>。</p>
+    <p class="md" lang="zh">杨晓有个香港朋友老陈，很讲究饮食。他的太太也是个烹饪高手。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="120.86" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>有<rt>yáuh</rt></ruby><ruby>一晚<rt>yātmáahn</rt></ruby>，<ruby>佢<rt>kéuih</rt></ruby><ruby>哋<rt>deih</rt></ruby><ruby>兩夫婦<rt>léuhngfūfúh</rt></ruby><ruby>請楊曉去<rt>chíngyèuhnghíuheui</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>哋<rt>deih</rt></ruby><ruby>屋企<rt>ūkkéi</rt></ruby><ruby>食飯<rt>sihkfaahn</rt></ruby>。</p>
+    <p class="md" lang="zh">有一天晚上，他们夫妻俩请杨晓去他们家吃饭。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="125.66" tabindex="0">
+    <div class="line-head"><span class="speaker">陳太</span></div>
+    <p class="cn"><ruby>起筷<rt>héifaai</rt></ruby>！<ruby>起筷<rt>héifaai</rt></ruby>！</p>
+    <p class="md" lang="zh">动筷子吧！动筷子吧！</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="127.88" tabindex="0">
+    <div class="line-head"><span class="speaker">楊曉</span></div>
+    <p class="cn"><ruby>陳生<rt>chàhnsāang</rt></ruby>、<ruby>陳太<rt>chàhntaai</rt></ruby>，<ruby>多謝<rt>dōjeh</rt></ruby><ruby>你哋<rt>néihdeih</rt></ruby>！<ruby>呢<rt>nē</rt></ruby><ruby>次<rt>chi</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>我<rt>ngóh</rt></ruby><ruby>第一<rt>daihyāt</rt></ruby><ruby>次<rt>chi</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>香港人<rt>hēunggóngyàhn</rt></ruby><ruby>屋企<rt>ūkkéi</rt></ruby><ruby>食飯<rt>sihkfaahn</rt></ruby>。<ruby>聽<rt>ting</rt></ruby><ruby>陳生<rt>chàhnsāang</rt></ruby><ruby>話<rt>wah</rt></ruby>，<ruby>你<rt>néih</rt></ruby><ruby>煮餸<rt>jýusung</rt></ruby><ruby>勁<rt>gihng</rt></ruby><ruby>過<rt>gwo</rt></ruby><ruby>酒樓<rt>jáulàuh</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>大廚<rt>daaihchýu</rt></ruby>。<ruby>今日<rt>gāmyaht</rt></ruby><ruby>真係<rt>jānhaih</rt></ruby><ruby>有口福<rt>yáuhháufūk</rt></ruby>，<ruby>我<rt>ngóh</rt></ruby><ruby>專登<rt>jȳundāng</rt></ruby><ruby>一日<rt>yātyaht</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>冇<rt>móuh</rt></ruby><ruby>食飯<rt>sihkfaahn</rt></ruby>，<ruby>嚟<rt>làih</rt></ruby><ruby>試<rt>si</rt></ruby><ruby>真啲<rt>jāndī</rt></ruby><ruby>陳太<rt>chàhntaai</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>手勢<rt>sáusai</rt></ruby>。</p>
+    <p class="md" lang="zh">陈先生、陈太太，谢谢你们！这是我第一次在香港人家里吃饭。听陈先生说，您做菜比酒楼的大厨还厉害。今天真是有口福，我特意一整天没吃饭，来好好尝尝陈太太您的手艺。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="147.12" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>陳太笑<rt>chàhntaaisiu</rt></ruby><ruby>到<rt>dou</rt></ruby><ruby>見<rt>gin</rt></ruby><ruby>牙<rt>ngàh</rt></ruby><ruby>唔見<rt>mgin</rt></ruby><ruby>眼<rt>ngáahn</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>話<rt>wah</rt></ruby>：</p>
+    <p class="md" lang="zh">陈太太笑得见牙不见眼地说：</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="150.55" tabindex="0">
+    <div class="line-head"><span class="speaker">陳太</span></div>
+    <p class="cn"><ruby>小楊<rt>síuyèuhng</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>咪<rt>mī</rt></ruby><ruby>聽<rt>ting</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>講<rt>góng</rt></ruby>，<ruby>我<rt>ngóh</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>求其<rt>kàuhkèih</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>咋<rt>ja</rt></ruby>。<ruby>唔好<rt>mhóu</rt></ruby><ruby>客氣<rt>haakhei</rt></ruby>，<ruby>家常便飯<rt>gāsèuhngbihnfaahn</rt></ruby>，<ruby>隨便<rt>chèuihbihn</rt></ruby><ruby>夾餸啦<rt>gaapsunglā</rt></ruby>。<ruby>阿陳<rt>ōchàhn</rt></ruby>，<ruby>去<rt>heui</rt></ruby><ruby>廚房<rt>chỳuhfóng</rt></ruby><ruby>攞<rt>ló</rt></ruby><ruby>隻<rt>jek</rt></ruby><ruby>湯殼<rt>tōnghok</rt></ruby>，<ruby>換碗湯<rt>wuhnwúntōng</rt></ruby><ruby>俾<rt>béi</rt></ruby><ruby>人<rt>yàhn</rt></ruby>，<ruby>再<rt>joi</rt></ruby><ruby>順便<rt>seuhnbihn</rt></ruby><ruby>攞罐鹽出嚟<rt>lógunyìhmchēutlàih</rt></ruby>。</p>
+    <p class="md" lang="zh">小杨你别听他说，我只是随便做的。别客气，家常便饭，随便夹菜吃吧。老陈，去厨房拿个汤勺，换碗汤给人，再顺便拿罐盐出来。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="168.42" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>老陳盛咗<rt>lóuhchàhnsihngjó</rt></ruby><ruby>幾碗湯出嚟<rt>géiwúntōngchēutlàih</rt></ruby>，<ruby>對楊曉話<rt>deuiyèuhnghíuwah</rt></ruby>：</p>
+    <p class="md" lang="zh">老陈盛了几碗汤出来，对杨晓说：</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="172.77" tabindex="0">
+    <div class="line-head"><span class="speaker">老陳</span></div>
+    <p class="cn"><ruby>呢啲<rt>nēdī</rt></ruby><ruby>湯煲<rt>tōngbōu</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>幾個<rt>géigo</rt></ruby><ruby>鐘<rt>jūng</rt></ruby>，<ruby>好夠<rt>hóugau</rt></ruby><ruby>火路<rt>fólouh</rt></ruby>，<ruby>好潤㗎<rt>hóuyeuhnga</rt></ruby>。</p>
+    <p class="md" lang="zh">这汤煲了好几个钟头，火候够，很润的。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="178.20" tabindex="0">
+    <div class="line-head"><span class="speaker">老陳</span></div>
+    <p class="cn"><ruby>喺<rt>hái</rt></ruby><ruby>外便<rt>ngoihbihn</rt></ruby><ruby>食埋<rt>sihkmàaih</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>多<rt>dō</rt></ruby><ruby>熱氣<rt>yihthei</rt></ruby><ruby>嘢<rt>yéh</rt></ruby>，<ruby>唔飲<rt>myám</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>湯水<rt>tōngséui</rt></ruby><ruby>唔得<rt>mdāk</rt></ruby><ruby>㗎<rt>ga</rt></ruby>。</p>
+    <p class="md" lang="zh">在外面吃了那么多热气的东西，不喝点汤水可不行。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="184.08" tabindex="0">
+    <div class="line-head"><span class="speaker">楊曉</span></div>
+    <p class="cn"><ruby>唔係<rt>mhaih</rt></ruby><ruby>呀<rt>ā</rt></ruby>，<ruby>陳太<rt>chàhntaai</rt></ruby><ruby>煮餸<rt>jýusung</rt></ruby><ruby>真係<rt>jānhaih</rt></ruby><ruby>色<rt>sīk</rt></ruby><ruby>香味俱全<rt>hēungmeihkēuichỳuhn</rt></ruby>，<ruby>可<rt>hó</rt></ruby><ruby>唔<rt>m</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>向<rt>heung</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>請<rt>chíng</rt></ruby><ruby>教吓<rt>gaauhá</rt></ruby><ruby>煮餸<rt>jýusung</rt></ruby><ruby>技巧<rt>geihháau</rt></ruby><ruby>呀<rt>ā</rt></ruby>？</p>
+    <p class="md" lang="zh">哪里，陈太太做的菜真是色香味俱全，能不能向您请教一下烹调技巧？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="192.86" tabindex="0">
+    <div class="line-head"><span class="speaker">陳太</span></div>
+    <p class="cn"><ruby>第一<rt>daihyāt</rt></ruby>，<ruby>一定<rt>yātdihng</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>去街<rt>heuigāai</rt></ruby><ruby>市<rt>síh</rt></ruby><ruby>買<rt>máaih</rt></ruby><ruby>新鮮<rt>sānsīn</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>材料<rt>chòihlíu</rt></ruby>，<ruby>仲要<rt>juhngyiu</rt></ruby><ruby>識得<rt>sīkdāk</rt></ruby><ruby>配搭<rt>puidaap</rt></ruby>，<ruby>都<rt>dōu</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>知道<rt>jīdou</rt></ruby><ruby>邊種<rt>bīnjung</rt></ruby><ruby>餸要<rt>sungyiu</rt></ruby><ruby>加邊<rt>gābīn</rt></ruby><ruby>種<rt>jung</rt></ruby><ruby>配料同<rt>puiliuhtùhng</rt></ruby><ruby>調味品<rt>tìuhmeihbán</rt></ruby>。<ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>煮菜<rt>jýuchoi</rt></ruby><ruby>除咗<rt>chèuihjó</rt></ruby><ruby>用<rt>yuhng</rt></ruby><ruby>豉油<rt>sihyàuh</rt></ruby>、<ruby>糖<rt>tòhng</rt></ruby>、<ruby>醋<rt>chou</rt></ruby>、<ruby>胡椒粉<rt>wùhjīufán</rt></ruby><ruby>呢啲<rt>nēdī</rt></ruby><ruby>傳統<rt>chỳuhntúng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>調味品<rt>tìuhmeihbán</rt></ruby>，<ruby>仲會<rt>juhngwuih</rt></ruby><ruby>用<rt>yuhng</rt></ruby><ruby>沙律醬<rt>sāleuhtjeung</rt></ruby><ruby>呀<rt>ā</rt></ruby>、<ruby>咖喱<rt>galēi</rt></ruby><ruby>呀<rt>ā</rt></ruby>、<ruby>青芥辣<rt>chīnggaailaaht</rt></ruby><ruby>呀<rt>ā</rt></ruby>、<ruby>魚露<rt>yùhlouh</rt></ruby><ruby>呀<rt>ā</rt></ruby><ruby>噉<rt>gám</rt></ruby><ruby>嘅<rt>ge</rt></ruby>。<ruby>另外<rt>lihngngoih</rt></ruby><ruby>呢<rt>nē</rt></ruby>，<ruby>仲要<rt>juhngyiu</rt></ruby><ruby>知道<rt>jīdou</rt></ruby><ruby>幾時<rt>géisìh</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>猛火<rt>máahngfó</rt></ruby>，<ruby>幾時<rt>géisìh</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>慢火<rt>maahnfó</rt></ruby>，<ruby>炒餸太猛火<rt>cháausungtaaimáahngfó</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>會燶<rt>wuihlūng</rt></ruby>，<ruby>太慢火<rt>taaimaahnfó</rt></ruby><ruby>又<rt>yauh</rt></ruby><ruby>唔<rt>m</rt></ruby><ruby>夠<rt>gau</rt></ruby><ruby>镬<rt>wokh</rt></ruby><ruby>氣<rt>hei</rt></ruby>。</p>
+    <p class="md" lang="zh">第一，一定要去菜市场买新鲜的食材，还要懂得搭配，也要知道哪种菜要加哪种配料和调味品。我们做菜除了用酱油、糖、醋、胡椒粉这些传统调料，还会用沙拉酱、咖喱、芥末、鱼露之类的。另外，还要知道什么时候用大火，什么时候用小火，炒菜火太猛就会烧焦，火太小又不够锅气。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="233.70" tabindex="0">
+    <div class="line-head"><span class="speaker">楊曉</span></div>
+    <p class="cn"><ruby>煮餸<rt>jýusung</rt></ruby><ruby>真係<rt>jānhaih</rt></ruby><ruby>唔<rt>m</rt></ruby><ruby>簡單<rt>gáandāan</rt></ruby>。<ruby>我<rt>ngóh</rt></ruby><ruby>自細<rt>jihsai</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>唔使<rt>msái</rt></ruby><ruby>點<rt>dím</rt></ruby><ruby>煮飯<rt>jýufaahn</rt></ruby>。<ruby>而家<rt>yìhgā</rt></ruby><ruby>做嘢<rt>jouhyéh</rt></ruby>，<ruby>如果<rt>yùhgwó</rt></ruby><ruby>唔<rt>m</rt></ruby><ruby>出街<rt>chēutgāai</rt></ruby><ruby>食<rt>sihk</rt></ruby>，<ruby>就<rt>jauh</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>屋企<rt>ūkkéi</rt></ruby><ruby>滾個<rt>gwángo</rt></ruby><ruby>公仔麵<rt>gūngjáimihn</rt></ruby>，<ruby>所以<rt>sóyíh</rt></ruby><ruby>到<rt>dou</rt></ruby><ruby>而家<rt>yìhgā</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>唔識<rt>msīk</rt></ruby><ruby>整餸<rt>jíngsung</rt></ruby>。<ruby>我<rt>ngóh</rt></ruby><ruby>啱啱<rt>ngāamngāam</rt></ruby><ruby>學識<rt>hohksīk</rt></ruby><ruby>蒸魚<rt>jīngyú</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>炒菜<rt>cháauchoi</rt></ruby>。<ruby>但係<rt>daahnhaih</rt></ruby><ruby>蒸魚<rt>jīngyú</rt></ruby><ruby>我<rt>ngóh</rt></ruby><ruby>仲<rt>juhng</rt></ruby><ruby>未<rt>meih</rt></ruby><ruby>搞掂<rt>gáaudihm</rt></ruby><ruby>火候<rt>fóhàuh</rt></ruby>，<ruby>唔係<rt>mhaih</rt></ruby><ruby>蒸過龍<rt>jīnggwolùhng</rt></ruby><ruby>就係<rt>jauhhaih</rt></ruby><ruby>唔熟<rt>msuhk</rt></ruby>。</p>
+    <p class="md" lang="zh">做菜真不简单。我从小就不怎么做饭。现在一个人住，不想出去吃的话，就在家里泡个方便面，所以到现在也不会做菜。我刚刚学会蒸鱼和炒菜。不过蒸鱼我还没掌握好火候，不是蒸过头了就是没熟。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="262.22" tabindex="0">
+    <div class="line-head"><span class="speaker">陳太</span></div>
+    <p class="cn"><ruby>其實<rt>kèihsaht</rt></ruby><ruby>熟能生巧<rt>suhknàhngsāngháau</rt></ruby><ruby>啫<rt>jē</rt></ruby>。<ruby>好似<rt>hóuchíh</rt></ruby><ruby>我<rt>ngóh</rt></ruby><ruby>噉<rt>gám</rt></ruby>，<ruby>閒閒哋<rt>hàahnhàahndeih</rt></ruby><ruby>煮<rt>jýu</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>廿幾<rt>yahgéi</rt></ruby><ruby>年飯<rt>nìhnfaahn</rt></ruby>，<ruby>唔識<rt>msīk</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>煮<rt>jýu</rt></ruby><ruby>到<rt>dou</rt></ruby><ruby>識<rt>sīk</rt></ruby>。</p>
+    <p class="md" lang="zh">其实熟能生巧罢了。就像我，随随便便也做了二十几年的饭，不会做也做得会了。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="274.40" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>楊曉<rt>yèuhnghíu</rt></ruby><ruby>嗰<rt>gó</rt></ruby><ruby>晚<rt>máahn</rt></ruby><ruby>食得<rt>sihkdāk</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>開心<rt>hōisām</rt></ruby>。<ruby>佢<rt>kéuih</rt></ruby><ruby>覺得<rt>gokdāk</rt></ruby><ruby>老陳<rt>lóuhchàhn</rt></ruby><ruby>真係<rt>jānhaih</rt></ruby><ruby>幸福<rt>hahngfūk</rt></ruby><ruby>呀<rt>ā</rt></ruby>！</p>
+    <p class="md" lang="zh">杨晓那晚吃得很开心。他觉得老陈真幸福啊！</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="279.40" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>另外<rt>lihngngoih</rt></ruby><ruby>一次<rt>yātchi</rt></ruby>，<ruby>有<rt>yáuh</rt></ruby><ruby>第二個<rt>daihyihgo</rt></ruby><ruby>朋友<rt>pàhngyáuh</rt></ruby><ruby>王<rt>wòhng</rt></ruby><ruby>先生<rt>sīnsāang</rt></ruby><ruby>請<rt>chíng</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>食飯<rt>sihkfaahn</rt></ruby>。<ruby>呢次<rt>nēchi</rt></ruby><ruby>食<rt>sihk</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>完全<rt>yùhnchỳuhn</rt></ruby><ruby>唔同<rt>mtùhng</rt></ruby>，<ruby>不過<rt>bātgwo</rt></ruby><ruby>都幾<rt>dōugéi</rt></ruby><ruby>特別<rt>dahkbiht</rt></ruby>。</p>
+    <p class="md" lang="zh">还有一次，另一个朋友王先生请他吃饭。这次吃的完全不同，不过也挺特别的。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="290.33" tabindex="0">
+    <div class="line-head"><span class="speaker">王先生</span></div>
+    <p class="cn"><ruby>楊曉<rt>yèuhnghíu</rt></ruby>，<ruby>唔好<rt>mhóu</rt></ruby><ruby>意思<rt>yisi</rt></ruby>，<ruby>唔知<rt>mjī</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>慣<rt>gwaan</rt></ruby><ruby>唔慣<rt>mgwaan</rt></ruby>，<ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>今晚<rt>gāmmáahn</rt></ruby><ruby>食<rt>sihk</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>多數<rt>dōsou</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>齋<rt>jāai</rt></ruby>，<ruby>但係<rt>daahnhaih</rt></ruby><ruby>都係<rt>dōuhaih</rt></ruby><ruby>營養<rt>yìhngyéuhng</rt></ruby><ruby>良<rt>lèuhng</rt></ruby><ruby>好<rt>hóu</rt></ruby>、<ruby>低膽固醇<rt>dāidáamgusèuhn</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>健康<rt>gihnhōng</rt></ruby><ruby>食品<rt>sihkbán</rt></ruby>。<ruby>我<rt>ngóh</rt></ruby><ruby>太太<rt>taaitáai</rt></ruby><ruby>最怕<rt>jeuipa</rt></ruby><ruby>肥<rt>fèih</rt></ruby>。<ruby>佢<rt>kéuih</rt></ruby><ruby>話<rt>wah</rt></ruby><ruby>酒家<rt>jáugā</rt></ruby><ruby>炒<rt>cháau</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>菜太油膩<rt>choitaaiyàuhneih</rt></ruby>，<ruby>太多<rt>taaidō</rt></ruby><ruby>味精<rt>meihjīng</rt></ruby>，<ruby>對<rt>deui</rt></ruby><ruby>身體<rt>sāntái</rt></ruby><ruby>唔好<rt>mhóu</rt></ruby>，<ruby>所以<rt>sóyíh</rt></ruby><ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>好少<rt>hóusíu</rt></ruby><ruby>出街<rt>chēutgāai</rt></ruby><ruby>食飯<rt>sihkfaahn</rt></ruby>。<ruby>呢啲<rt>nēdī</rt></ruby><ruby>餸<rt>sung</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>或者<rt>waahkjé</rt></ruby><ruby>會<rt>wuih</rt></ruby><ruby>覺得<rt>gokdāk</rt></ruby><ruby>淡啲<rt>táahmdī</rt></ruby>，<ruby>因為<rt>yānwaih</rt></ruby><ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>煮餸<rt>jýusung</rt></ruby><ruby>原則係<rt>yùhnjākhaih</rt></ruby><ruby>少油<rt>síuyàuh</rt></ruby>，<ruby>少<rt>síu</rt></ruby><ruby>鹽<rt>yìhm</rt></ruby>；<ruby>不過<rt>bātgwo</rt></ruby><ruby>味道<rt>meihdouh</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>唔錯<rt>mcho</rt></ruby><ruby>嘅<rt>ge</rt></ruby>，<ruby>你<rt>néih</rt></ruby><ruby>試<rt>si</rt></ruby><ruby>下啦<rt>hahlā</rt></ruby>。</p>
+    <p class="md" lang="zh">杨晓，不好意思，不知道你习不习惯，我们今晚吃的大多是素菜，不过都是营养丰富、低胆固醇的健康食品。我太太最怕胖。她说酒楼炒的菜太油腻、味精太多，对身体不好，所以我们很少出去吃饭。这些菜你可能会觉得淡一些，因为我们做菜的原则是少油、少盐；不过味道都不错的，你尝尝看。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="329.85" tabindex="0">
+    <div class="line-head"><span class="speaker">王太</span></div>
+    <p class="cn"><ruby>而家<rt>yìhgā</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>香港人<rt>hēunggóngyàhn</rt></ruby><ruby>食<rt>sihk</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>多數<rt>dōsou</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>冇<rt>móuh</rt></ruby><ruby>乜<rt>māt</rt></ruby><ruby>益<rt>yīk</rt></ruby>，<ruby>肉多<rt>yuhkdō</rt></ruby>，<ruby>蔬菜<rt>sōchoi</rt></ruby><ruby>少<rt>síu</rt></ruby>，<ruby>油多<rt>yàuhdō</rt></ruby>；<ruby>又<rt>yauh</rt></ruby><ruby>鍾意<rt>jūngyi</rt></ruby><ruby>食<rt>sihk</rt></ruby><ruby>高膽固醇<rt>gōudáamgusèuhn</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>海鮮<rt>hóisīn</rt></ruby>，<ruby>所以<rt>sóyíh</rt></ruby><ruby>好多<rt>hóudō</rt></ruby><ruby>人<rt>yàhn</rt></ruby><ruby>有<rt>yáuh</rt></ruby><ruby>高血壓同<rt>gōuhutaattùhng</rt></ruby><ruby>心臟病<rt>sāmjohngbehng</rt></ruby>。<ruby>呢<rt>nē</rt></ruby>，<ruby>阿王<rt>ōwòhng</rt></ruby><ruby>本來<rt>búnlòih</rt></ruby><ruby>唔知<rt>mjī</rt></ruby><ruby>幾<rt>géi</rt></ruby><ruby>鍾意<rt>jūngyi</rt></ruby><ruby>食啲<rt>sihkdī</rt></ruby><ruby>煎<rt>jīn</rt></ruby><ruby>炸香口<rt>jahēungháu</rt></ruby><ruby>嘅<rt>ge</rt></ruby>，<ruby>而家<rt>yìhgā</rt></ruby><ruby>我<rt>ngóh</rt></ruby><ruby>叫<rt>giu</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>戒<rt>gaai</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>喎<rt>wo</rt></ruby>。</p>
+    <p class="md" lang="zh">现在香港人吃的大多没什么营养，肉多、蔬菜少、油多；又喜欢吃高胆固醇的海鲜，所以很多人有高血压和心脏病。喏，老王本来不知多喜欢吃煎炸香脆的东西，现在我让他戒掉了。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="349.20" tabindex="0">
+    <div class="line-head"><span class="speaker">王先生</span></div>
+    <p class="cn"><ruby>係<rt>haih</rt></ruby><ruby>呀<rt>ā</rt></ruby>。<ruby>仲有<rt>juhngyáuh</rt></ruby><ruby>成日<rt>sìhngyaht</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>我<rt>ngóh</rt></ruby><ruby>食<rt>sihk</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>番薯<rt>fāansýu</rt></ruby><ruby>呀<rt>ā</rt></ruby>、<ruby>糙米<rt>choumáih</rt></ruby><ruby>呀<rt>ā</rt></ruby><ruby>噉<rt>gám</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>添<rt>tīm</rt></ruby>。</p>
+    <p class="md" lang="zh">是啊。还整天要我吃那些番薯、糙米之类的。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="357.06" tabindex="0">
+    <div class="line-head"><span class="speaker">楊曉</span></div>
+    <p class="cn"><ruby>哇<rt>wā</rt></ruby>！<ruby>真係<rt>jānhaih</rt></ruby><ruby>夠<rt>gau</rt></ruby><ruby>晒<rt>saai</rt></ruby><ruby>健康<rt>gihnhōng</rt></ruby>。<ruby>我<rt>ngóh</rt></ruby><ruby>仲<rt>juhng</rt></ruby><ruby>知道<rt>jīdou</rt></ruby><ruby>香港人<rt>hēunggóngyàhn</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>鍾意<rt>jūngyi</rt></ruby><ruby>食甜品<rt>sihktìhmbán</rt></ruby><ruby>同飲<rt>tùhngyám</rt></ruby><ruby>糖水<rt>tòhngséui</rt></ruby>。</p>
+    <p class="md" lang="zh">哇！真是够健康的。我还知道香港人很喜欢吃甜品、喝糖水。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="365.45" tabindex="0">
+    <div class="line-head"><span class="speaker">王太</span></div>
+    <p class="cn"><ruby>係<rt>haih</rt></ruby><ruby>呀<rt>ā</rt></ruby>。<ruby>尤其是<rt>yàuhkèihsih</rt></ruby><ruby>秋天乾燥<rt>chāutīngōnchou</rt></ruby><ruby>嗰<rt>gó</rt></ruby><ruby>陣時<rt>jahnsìh</rt></ruby>，<ruby>喉乾舌燥<rt>hàuhgōnsitchou</rt></ruby>，<ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>鍾意<rt>jūngyi</rt></ruby><ruby>飲<rt>yám</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>糖水<rt>tòhngséui</rt></ruby><ruby>同蜜糖嚟潤<rt>tùhngmahttòhnglàihyeuhn</rt></ruby><ruby>返<rt>fáan</rt></ruby><ruby>吓<rt>há</rt></ruby>。</p>
+    <p class="md" lang="zh">是啊。尤其是秋天干燥的时候，喉咙干、舌头燥，我们喜欢喝点糖水和蜂蜜润一润。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="375.55" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>食過<rt>sihkgwo</rt></ruby><ruby>呢<rt>nē</rt></ruby><ruby>兩餐<rt>léuhngchāan</rt></ruby><ruby>之後<rt>jīhauh</rt></ruby>，<ruby>楊曉都<rt>yèuhnghíudōu</rt></ruby><ruby>有啲<rt>yáuhdī</rt></ruby><ruby>心郁郁<rt>sāmyūkyūk</rt></ruby>，<ruby>想<rt>séung</rt></ruby><ruby>學吓<rt>hohkhá</rt></ruby><ruby>烹飪<rt>pāangyahm</rt></ruby>，<ruby>話<rt>wah</rt></ruby><ruby>第時<rt>daihsìh</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>親自<rt>chānjih</rt></ruby><ruby>下廚煮<rt>hahchỳuhjýu</rt></ruby><ruby>返<rt>fáan</rt></ruby><ruby>兩味<rt>lèuhngméi</rt></ruby>，<ruby>同<rt>tùhng</rt></ruby><ruby>女朋友<rt>néuihpàhngyáuh</rt></ruby><ruby>撐枱腳<rt>chaangtóigeuk</rt></ruby>，<ruby>噉<rt>gám</rt></ruby><ruby>樣<rt>yeuhng</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>夠<rt>gau</rt></ruby><ruby>晒<rt>saai</rt></ruby><ruby>浪漫<rt>lohngmaahn</rt></ruby><ruby>嚟<rt>làih</rt></ruby>。</p>
+    <p class="md" lang="zh">吃过这两顿饭之后，杨晓也有点心痒痒的，想学学烹饪，说以后说不定可以亲自下厨做两道菜，和女朋友坐下来一起吃，那样就够浪漫了。</p>
+  </article>
 </div>
-
-<!-- ======================== SECTION 1: 課文 ======================== -->
-<div class="section" id="lesson">
-  <div class="section-title">1 課文</div>
-  <div class="audio-bar"><label>🔊 全文朗讀：</label><audio controls preload="none"><source src="../audio/Lesson02_1.mp3" type="audio/mpeg"></audio></div>
-
-  <div class="dialogue-block">
-    <div class="speaker">旁白</div>
-    <div class="line"><span class="pinyin">Yèuhng Hiu làihjó Hèunggóng jouhyéh yihgng géi nihn laak.</span></div>
-    <div class="line"><span class="cantonese">楊曉在香港做嘢已經幾年喇。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">旁白</div>
-    <div class="line"><span class="pinyin">Yèuhgwó ncíh mahn kéuih hái Hèunggóng deui måtyéh ge yanjeuhng jeui sām, kéuih yàtdíng wúih daap, "Hai 'sik'".</span></div>
-    <div class="line"><span class="cantonese">如果你問佢係香港對乜嘢印象最深，佢一定會答「係『食』」。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="cantonese">點解呢？</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">旁白</div>
-    <div class="line"><span class="pinyin">Hái Hèunggóng, néih hàahngchéutgāi táihaah, sèiwāih dōu hóyh gindou sikhyeh ge deihfōng.</span></div>
-    <div class="line"><span class="cantonese">喺香港，你行出街睇吓，四圍都可以見到食嘅地方。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Daaih siu síksī tõngāai dōu haih.</span></div>
-    <div class="line"><span class="cantonese">大小食肆通街都係。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Saigai gokgwok ge méihsíhk dōu hóyh hái nidouh wandou, janhái bàau lòh maahn yáuh.</span></div>
-    <div class="line"><span class="cantonese">世界各國嘅美食都可以喺呢度搵到，真係包羅萬有。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">旁白</div>
-    <div class="line"><span class="pinyin">Yèuhng Hiu hái gāihéung gósihn sāi, chúhgloih dōu meih síhkgow fuhnjíau, aa3 zoeng2, sèhgāng dī gám ge yeh.</span></div>
-    <div class="line"><span class="cantonese">楊曉家鄉嘅時候，從來都未食過風爪、鴨掌、蛇羹嗰啲嘢。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Heísīn, kéuih dōu ríhaih géi gám si, gokdák nidī yeh hóu wahtdaht,</span></div>
-    <div class="line"><span class="cantonese">起先，佢都唔係敢試，覺得呢啲嘢好核突，</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">daahnhái gindou dī Hèunggóngyāhn gogo dōu syùndou jéunjeun yáuhméi,</span></div>
-    <div class="line"><span class="cantonese">但係見倒啲香港人個個都吃到津津有味，</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">sàmnam máih jāpsyū, méimái ngáahn fong yátgau yahpáu,</span></div>
-    <div class="line"><span class="cantonese">心諗應該幾好味，瞇眼跟放一啲入口，</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">gwoyīn hó meihdouw, juhngh yuht síhk yuht gokdāk hússihk tīm.</span></div>
-    <div class="line"><span class="cantonese">果然好味道，佢越食越覺得好食添。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Yíhgā kéuih māat dōu síhk:</span></div>
-    <div class="line"><span class="cantonese">而家佢乜都食：</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Yáushíh, jiùjū gān pahngyáuh heui yám jǒu chāh, síhk yáuhjagwái sung jūk;</span></div>
-    <div class="line"><span class="cantonese">有時，朝早同朋友去飲早茶，食油炸鬼送粥；</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">yáushíh heui Yáuhmhdéi síhk Chìuhjáau dàilâng;</span></div>
-    <div class="line"><span class="cantonese">有時去油麻地食潮州打冷；</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Tǐnáahng ge síhauh, yauh túhng pahngyáuh heui síhk fówo waahkjé dàibnlouh;</span></div>
-    <div class="line"><span class="cantonese">天冷嘅時候，又同朋友去食火鍋或者打邊爐；</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Yáushíh gāángáadantāndan síhk go faahnháp dōu géi jīmih.</span></div>
-    <div class="line"><span class="cantonese">有時簡簡單單食個飯盒都幾滋味。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Bätgwó, Yèuhng Híu jüey jünygí ge juhnghái cháhcāanténg,</span></div>
-    <div class="line"><span class="cantonese">不過，楊曉最鍾意嘅係係茶餐廳，</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">yínwèi bōngchan cháhcāanténg ge dósou haih fuhgahn ge gâiifōng tūng suhkaaak, heifān chèuihyi;</span></div>
-    <div class="line"><span class="cantonese">因為幫襯茶餐廳嘅多數係附近嘅街坊同熟客，氣氛隨意；</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">yihcé haih deihdouh ge Héunggóng háumhei, syúnjaahk yauh dō, fūnggihm yaúh yàhn, yaúh hóyh jihyaúh puidapa, jihyàuh găgaaam.</span></div>
-    <div class="line"><span class="cantonese">而且係地道嘅香港口味，選擇又多，豐儉由人，又可以自由配搭，自由加減。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Kéuih yihgá sīk yuhng Gwóngdûngwá lohk ōdá, jühng sīk tūngfócgi góng yiu "sīu yaúh", "jáu tihm", "hong dáí" dăngdâng, jìhkchihng sèng go Héunggóngyàhn gám.</span></div>
-    <div class="line"><span class="cantonese">佢而家識用廣東話落柸打，仲識同夥計講要「少油」、「走甜」、「烘底」等等，真係成個香港人噉。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">旁白</div>
-    <div class="line"><span class="pinyin">Yèuhng Híu yaúh go Héunggóng pángnyàuh Lóuh Chán, hóu gónggau yámsīhk ge, kéuihge taatíái yaúh haih go pàangyahm jyūngā.</span></div>
-    <div class="line"><span class="cantonese">楊曉有個香港朋友老陳，好講究飲食嘅。佢嘅太太又係個烹飪專家。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Yáuy yāt máahn, kéuihdeih lèuhng fūfuh chèng Yèuhng Híu heui kéuihdeih ge ūkkéi sīkfaahn.</span></div>
-    <div class="line"><span class="cantonese">有一晚，佢哋夫妻倆請楊曉去佢哋屋企食飯。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">陳太</div>
-    <div class="line"><span class="cantonese">起筷！起筷！</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">楊曉</div>
-    <div class="line"><span class="cantonese">陳生、陳太，多謝你哋！呢次係我第一次係香港人屋企食飯。陳太，你煮餸好過晒酒樓嗰大廚。今日真係有口福，我專登嚟試真嘅陳太你嘅手勢。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="cantonese">陳太笑到見牙唔見眼嘅話：</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">陳太</div>
-    <div class="line"><span class="cantonese">小楊你咁聽得偈，我好求其嘅咋。唔好客氣，家常便飯，隨便夾餸啦。阿陳，去廚房撈隻湯殼、擸碗湯俾人，再順便擈罌鹽出嚟㖞。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">老陳</div>
-    <div class="line"><span class="pinyin">Lóuh Chán bátjó géi wún tōng cheūtlāih, deui Yèuhng Hiu wah:</span></div>
-    <div class="line"><span class="cantonese">老陳擇咗幾碗湯出嚟，對楊曉話：</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Ndíi tōng būjó géigo jūngtāih, hōu gau fóluh, hōu yeuhng ga.</span></div>
-    <div class="line"><span class="cantonese">呢啲湯煲咗幾個鐘，好夠火路，好潤啲。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="pinyin">Hái ngoihbinh sîkhmaaih gam dò yîhhei yéh, nyām dt tōngséui rǐndāk ga.</span></div>
-    <div class="line"><span class="cantonese">喺外便食埋咁多熱氣野，唔飲啲湯水唔得㗎。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">楊曉</div>
-    <div class="line"><span class="cantonese">唔！陳太煮餸真係色香味俱全，可唔可以向你請教下煮餸技巧呀？</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">陳太</div>
-    <div class="line"><span class="cantonese">第一一定要去街市買新鮮嘅材料，仲要識得配搭，都要知道邊種餸要加邊種配料同調味品。我哋煮菜除咗用豉油、糖、醋、胡椒粉呢啲傳統嘅調味品，仲會用沙律醬呀、咖哩呀、青芥辣呀、魚露呀嗪嘅。另外呢，仲要知道幾時要猛火，幾時要慢火，炒餸太猛火就會壞，太慢火又唔夠镬氣。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">楊曉</div>
-    <div class="line"><span class="cantonese">煮餸真係唔簡單。我自細都唔使點煮飯。而家做咗，如果唔咁出得街食，就喺屋企濘公仔麵，所以到而家都唔係識整餸。我咁啱學識蒸魚同炒菜曙。但係蒸魚我仲未搞掂火候，唔係蒸過喺就係唔熟。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">陳太</div>
-    <div class="line"><span class="cantonese">其實熟能生巧啫。好似我啦，閒閒咁煮咗廿幾年飯，識講都煮到識噉。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">旁白</div>
-    <div class="line"><span class="pinyin">Yèuhng Hiu gómaahn sihkdaak hóu hōisām.</span></div>
-    <div class="line"><span class="cantonese">楊曉個晚食得好開心。佢覺得老陳真係幸福喔！</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="cantonese">另外一次，有第二個朋友王先生請佢食飯。呢次食嘅完全唔同，不過都幾特別。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">王先生</div>
-    <div class="line"><span class="cantonese">楊曉，唔好意思，唔知你慣唔慣，我哋今晚食嘅多數係齋，但係都係營養良好、低膽固醇嘅健康食品。我太太最怕肥。佢話酒家炒嘅菜太油膩，太多味精，對身體唔好，所以我哋好少出街食飯。呢啲餸你或者會覺得淡啲，因為我哋煮餸原則係少油，少鹽；不過味道都唔錯嘅，你試下啦。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">王太</div>
-    <div class="line"><span class="cantonese">而家啲香港人食嘅多數都有乜益，肉多，蔬菜少，油多；又鍾意食高膽固醇嘅海鮮，所以好多人有高血壓同心臟病。呢，阿王本來不知幾鍾意食啲煎炸香口嘅，而家我叫佢戒吃喎。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">王先生</div>
-    <div class="line"><span class="cantonese">係呀。但仲成日要我食埋晒啲番薯呀、蛤蜊來呀啲嗰啲添。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">楊曉</div>
-    <div class="line"><span class="cantonese">哇！真係夠晒健康。我仲知道香港人好鍾意食甜品同飲糖水。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="speaker">王太</div>
-    <div class="line"><span class="cantonese">係呀。尤其是秋天乾燥嗰陣時，喉乾舌燥，我哋鍾意飲啲糖水同蜜糖嚟潤返吓。</span></div>
-  </div>
-
-  <div class="dialogue-block">
-    <div class="line"><span class="cantonese">食過啲兩餐之後，楊曉都有啲心郁郁，想學吓烹飪，隔幾日話噃定可以親自下廚煮返兩味，同女朋友搵拍檔，嗰樣就夠晒浪漫嚟。</span></div>
-  </div>
-
-  <h3 style="margin:20px 0 10px;color:#555;">語法詞義註釋</h3>
-  <div class="dialogue-block">
-    <p><strong>唔使點煮飯</strong> 意思是「不怎麼需要煮飯」。</p>
-  </div>
-
-  <h3 style="margin:20px 0 10px;color:#555;">文化背景註釋</h3>
-  <div class="dialogue-block">
-    <h4>少油、走甜、烘底</h4>
-    <p>喺香港嘅很多餐廳，尤其係快餐店同茶餐廳，顧客可要求加減或替換食物中嘅某些成份。為節省時間，香港粵語發展出了一套點餐用語。「多〈名詞〉」同「少〈名詞〉」指增加或減少某物嘅分量，「走〈名詞〉」指唔要某種配料，如飲品可要求「多奶」、「少甜」（少啲兒糖）、「走冰/走雪」（唔要冰塊）等，飯菜可要求「少油」、「走色」（唔要醬油）、「全走」（油、鹽、醬全唔要）等。「轉〈名詞〉」嘅意思係替換某物，如套餐中嘅主食可要求「轉意粉」（換成意粉）、「轉幼麵」（換成細麵）等。「烘底」係指把三文治嘅表面烘得微焦。</p>
-  </div>
-
-  <div class="dialogue-block">
-    <h4>飲湯</h4>
-    <p>廣東、香港一帶喜歡喝長時間熬製嘅湯，稱為「老火靚湯」，材料有肉、菜、乾貨、藥材等，被認為富於營養，可滋潤強身。</p>
-  </div>
-
-  <div class="dialogue-block">
-    <h4>起筷！</h4>
-    <p>請客時主人招呼客人開始用飯嘅用語，相當於普通話中講「食吧！食吧！」。</p>
-  </div>
-
-  <div class="dialogue-block">
-    <h4>嫩 / 燉</h4>
-    <p>亦作「燉」，粵菜中嘅燉係把食物置於容器內，再置於水中加熱，與某些地方菜中嘅燉（如「豬肉燉粉條」）唔同。加水用文火煮至爛熟嘅烹飪法相當於粵語中嘅「炆」。</p>
-  </div>
+<div class="notes">
+<h3 style="margin:20px 0 10px;color:#555;">語法詞義註釋</h3>
+<p><strong>唔使點煮飯</strong> 意思是「不怎麼需要煮飯」。</p>
+<h3 style="margin:20px 0 10px;color:#555;">文化背景註釋</h3>
+<p>喺香港嘅很多餐廳，尤其係快餐店同茶餐廳，顧客可要求加減或替換食物中嘅某些成份。為節省時間，香港粵語發展出了一套點餐用語。「多〈名詞〉」同「少〈名詞〉」指增加或減少某物嘅分量，「走〈名詞〉」指唔要某種配料，如飲品可要求「多奶」、「少甜」（少啲兒糖）、「走冰/走雪」（唔要冰塊）等，飯菜可要求「少油」、「走色」（唔要醬油）、「全走」（油、鹽、醬全唔要）等。「轉〈名詞〉」嘅意思係替換某物，如套餐中嘅主食可要求「轉意粉」（換成意粉）、「轉幼麵」（換成細麵）等。「烘底」係指把三文治嘅表面烘得微焦。</p>
+<p>廣東、香港一帶喜歡喝長時間熬製嘅湯，稱為「老火靚湯」，材料有肉、菜、乾貨、藥材等，被認為富於營養，可滋潤強身。</p>
+<p>請客時主人招呼客人開始用飯嘅用語，相當於普通話中講「食吧！食吧！」。</p>
+<p>亦作「燉」，粵菜中嘅燉係把食物置於容器內，再置於水中加熱，與某些地方菜中嘅燉（如「豬肉燉粉條」）唔同。加水用文火煮至爛熟嘅烹飪法相當於粵語中嘅「炆」。</p>
 </div>
-
-<!-- ======================== SECTION 2: 生詞 ======================== -->
-<div class="section" id="vocab">
-  <div class="section-title">2.1 生詞</div>
-  <div class="audio-bar"><label>🔊 生詞朗讀：</label><audio controls preload="none"><source src="../audio/Lesson02_2.mp3" type="audio/mpeg"></audio></div>
-  <table class="vocab-table">
-<tr><th>詞語</th><th>粵拼</th><th>釋義</th></tr>
-  <tr><td class="word">食肆</td><td class="jyutping">sihksi</td><td class="meaning">餐廳、飯館、大排檔等吃飯的地方</td></tr>
-  <tr><td class="word">通街</td><td class="jyutping">tūnggāai</td><td class="meaning">滿街</td></tr>
-  <tr><td class="word">包羅萬有</td><td class="jyutping">bāau lòh maahn yáuh</td><td class="meaning">包羅萬象</td></tr>
-  <tr><td class="word">起先</td><td class="jyutping">héisīn</td><td class="meaning">一開始</td></tr>
-  <tr><td class="word">核突</td><td class="jyutping">wahtdaht</td><td class="meaning">噁心；非常難看</td></tr>
-  <tr><td class="word">吮</td><td class="jyutping">syúhn</td><td class="meaning">吮吸，嘬</td></tr>
-  <tr><td class="word">瞇埋眼</td><td class="jyutping">mēimàaih ngáahn</td><td class="meaning">閉上眼睛</td></tr>
-  <tr><td class="word">收尾</td><td class="jyutping">sāumēi</td><td class="meaning">後來</td></tr>
-  <tr><td class="word">油炸鬼</td><td class="jyutping">yàuhjagwái</td><td class="meaning">油條</td></tr>
-  <tr><td class="word">送</td><td class="jyutping">sung</td><td class="meaning">(用菜)下(飯、粥等)</td></tr>
-  <tr><td class="word">潮州打冷</td><td class="jyutping">Chiuhjâu dáláang</td><td class="meaning">大排檔風味的潮州菜</td></tr>
-  <tr><td class="word">打邊爐</td><td class="jyutping">dábinlóuh</td><td class="meaning">吃火鍋</td></tr>
-  <tr><td class="word">飯盒</td><td class="jyutping">faahnhpá</td><td class="meaning">盒飯；飯盒</td></tr>
-  <tr><td class="word">幫襯</td><td class="jyutping">bōngchan</td><td class="meaning">光顧</td></tr>
-  <tr><td class="word">街坊</td><td class="jyutping">gáifōng</td><td class="meaning">鄰里</td></tr>
-  <tr><td class="word">落單</td><td class="jyutping">lohk dāan</td><td class="meaning">下單</td></tr>
-  <tr><td class="word">專登</td><td class="jyutping">jyūndāng</td><td class="meaning">特意；故意；專程</td></tr>
-  <tr><td class="word">嗌</td><td class="jyutping">ái</td><td class="meaning">說</td></tr>
-  <tr><td class="word">湯殼</td><td class="jyutping">tōnghok</td><td class="meaning">湯勺</td></tr>
-  <tr><td class="word">瀡</td><td class="jyutping">bāt</td><td class="meaning">盛，舀</td></tr>
-  <tr><td class="word">罌</td><td class="jyutping">āang / ngāang</td><td class="meaning">小罐，小瓶</td></tr>
-  <tr><td class="word">夠火路</td><td class="jyutping">gau fòlouh</td><td class="meaning">夠火候</td></tr>
-  <tr><td class="word">熱氣</td><td class="jyutping">yihteí</td><td class="meaning">上火</td></tr>
-  <tr><td class="word">街市</td><td class="jyutping">gáaisih</td><td class="meaning">菜市場</td></tr>
-  <tr><td class="word">豉油</td><td class="jyutping">sihyáuh</td><td class="meaning">醬油</td></tr>
-  <tr><td class="word">猛火</td><td class="jyutping">máahngfó</td><td class="meaning">大火</td></tr>
-  <tr><td class="word">煠</td><td class="jyutping">nāp</td><td class="meaning">糊，焦</td></tr>
-  <tr><td class="word">夠須氣</td><td class="jyutping">gau wohkhei</td><td class="meaning">形容用大火炒的菜很香、熱氣騰騰</td></tr>
-  <tr><td class="word">過龍</td><td class="jyutping">gwolùhng</td><td class="meaning">過頭</td></tr>
-  <tr><td class="word">開開呔</td><td class="jyutping">haahnhaándéi</td><td class="meaning">少說，至少</td></tr>
-  <tr><td class="word">心郁郁</td><td class="jyutping">sāmyūkyūk</td><td class="meaning">有點心動</td></tr>
-  <tr><td class="word">搵拍檔</td><td class="jyutping">chaang tóigak</td><td class="meaning">(戀人)一齊食飯，享受二人世界</td></tr>
+</section>
+<section class="section" id="vocab">
+  <h2 class="section-title" id="vocab-title">2.1 生詞</h2>
+  <audio data-section="vocab" preload="none" src="../audio/Lesson02_2.mp3"></audio>
+<div class="table-wrap" role="region" aria-labelledby="vocab">
+<table class="tbl-3">
+<colgroup><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th><th scope="col">釋義</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="vocab" data-start="9.35" tabindex="0"><th class="word" scope="row">食肆</th><td class="jyutping" style='--label:"粵拼"'>sihksi</td><td class="meaning" style='--label:"釋義"'>餐廳、飯館、大排檔等吃飯的地方</td></tr>
+    <tr data-audio="vocab" data-start="14.34" tabindex="0"><th class="word" scope="row">通街</th><td class="jyutping" style='--label:"粵拼"'>tūnggāai</td><td class="meaning" style='--label:"釋義"'>滿街</td></tr>
+    <tr data-audio="vocab" data-start="17.69" tabindex="0"><th class="word" scope="row">包羅萬有</th><td class="jyutping" style='--label:"粵拼"'>bāaulòhmaahnyáuh</td><td class="meaning" style='--label:"釋義"'>包羅萬象</td></tr>
+    <tr data-audio="vocab" data-start="25.53" tabindex="0"><th class="word" scope="row">起先</th><td class="jyutping" style='--label:"粵拼"'>héisīn</td><td class="meaning" style='--label:"釋義"'>一開始</td></tr>
+    <tr data-audio="vocab" data-start="31.09" tabindex="0"><th class="word" scope="row">核突</th><td class="jyutping" style='--label:"粵拼"'>wahtdaht</td><td class="meaning" style='--label:"釋義"'>噁心；非常難看</td></tr>
+    <tr data-audio="vocab" data-start="35.70" tabindex="0"><th class="word" scope="row">吮</th><td class="jyutping" style='--label:"粵拼"'>sýuhn</td><td class="meaning" style='--label:"釋義"'>吮吸，嘬</td></tr>
+    <tr data-audio="vocab" data-start="40.67" tabindex="0"><th class="word" scope="row">瞇埋眼</th><td class="jyutping" style='--label:"粵拼"'>mēimàaihngáahn</td><td class="meaning" style='--label:"釋義"'>閉上眼睛</td></tr>
+    <tr data-audio="vocab" data-start="46.52" tabindex="0"><th class="word" scope="row">收尾</th><td class="jyutping" style='--label:"粵拼"'>sāumēi</td><td class="meaning" style='--label:"釋義"'>後來</td></tr>
+    <tr data-audio="vocab" data-start="51.72" tabindex="0"><th class="word" scope="row">油炸鬼</th><td class="jyutping" style='--label:"粵拼"'>yàuhjagwái</td><td class="meaning" style='--label:"釋義"'>油條</td></tr>
+    <tr data-audio="vocab" data-start="57.74" tabindex="0"><th class="word" scope="row">送</th><td class="jyutping" style='--label:"粵拼"'>sung</td><td class="meaning" style='--label:"釋義"'>(用菜)下(飯、粥等)</td></tr>
+    <tr data-audio="vocab" data-start="62.75" tabindex="0"><th class="word" scope="row">潮州打冷</th><td class="jyutping" style='--label:"粵拼"'>chìuhjāudáláahng</td><td class="meaning" style='--label:"釋義"'>大排檔風味的潮州菜</td></tr>
+    <tr data-audio="vocab" data-start="68.74" tabindex="0"><th class="word" scope="row">打邊爐</th><td class="jyutping" style='--label:"粵拼"'>dábīnlòuh</td><td class="meaning" style='--label:"釋義"'>吃火鍋</td></tr>
+    <tr data-audio="vocab" data-start="74.84" tabindex="0"><th class="word" scope="row">飯盒</th><td class="jyutping" style='--label:"粵拼"'>faahnháp</td><td class="meaning" style='--label:"釋義"'>盒飯；飯盒</td></tr>
+    <tr data-audio="vocab" data-start="80.97" tabindex="0"><th class="word" scope="row">幫襯</th><td class="jyutping" style='--label:"粵拼"'>bōngchan</td><td class="meaning" style='--label:"釋義"'>光顧</td></tr>
+    <tr data-audio="vocab" data-start="87.29" tabindex="0"><th class="word" scope="row">街坊</th><td class="jyutping" style='--label:"粵拼"'>gāaifōng</td><td class="meaning" style='--label:"釋義"'>鄰里</td></tr>
+    <tr data-audio="vocab" data-start="93.87" tabindex="0"><th class="word" scope="row">落柯打</th><td class="jyutping" style='--label:"粵拼"'>lohkōdá</td><td class="meaning" style='--label:"釋義"'>下單</td></tr>
+    <tr data-audio="vocab" data-start="100.20" tabindex="0"><th class="word" scope="row">專登</th><td class="jyutping" style='--label:"粵拼"'>jȳundāng</td><td class="meaning" style='--label:"釋義"'>特意；故意；專程</td></tr>
+    <tr data-audio="vocab" data-start="106.17" tabindex="0"><th class="word" scope="row">噏</th><td class="jyutping" style='--label:"粵拼"'>ngāp</td><td class="meaning" style='--label:"釋義"'>說</td></tr>
+    <tr data-audio="vocab" data-start="113.02" tabindex="0"><th class="word" scope="row">湯殼</th><td class="jyutping" style='--label:"粵拼"'>tōnghok</td><td class="meaning" style='--label:"釋義"'>湯勺</td></tr>
+    <tr data-audio="vocab" data-start="116.83" tabindex="0"><th class="word" scope="row">瀡</th><td class="jyutping" style='--label:"粵拼"'>séuih</td><td class="meaning" style='--label:"釋義"'>盛，舀</td></tr>
+    <tr data-audio="vocab" data-start="121.98" tabindex="0"><th class="word" scope="row">罌</th><td class="jyutping" style='--label:"粵拼"'>āang</td><td class="meaning" style='--label:"釋義"'>小罐，小瓶</td></tr>
+    <tr data-audio="vocab" data-start="133.27" tabindex="0"><th class="word" scope="row">夠火路</th><td class="jyutping" style='--label:"粵拼"'>gaufólouh</td><td class="meaning" style='--label:"釋義"'>夠火候</td></tr>
+    <tr data-audio="vocab" data-start="136.42" tabindex="0"><th class="word" scope="row">熱氣</th><td class="jyutping" style='--label:"粵拼"'>yihthei</td><td class="meaning" style='--label:"釋義"'>上火</td></tr>
+    <tr data-audio="vocab" data-start="145.02" tabindex="0"><th class="word" scope="row">街市</th><td class="jyutping" style='--label:"粵拼"'>gāaisíh</td><td class="meaning" style='--label:"釋義"'>菜市場</td></tr>
+    <tr data-audio="vocab" data-start="150.76" tabindex="0"><th class="word" scope="row">豉油</th><td class="jyutping" style='--label:"粵拼"'>sihyàuh</td><td class="meaning" style='--label:"釋義"'>醬油</td></tr>
+    <tr data-audio="vocab" data-start="155.92" tabindex="0"><th class="word" scope="row">猛火</th><td class="jyutping" style='--label:"粵拼"'>máahngfó</td><td class="meaning" style='--label:"釋義"'>大火</td></tr>
+    <tr data-audio="vocab" data-start="161.87" tabindex="0"><th class="word" scope="row">煠</th><td class="jyutping" style='--label:"粵拼"'>saahp</td><td class="meaning" style='--label:"釋義"'>糊，焦</td></tr>
+    <tr data-audio="vocab" data-start="167.06" tabindex="0"><th class="word" scope="row">夠須氣</th><td class="jyutping" style='--label:"粵拼"'>gausēuihei</td><td class="meaning" style='--label:"釋義"'>形容用大火炒的菜很香、熱氣騰騰</td></tr>
+    <tr data-audio="vocab" data-start="173.17" tabindex="0"><th class="word" scope="row">過龍</th><td class="jyutping" style='--label:"粵拼"'>gwolùhng</td><td class="meaning" style='--label:"釋義"'>過頭</td></tr>
+    <tr data-audio="vocab" data-start="178.97" tabindex="0"><th class="word" scope="row">開開呔</th><td class="jyutping" style='--label:"粵拼"'>hōihōitāai</td><td class="meaning" style='--label:"釋義"'>少說，至少</td></tr>
+    <tr data-audio="vocab" data-start="185.67" tabindex="0"><th class="word" scope="row">心郁郁</th><td class="jyutping" style='--label:"粵拼"'>sāmwātwāt</td><td class="meaning" style='--label:"釋義"'>有點心動</td></tr>
+    <tr data-audio="vocab" data-start="189.69" tabindex="0"><th class="word" scope="row">搵拍檔</th><td class="jyutping" style='--label:"粵拼"'>wanpaakdong</td><td class="meaning" style='--label:"釋義"'>(戀人)一齊食飯，享受二人世界</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section class="section" id="difficult">
+  <h2 class="section-title" id="difficult-title">2.2 難讀字詞</h2>
+  <audio data-section="difficult" preload="none" src="../audio/Lesson02_3.mp3"></audio>
+<div class="table-wrap" role="region" aria-labelledby="difficult">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">字詞</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="difficult" data-start="7.15" tabindex="0"><th class="word" scope="row">津津有味</th><td class="jyutping" style='--label:"粵拼"'>jēunjēunyáuhmeih</td></tr>
+    <tr data-audio="difficult" data-start="13.74" tabindex="0"><th class="word" scope="row">粥</th><td class="jyutping" style='--label:"粵拼"'>jūk</td></tr>
+    <tr data-audio="difficult" data-start="19.36" tabindex="0"><th class="word" scope="row">享受</th><td class="jyutping" style='--label:"粵拼"'>héungsauh</td></tr>
+    <tr data-audio="difficult" data-start="22.83" tabindex="0"><th class="word" scope="row">烹飪專家</th><td class="jyutping" style='--label:"粵拼"'>pāangyahmjȳungā</td></tr>
+    <tr data-audio="difficult" data-start="29.88" tabindex="0"><th class="word" scope="row">潤</th><td class="jyutping" style='--label:"粵拼"'>yeuhn</td></tr>
+    <tr data-audio="difficult" data-start="38.64" tabindex="0"><th class="word" scope="row">傳統</th><td class="jyutping" style='--label:"粵拼"'>chỳuhntúng</td></tr>
+    <tr data-audio="difficult" data-start="41.63" tabindex="0"><th class="word" scope="row">沙律</th><td class="jyutping" style='--label:"粵拼"'>sāleuht</td></tr>
+    <tr data-audio="difficult" data-start="49.74" tabindex="0"><th class="word" scope="row">熟能生巧</th><td class="jyutping" style='--label:"粵拼"'>suhknàhngsāngháau</td></tr>
+    <tr data-audio="difficult" data-start="57.53" tabindex="0"><th class="word" scope="row">幸福</th><td class="jyutping" style='--label:"粵拼"'>hahngfūk</td></tr>
+    <tr data-audio="difficult" data-start="63.43" tabindex="0"><th class="word" scope="row">營養</th><td class="jyutping" style='--label:"粵拼"'>yìhngyéuhng</td></tr>
+    <tr data-audio="difficult" data-start="70.43" tabindex="0"><th class="word" scope="row">注重</th><td class="jyutping" style='--label:"粵拼"'>jyujuhng</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section class="section" id="extra">
+  <h2 class="section-title" id="extra-title">3 附加詞彙</h2>
+  <audio data-section="extra" preload="none" src="../audio/Lesson02_4.mp3"></audio>
+<h3 id="extra-1">3.1 食品外觀及味道</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-1">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="extra" data-start="10.24" tabindex="0"><th class="word" scope="row">鹹</th><td class="jyutping" style='--label:"粵拼"'>hàahm</td></tr>
+    <tr data-audio="extra" data-start="12.25" tabindex="0"><th class="word" scope="row">酸</th><td class="jyutping" style='--label:"粵拼"'>sȳun</td></tr>
+    <tr data-audio="extra" data-start="14.37" tabindex="0"><th class="word" scope="row">苦</th><td class="jyutping" style='--label:"粵拼"'>fú</td></tr>
+    <tr data-audio="extra" data-start="16.44" tabindex="0"><th class="word" scope="row">甘</th><td class="jyutping" style='--label:"粵拼"'>gām</td></tr>
+    <tr data-audio="extra" data-start="16.85" tabindex="0"><th class="word" scope="row">澀</th><td class="jyutping" style='--label:"粵拼"'>gip</td></tr>
+    <tr data-audio="extra" data-start="20.27" tabindex="0"><th class="word" scope="row">摵</th><td class="jyutping" style='--label:"粵拼"'>chīk</td></tr>
+    <tr data-audio="extra" data-start="22.21" tabindex="0"><th class="word" scope="row">麻辣</th><td class="jyutping" style='--label:"粵拼"'>màhlaaht</td></tr>
+    <tr data-audio="extra" data-start="24.14" tabindex="0"><th class="word" scope="row">鮮味</th><td class="jyutping" style='--label:"粵拼"'>sīnmeih</td></tr>
+    <tr data-audio="extra" data-start="26.56" tabindex="0"><th class="word" scope="row">油膩</th><td class="jyutping" style='--label:"粵拼"'>yàuhneih</td></tr>
+    <tr data-audio="extra" data-start="43.60" tabindex="0"><th class="word" scope="row">脆</th><td class="jyutping" style='--label:"粵拼"'>cheui</td></tr>
+    <tr data-audio="extra" data-start="49.32" tabindex="0"><th class="word" scope="row">韌</th><td class="jyutping" style='--label:"粵拼"'>yahn</td></tr>
+    <tr data-audio="extra" data-start="116.62" tabindex="0"><th class="word" scope="row">滑</th><td class="jyutping" style='--label:"粵拼"'>waaht</td></tr>
+    <tr data-audio="extra" data-start="180.59" tabindex="0"><th class="word" scope="row">臭</th><td class="jyutping" style='--label:"粵拼"'>chau</td></tr>
+    <tr data-audio="extra" data-start="37.24" tabindex="0"><th class="word" scope="row">彈牙</th><td class="jyutping" style='--label:"粵拼"'>daahnngàh</td></tr>
+    <tr data-audio="extra" data-start="39.16" tabindex="0"><th class="word" scope="row">酥脆</th><td class="jyutping" style='--label:"粵拼"'>sōucheui</td></tr>
+    <tr data-audio="extra" data-start="41.74" tabindex="0"><th class="word" scope="row">嫩</th><td class="jyutping" style='--label:"粵拼"'>nyuhn</td></tr>
+    <tr data-audio="extra" data-start="42.39" tabindex="0"><th class="word" scope="row">卜卜脆</th><td class="jyutping" style='--label:"粵拼"'>bōkbōkcheui</td></tr>
+    <tr data-audio="extra" data-start="46.25" tabindex="0"><th class="word" scope="row">皮脆肉嫩</th><td class="jyutping" style='--label:"粵拼"'>pèihcheuiyuhknyuhn</td></tr>
+    <tr data-audio="extra" data-start="47.88" tabindex="0"><th class="word" scope="row">煙韌</th><td class="jyutping" style='--label:"粵拼"'>yīnyahn</td></tr>
+    <tr data-audio="extra" data-start="51.51" tabindex="0"><th class="word" scope="row">香口</th><td class="jyutping" style='--label:"粵拼"'>hēungháu</td></tr>
+    <tr data-audio="extra" data-start="52.57" tabindex="0"><th class="word" scope="row">結</th><td class="jyutping" style='--label:"粵拼"'>git</td></tr>
+    <tr data-audio="extra" data-start="55.67" tabindex="0"><th class="word" scope="row">色香味俱全</th><td class="jyutping" style='--label:"粵拼"'>sīk hēungmeihkēuichỳuhn</td></tr>
+  </tbody>
 </table>
 </div>
 
-<!-- ======================== SECTION 2.2: 難讀字詞 ======================== -->
-<div class="section" id="difficult">
-  <div class="section-title">2.2 難讀字詞</div>
-  <div class="audio-bar"><label>🔊 難讀字詞：</label><audio controls preload="none"><source src="../audio/Lesson02_3.mp3" type="audio/mpeg"></audio></div>
-  <table class="vocab-table">
-<tr><th>字詞</th><th>粵拼</th></tr>
-  <tr><td class="word">津津有味</td><td class="jyutping">jéunjèun yáuhmeih</td></tr>
-  <tr><td class="word">粥</td><td class="jyutping">jūk</td></tr>
-  <tr><td class="word">享受</td><td class="jyutping">héungsauh</td></tr>
-  <tr><td class="word">烹飪專家</td><td class="jyutping">pāangyahm jyūngā</td></tr>
-  <tr><td class="word">潤</td><td class="jyutping">yūn</td></tr>
-  <tr><td class="word">傳統</td><td class="jyutping">chyùhntūng</td></tr>
-  <tr><td class="word">沙律</td><td class="jyutping">sāléut</td></tr>
-  <tr><td class="word">熟能生巧</td><td class="jyutping">suhk nähng sāng háau</td></tr>
-  <tr><td class="word">幸福</td><td class="jyutping">hahngfūk</td></tr>
-  <tr><td class="word">營養</td><td class="jyutping">yihngyéuhng</td></tr>
-  <tr><td class="word">注重</td><td class="jyutping">jyujuhng</td></tr>
+<h3 id="extra-2">3.2 烹飪方法</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-2">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="extra" data-start="61.18" tabindex="0"><th class="word" scope="row">切</th><td class="jyutping" style='--label:"粵拼"'>chit</td></tr>
+    <tr data-audio="extra" data-start="63.10" tabindex="0"><th class="word" scope="row">剁</th><td class="jyutping" style='--label:"粵拼"'>deuk</td></tr>
+    <tr data-audio="extra" data-start="65.96" tabindex="0"><th class="word" scope="row">斬</th><td class="jyutping" style='--label:"粵拼"'>jáam</td></tr>
+    <tr data-audio="extra" data-start="69.74" tabindex="0"><th class="word" scope="row">削</th><td class="jyutping" style='--label:"粵拼"'>seuk</td></tr>
+    <tr data-audio="extra" data-start="73.41" tabindex="0"><th class="word" scope="row">撕皮</th><td class="jyutping" style='--label:"粵拼"'>sīpèih</td></tr>
+    <tr data-audio="extra" data-start="75.38" tabindex="0"><th class="word" scope="row">批皮</th><td class="jyutping" style='--label:"粵拼"'>pāipèih</td></tr>
+    <tr data-audio="extra" data-start="77.48" tabindex="0"><th class="word" scope="row">口蛋</th><td class="jyutping" style='--label:"粵拼"'>háudáan</td></tr>
+    <tr data-audio="extra" data-start="77.43" tabindex="0"><th class="word" scope="row">腌</th><td class="jyutping" style='--label:"粵拼"'>yip</td></tr>
+    <tr data-audio="extra" data-start="81.58" tabindex="0"><th class="word" scope="row">煎</th><td class="jyutping" style='--label:"粵拼"'>jīn</td></tr>
+    <tr data-audio="extra" data-start="83.39" tabindex="0"><th class="word" scope="row">炒</th><td class="jyutping" style='--label:"粵拼"'>cháau</td></tr>
+    <tr data-audio="extra" data-start="85.36" tabindex="0"><th class="word" scope="row">煮</th><td class="jyutping" style='--label:"粵拼"'>jýu</td></tr>
+    <tr data-audio="extra" data-start="85.87" tabindex="0"><th class="word" scope="row">烚</th><td class="jyutping" style='--label:"粵拼"'>saahp</td></tr>
+    <tr data-audio="extra" data-start="87.43" tabindex="0"><th class="word" scope="row">炸</th><td class="jyutping" style='--label:"粵拼"'>ja</td></tr>
+    <tr data-audio="extra" data-start="98.12" tabindex="0"><th class="word" scope="row">蒸</th><td class="jyutping" style='--label:"粵拼"'>jīng</td></tr>
+    <tr data-audio="extra" data-start="204.85" tabindex="0"><th class="word" scope="row">煲</th><td class="jyutping" style='--label:"粵拼"'>bōu</td></tr>
+    <tr data-audio="extra" data-start="106.19" tabindex="0"><th class="word" scope="row">紅燒</th><td class="jyutping" style='--label:"粵拼"'>hùhngsīu</td></tr>
+    <tr data-audio="extra" data-start="110.76" tabindex="0"><th class="word" scope="row">炆</th><td class="jyutping" style='--label:"粵拼"'>mān</td></tr>
+    <tr data-audio="extra" data-start="175.54" tabindex="0"><th class="word" scope="row">白灼</th><td class="jyutping" style='--label:"粵拼"'>baahkcheuk</td></tr>
+    <tr data-audio="extra" data-start="93.59" tabindex="0"><th class="word" scope="row">燉</th><td class="jyutping" style='--label:"粵拼"'>dahn</td></tr>
+    <tr data-audio="extra" data-start="99.88" tabindex="0"><th class="word" scope="row">撈</th><td class="jyutping" style='--label:"粵拼"'>lōu</td></tr>
+    <tr data-audio="extra" data-start="102.22" tabindex="0"><th class="word" scope="row">焗</th><td class="jyutping" style='--label:"粵拼"'>guhk</td></tr>
+    <tr data-audio="extra" data-start="112.68" tabindex="0"><th class="word" scope="row">煙</th><td class="jyutping" style='--label:"粵拼"'>yīn</td></tr>
+    <tr data-audio="extra" data-start="114.65" tabindex="0"><th class="word" scope="row">扒</th><td class="jyutping" style='--label:"粵拼"'>pàh</td></tr>
+    <tr data-audio="extra" data-start="91.76" tabindex="0"><th class="word" scope="row">燜</th><td class="jyutping" style='--label:"粵拼"'>muhn</td></tr>
+    <tr data-audio="extra" data-start="104.36" tabindex="0"><th class="word" scope="row">煱</th><td class="jyutping" style='--label:"粵拼"'>wō</td></tr>
+  </tbody>
 </table>
 </div>
 
-<!-- ======================== SECTION 3: 附加詞彙 ======================== -->
-<div class="section" id="extra">
-  <div class="section-title">3 附加詞彙</div>
-  <div class="audio-bar"><label>🔊 附加詞彙：</label><audio controls preload="none"><source src="../audio/Lesson02_4.mp3" type="audio/mpeg"></audio></div>
-
-  <h3 style="margin:20px 0 10px;color:#555;">3.1 食品外觀及味道</h3>
-  <table class="vocab-table">
-    <tr><th>詞語</th><th>粵拼</th></tr>
-    <tr><td class="word">鹹</td><td class="jyutping">hǎahm</td></tr>
-    <tr><td class="word">酸</td><td class="jyutping">syūn</td></tr>
-    <tr><td class="word">苦</td><td class="jyutping">fǔ</td></tr>
-    <tr><td class="word">甘</td><td class="jyutping">gǎm</td></tr>
-    <tr><td class="word">澀</td><td class="jyutping">gíp</td></tr>
-    <tr><td class="word">摵</td><td class="jyutping">sěng</td></tr>
-    <tr><td class="word">麻辣</td><td class="jyutping">màhlaah</td></tr>
-    <tr><td class="word">鮮味</td><td class="jyutping">sǐnmeih</td></tr>
-    <tr><td class="word">油膩</td><td class="jyutping">yàuhneih</td></tr>
-    <tr><td class="word">脆</td><td class="jyutping">màhm</td></tr>
-    <tr><td class="word">韌</td><td class="jyutping">ngahm</td></tr>
-    <tr><td class="word">滑</td><td class="jyutping">waaht</td></tr>
-    <tr><td class="word">臭</td><td class="jyutping">sòng</td></tr>
-    <tr><td class="word">彈牙</td><td class="jyutping">daahnngáh</td></tr>
-    <tr><td class="word">酥脆</td><td class="jyutping">sōucheui</td></tr>
-    <tr><td class="word">嫩</td><td class="jyutping">nyuhn</td></tr>
-    <tr><td class="word">卜卜脆</td><td class="jyutping">bǒkbǒkcheui</td></tr>
-    <tr><td class="word">皮脆肉嫩</td><td class="jyutping">pèihcheui yuhknyuhn</td></tr>
-    <tr><td class="word">煙韌</td><td class="jyutping">yǐngahn</td></tr>
-    <tr><td class="word">香口</td><td class="jyutping">hēungháw</td></tr>
-    <tr><td class="word">結</td><td class="jyutping">giht</td></tr>
-    <tr><td class="word">色香味俱全</td><td class="jyutping">sīkhēungmeih kēuchyūhn</td></tr>
-  </table>
-
-  <h3 style="margin:20px 0 10px;color:#555;">3.2 烹飪方法</h3>
-  <table class="vocab-table">
-    <tr><th>俗語</th><th>釋義</th></tr>
-    <tr><td class="word">切</td><td class="jyutping">chit</td></tr>
-    <tr><td class="word">剁</td><td class="jyutping">deuk</td></tr>
-    <tr><td class="word">斬</td><td class="jyutping">jáam</td></tr>
-    <tr><td class="word">削</td><td class="jyutping">mòk</td></tr>
-    <tr><td class="word">撕皮</td><td class="jyutping">mītpèih</td></tr>
-    <tr><td class="word">批皮</td><td class="jyutping">pāipèih</td></tr>
-    <tr><td class="word">口蛋</td><td class="jyutping">faakdān</td></tr>
-    <tr><td class="word">腌</td><td class="jyutping">yip</td></tr>
-    <tr><td class="word">煎</td><td class="jyutping">jīn</td></tr>
-    <tr><td class="word">炒</td><td class="jyutping">chǎau</td></tr>
-    <tr><td class="word">煮</td><td class="jyutping">jyú</td></tr>
-    <tr><td class="word">烚</td><td class="jyutping">saahp</td></tr>
-    <tr><td class="word">炸</td><td class="jyutping">ja</td></tr>
-    <tr><td class="word">蒸</td><td class="jyutping">jīng</td></tr>
-    <tr><td class="word">煲</td><td class="jyutping">bōu</td></tr>
-    <tr><td class="word">紅燒</td><td class="jyutping">hùhngsū</td></tr>
-    <tr><td class="word">炆</td><td class="jyutping">mān</td></tr>
-    <tr><td class="word">白灼</td><td class="jyutping">baahkcheuk</td></tr>
-    <tr><td class="word">燉</td><td class="jyutping">dahn</td></tr>
-    <tr><td class="word">撈</td><td class="jyutping">lōu</td></tr>
-    <tr><td class="word">焗</td><td class="jyutping">guhk</td></tr>
-    <tr><td class="word">煙</td><td class="jyutping">yīn</td></tr>
-    <tr><td class="word">扒</td><td class="jyutping">pàh</td></tr>
-    <tr><td class="word">燜</td><td class="jyutping">fān</td></tr>
-    <tr><td class="word">煱</td><td class="jyutping">wuih</td></tr>
-  </table>
-
-  <h3 style="margin:20px 0 10px;color:#555;">3.3 調味品及其使用</h3>
-  <table class="vocab-table">
-    <tr><th>俗語</th><th>釋義</th></tr>
-    <tr><td class="word">鹽</td><td class="jyutping">yi hm</td></tr>
-    <tr><td class="word">海鮮醬</td><td class="jyutping">hóisŋjeung</td></tr>
-    <tr><td class="word">糖</td><td class="jyutping">tòhng</td></tr>
-    <tr><td class="word">辣椒醬</td><td class="jyutping">laahtjújeung</td></tr>
-    <tr><td class="word">豉油</td><td class="jyutping">sihyàuh</td></tr>
-    <tr><td class="word">沙律醬</td><td class="jyutping">sāléutjeung</td></tr>
-    <tr><td class="word">生抽</td><td class="jyutping">sānghchāu</td></tr>
-    <tr><td class="word">茄汁</td><td class="jyutping">kejāp</td></tr>
-    <tr><td class="word">老抽</td><td class="jyutping">lóuhchāu</td></tr>
-    <tr><td class="word">芥辣</td><td class="jyutping">gaailaht</td></tr>
-    <tr><td class="word">蠔油</td><td class="jyutping">hòuhyàuh</td></tr>
-    <tr><td class="word">青芥辣</td><td class="jyutping">chēnggaailaht</td></tr>
-    <tr><td class="word">橄欖油</td><td class="jyutping">gaamláamyàuh</td></tr>
-    <tr><td class="word">落</td><td class="jyutping">loh k</td></tr>
-    <tr><td class="word">胡椒粉</td><td class="jyutping">wùhjìufán</td></tr>
-    <tr><td class="word">蕃椒</td><td class="jyutping">sám / sá</td></tr>
-    <tr><td class="word">蜜糖</td><td class="jyutping">mahttòhng</td></tr>
-    <tr><td class="word">點</td><td class="jyutping">dim</td></tr>
-    <tr><td class="word">白醋</td><td class="jyutping">baahkchou</td></tr>
-    <tr><td class="word">搽</td><td class="jyutping">chàh</td></tr>
-    <tr><td class="word">浙醋</td><td class="jyutping">jitchou</td></tr>
-  </table>
-
-  <h3 style="margin:20px 0 10px;color:#555;">3.4 與食物及烹飪有關嘅俗語</h3>
-  <table class="vocab-table">
-<tr><th>俗語</th><th>釋義</th></tr>
-  <tr><td class="word">紅衫魚</td><td class="meaning">一種體型為紅色的海魚；一百元港幣紙鈔的俗稱</td></tr>
-  <tr><td class="word">大頭蝦</td><td class="meaning">粗心大意的人</td></tr>
-  <tr><td class="word">白字仔</td><td class="meaning">讀白字的人</td></tr>
-  <tr><td class="word">鹹魚翻生</td><td class="meaning">鹹魚翻身，比喻已不被看好的人東山再起，略帶貶義</td></tr>
-  <tr><td class="word">唔Talk</td><td class="meaning">光說不做</td></tr>
-  <tr><td class="word">用雞毛撢子打屁股</td><td class="meaning">隔隔牙，不切實際</td></tr>
-  <tr><td class="word">嘥茶嘥水</td><td class="meaning">優裏優氣</td></tr>
-  <tr><td class="word">吃醋</td><td class="meaning">吃醋</td></tr>
-  <tr><td class="word">吹煲</td><td class="meaning">（和男/女朋友）吹了</td></tr>
-  <tr><td class="word">補煲</td><td class="meaning">試圖與分手的情人重修舊好</td></tr>
-  <tr><td class="word">揾食</td><td class="meaning">負責任</td></tr>
-  <tr><td class="word">補救</td><td class="meaning">補救</td></tr>
-  <tr><td class="word">大災</td><td class="meaning">問題很嚴重</td></tr>
-  <tr><td class="word">九菜</td><td class="meaning">九道菜，也泛指菜很豐富</td></tr>
-</table>
+<h3 id="extra-3">3.3 調味品及其使用</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-3">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="extra" data-start="122.49" tabindex="0"><th class="word" scope="row">鹽</th><td class="jyutping" style='--label:"粵拼"'>yìhm</td></tr>
+    <tr data-audio="extra" data-start="146.42" tabindex="0"><th class="word" scope="row">海鮮醬</th><td class="jyutping" style='--label:"粵拼"'>hóisīnjeung</td></tr>
+    <tr data-audio="extra" data-start="147.65" tabindex="0"><th class="word" scope="row">糖</th><td class="jyutping" style='--label:"粵拼"'>tòhng</td></tr>
+    <tr data-audio="extra" data-start="149.12" tabindex="0"><th class="word" scope="row">辣椒醬</th><td class="jyutping" style='--label:"粵拼"'>laahtjīujeung</td></tr>
+    <tr data-audio="extra" data-start="126.23" tabindex="0"><th class="word" scope="row">豉油</th><td class="jyutping" style='--label:"粵拼"'>sihyàuh</td></tr>
+    <tr data-audio="extra" data-start="152.16" tabindex="0"><th class="word" scope="row">沙律醬</th><td class="jyutping" style='--label:"粵拼"'>sāleuhtjeung</td></tr>
+    <tr data-audio="extra" data-start="128.32" tabindex="0"><th class="word" scope="row">生抽</th><td class="jyutping" style='--label:"粵拼"'>sāangchāu</td></tr>
+    <tr data-audio="extra" data-start="154.94" tabindex="0"><th class="word" scope="row">茄汁</th><td class="jyutping" style='--label:"粵拼"'>kéjāp</td></tr>
+    <tr data-audio="extra" data-start="130.51" tabindex="0"><th class="word" scope="row">老抽</th><td class="jyutping" style='--label:"粵拼"'>lóuhchāu</td></tr>
+    <tr data-audio="extra" data-start="157.30" tabindex="0"><th class="word" scope="row">芥辣</th><td class="jyutping" style='--label:"粵拼"'>gaailaaht</td></tr>
+    <tr data-audio="extra" data-start="132.59" tabindex="0"><th class="word" scope="row">蠔油</th><td class="jyutping" style='--label:"粵拼"'>hòuhyàuh</td></tr>
+    <tr data-audio="extra" data-start="159.31" tabindex="0"><th class="word" scope="row">青芥辣</th><td class="jyutping" style='--label:"粵拼"'>chīnggaailaaht</td></tr>
+    <tr data-audio="extra" data-start="134.60" tabindex="0"><th class="word" scope="row">橄欖油</th><td class="jyutping" style='--label:"粵拼"'>gámláahmyàuh</td></tr>
+    <tr data-audio="extra" data-start="135.78" tabindex="0"><th class="word" scope="row">落</th><td class="jyutping" style='--label:"粵拼"'>lohk</td></tr>
+    <tr data-audio="extra" data-start="137.09" tabindex="0"><th class="word" scope="row">胡椒粉</th><td class="jyutping" style='--label:"粵拼"'>wùhjīufán</td></tr>
+    <tr data-audio="extra" data-start="138.23" tabindex="0"><th class="word" scope="row">蕃椒</th><td class="jyutping" style='--label:"粵拼"'>fāanjīu</td></tr>
+    <tr data-audio="extra" data-start="139.66" tabindex="0"><th class="word" scope="row">蜜糖</th><td class="jyutping" style='--label:"粵拼"'>mahttòhng</td></tr>
+    <tr data-audio="extra" data-start="140.46" tabindex="0"><th class="word" scope="row">點</th><td class="jyutping" style='--label:"粵拼"'>dím</td></tr>
+    <tr data-audio="extra" data-start="142.14" tabindex="0"><th class="word" scope="row">白醋</th><td class="jyutping" style='--label:"粵拼"'>baahkchou</td></tr>
+    <tr data-audio="extra" data-start="144.21" tabindex="0"><th class="word" scope="row">搽</th><td class="jyutping" style='--label:"粵拼"'>chàh</td></tr>
+    <tr data-audio="extra" data-start="108.45" tabindex="0"><th class="word" scope="row">浙醋</th><td class="jyutping" style='--label:"粵拼"'>jitchou</td></tr>
+  </tbody>
 </table>
 </div>
 
-<!-- ======================== SECTION 4: 語音練習 ======================== -->
-<div class="section" id="phonetic">
-  <div class="section-title">4 語音練習：粵普聲母相異字例</div>
-  <div class="audio-bar"><label>🔊 語音練習：</label><audio controls preload="none"><source src="../audio/Lesson02_5.mp3" type="audio/mpeg"></audio></div>
-
-  <h3 style="margin:20px 0 10px;color:#555;">4.1 k-f</h3>
-  <table class="vocab-table phonetic-table">
-    <tr><td>快</td><td>faai</td><td>快速 faaichūk</td></tr>
-    <tr><td>塊</td><td>faai</td><td>一塊 yāt faai</td></tr>
-    <tr><td>筷</td><td>faai</td><td>筷子 faaiji</td></tr>
-    <tr><td>科</td><td>fō</td><td>科技 fōgeih</td></tr>
-    <tr><td>課</td><td>fō</td><td>功課 gūngfō</td></tr>
-    <tr><td>況</td><td>fong</td><td>況且 fongché</td></tr>
-    <tr><td>苦</td><td>fù</td><td>苦不堪言 fù băt hām yihn</td></tr>
-    <tr><td>枯</td><td>fū</td><td>枯燥 fūchou</td></tr>
-    <tr><td>款</td><td>fún</td><td>提款機 tàihfún'gēi</td></tr>
-    <tr><td>寬</td><td>fūn</td><td>寬恕 fūnsyu</td></tr>
-    <tr><td>闊</td><td>fut</td><td>闊佬 futlóu</td></tr>
-  </table>
-
-  <h3 style="margin:20px 0 10px;color:#555;">4.2 k-h</h3>
-  <table class="vocab-table phonetic-table">
-    <tr><td>客</td><td>haak</td><td>客氣 haakhei</td></tr>
-    <tr><td>考</td><td>háu</td><td>考試 háausih</td></tr>
-    <tr><td>堪</td><td>hām</td><td>難堪 nàahnhām</td></tr>
-    <tr><td>啱</td><td>háng</td><td>唔啱 mháng</td></tr>
-    <tr><td>口</td><td>háu</td><td>口多多 háudōdō</td></tr>
-    <tr><td>可</td><td>hó</td><td>可惡 hówu</td></tr>
-    <tr><td>向</td><td>hon</td><td>向錢看 heungchíhnhon</td></tr>
-    <tr><td>還</td><td>hān</td><td>迴轉 jāuhōn</td></tr>
-    <tr><td>康</td><td>hōng</td><td>康樂 hōnglohk</td></tr>
-    <tr><td>渴</td><td>hot</td><td>頸渴 gěnghot</td></tr>
-    <tr><td>哭</td><td>hūk</td><td>一哭二餓三上吊 yāthūk yihngoh sāamséuhngdiu</td></tr>
-    <tr><td>孔</td><td>húng</td><td>七孔流血 chāthúng lauhhyut</td></tr>
-    <tr><td>空</td><td>hūng</td><td>四大皆空 seidaaihgāaihūng</td></tr>
-  </table>
-
-  <h3 style="margin:20px 0 10px;color:#555;">4.3 k-l</h3>
-  <table class="vocab-table phonetic-table">
-    <tr><td>檻</td><td>laahm</td><td>門檻 mūhnlaahm</td></tr>
-  </table>
-
-  <h3 style="margin:20px 0 10px;color:#555;">4.4 w-m</h3>
-  <table class="vocab-table phonetic-table">
-    <tr><td>文</td><td>màhn</td><td>文盲 màhnmàhng</td></tr>
-    <tr><td>聞</td><td>màhn</td><td>聞風喪膽 màhntfing songdáam</td></tr>
-    <tr><td>吻</td><td>máhn</td><td>吻合 máhnhahp</td></tr>
-    <tr><td>問</td><td>mahm</td><td>問道於盲 mahndouh yūmàahng</td></tr>
-    <tr><td>襪</td><td>maht</td><td>襪褲 mahtfu</td></tr>
-    <tr><td>物</td><td>maht</td><td>物以罕為貴 maht yih hón wáih gwai</td></tr>
-    <tr><td>晚</td><td>máahn</td><td>晚霞 máahnháh</td></tr>
-    <tr><td>萬</td><td>maaohn</td><td>萬里長城 maaohnléih chèuhngsihng</td></tr>
-    <tr><td>微</td><td>mèih</td><td>微乎其微 méihfūh kèihméih</td></tr>
-    <tr><td>尾</td><td>méih</td><td>豬尾 jyūméih</td></tr>
-    <tr><td>未</td><td>meih</td><td>末了緣 meihliuhyūhn</td></tr>
-    <tr><td>味</td><td>meih</td><td>味道 meihdough</td></tr>
-    <tr><td>望</td><td>mohng</td><td>望子成龍 mohngji sihnglūhng</td></tr>
-  </table>
+<h3 id="extra-4">3.4 與食物及烹飪有關嘅俗語</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-4">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="extra" data-start="118.51" tabindex="0"><th class="word" scope="row">紅衫魚</th><td class="jyutping" style='--label:"粵拼"'>hùhngsāamyú</td></tr>
+    <tr data-audio="extra" data-start="183.14" tabindex="0"><th class="word" scope="row">大頭蝦</th><td class="jyutping" style='--label:"粵拼"'>daaihtàuhhā</td></tr>
+    <tr data-audio="extra" data-start="185.70" tabindex="0"><th class="word" scope="row">白字仔</th><td class="jyutping" style='--label:"粵拼"'>baahkjihjái</td></tr>
+    <tr data-audio="extra" data-start="191.48" tabindex="0"><th class="word" scope="row">鹹魚翻生</th><td class="jyutping" style='--label:"粵拼"'>hàahmyúfāansāang</td></tr>
+    <tr data-audio="extra" data-start="197.13" tabindex="0"><th class="word" scope="row">唔Talk</th><td class="jyutping" style='--label:"粵拼"'>m</td></tr>
+    <tr data-audio="extra" data-start="202.40" tabindex="0"><th class="word" scope="row">用雞毛撢子打屁股</th><td class="jyutping" style='--label:"粵拼"'>yuhnggāimòuhdaahnjí dápeigú</td></tr>
+    <tr data-audio="extra" data-start="209.41" tabindex="0"><th class="word" scope="row">嘥茶嘥水</th><td class="jyutping" style='--label:"粵拼"'>sāaichàhsāaiséui</td></tr>
+    <tr data-audio="extra" data-start="214.74" tabindex="0"><th class="word" scope="row">吃醋</th><td class="jyutping" style='--label:"粵拼"'>hekchou</td></tr>
+    <tr data-audio="extra" data-start="89.51" tabindex="0"><th class="word" scope="row">吹煲</th><td class="jyutping" style='--label:"粵拼"'>chēuibōu</td></tr>
+    <tr data-audio="extra" data-start="124.28" tabindex="0"><th class="word" scope="row">補煲</th><td class="jyutping" style='--label:"粵拼"'>bóubōu</td></tr>
+    <tr data-audio="extra" data-start="164.09" tabindex="0"><th class="word" scope="row">揾食</th><td class="jyutping" style='--label:"粵拼"'>wánsihk</td></tr>
+    <tr data-audio="extra" data-start="169.56" tabindex="0"><th class="word" scope="row">補救</th><td class="jyutping" style='--label:"粵拼"'>bóugau</td></tr>
+    <tr data-audio="extra" data-start="188.32" tabindex="0"><th class="word" scope="row">大災</th><td class="jyutping" style='--label:"粵拼"'>daaihjōi</td></tr>
+    <tr data-audio="extra" data-start="207.28" tabindex="0"><th class="word" scope="row">九菜</th><td class="jyutping" style='--label:"粵拼"'>gáuchoi</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section class="section" id="phonetic">
+  <h2 class="section-title" id="phonetic-title">4 語音練習：粵普聲母相異字例</h2>
+  <audio data-section="phonetic" preload="none" src="../audio/Lesson02_5.mp3"></audio>
+<h3 id="phon-1">4.1 k-f</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-1">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="27.73" tabindex="0">快</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="27.73">faai</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="28.05" tabindex="0">快速</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="28.05">faaichūk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="29.25" tabindex="0">塊</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="29.25">faai</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="29.77" tabindex="0">一塊</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="29.77">yātfaai</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="31.67" tabindex="0">筷</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="31.67">faai</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="31.95" tabindex="0">筷子</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="31.95">faaijí</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="33.20" tabindex="0">科</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="33.20">fō</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="34.15" tabindex="0">科技</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="34.15">fōgeih</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="36.14" tabindex="0">課</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="36.14">fo</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="36.42" tabindex="0">功課</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="36.42">gūngfo</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="29.25" tabindex="0">況</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="29.25">fong</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="29.25" tabindex="0">況且</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="29.25">fongché</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="40.04" tabindex="0">苦</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="40.04">fú</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="40.31" tabindex="0">苦不堪言</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="40.31">fúbāthāmyìhn</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="41.55" tabindex="0">枯</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="41.55">fū</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="42.18" tabindex="0">枯燥</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="42.18">fūchou</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="40.04" tabindex="0">款</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="40.04">fún</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="41.55" tabindex="0">提款機</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="41.55">tàihfúngēi</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="45.56" tabindex="0">寬</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="45.56">fūn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="46.25" tabindex="0">寬恕</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="46.25">fūnsyu</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="48.24" tabindex="0">闊</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="48.24">fut</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="49.73" tabindex="0">闊佬</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="49.73">futlóu</td></tr>
+  </tbody>
+</table>
 </div>
 
-<!-- ======================== FOOTER ======================== -->
+<h3 id="phon-2">4.2 k-h</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-2">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="55.79" tabindex="0">客</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="55.79">haak</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="57.37" tabindex="0">客氣</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="57.37">haakhei</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="59.70" tabindex="0">考</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="59.70">háau</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="60.00" tabindex="0">考試</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="60.00">háausíh</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="63.66" tabindex="0">堪</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="63.66">hām</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="63.97" tabindex="0">難堪</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="63.97">nàahnhām</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="67.59" tabindex="0">啱</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="67.59">ngāam</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="67.85" tabindex="0">唔啱</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="67.85">mngāam</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="71.72" tabindex="0">口</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="71.72">háu</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="72.00" tabindex="0">口多多</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="72.00">háudōdō</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="76.15" tabindex="0">可</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="76.15">hó</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="76.43" tabindex="0">可惡</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="76.43">hówu</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="80.25" tabindex="0">向</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="80.25">heung</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="80.63" tabindex="0">向錢看</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="80.63">heungchínhon</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="85.82" tabindex="0">還</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="85.82">wàahn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="86.25" tabindex="0">迴轉</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="86.25">wùihjyun</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="90.32" tabindex="0">康</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="90.32">hōng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="90.68" tabindex="0">康樂</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="90.68">hōnglohk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="94.50" tabindex="0">渴</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="94.50">hot</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="95.99" tabindex="0">頸渴</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="95.99">génghot</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="98.71" tabindex="0">哭</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="98.71">hūk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="100.38" tabindex="0">一哭二餓三上吊</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="100.38">yāthūkyihngohsāamseuhngdiu</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="106.97" tabindex="0">孔</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="106.97">húng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="106.97" tabindex="0">七孔流血</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="106.97">chāthúnglàuhhut</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="110.19" tabindex="0">空</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="110.19">hūng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="111.69" tabindex="0">四大皆空</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="111.69">seidaaihgāaihūng</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phon-3">4.3 k-l</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-3">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="116.73" tabindex="0">檻</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="116.73">háahm</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="117.33" tabindex="0">門檻</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="117.33">mùhnlaahm</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phon-4">4.4 w-m</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-4">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="121.07" tabindex="0">文</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="121.07">màhn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="121.61" tabindex="0">文盲</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="121.61">màhnmàahng</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="128.82" tabindex="0">聞</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="128.82">màhn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="129.31" tabindex="0">聞風喪膽</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="129.31">màhnfūngsongdáam</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="132.88" tabindex="0">吻</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="132.88">máhn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="133.83" tabindex="0">吻合</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="133.83">máhnhahp</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="140.41" tabindex="0">問</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="140.41">mahn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="141.95" tabindex="0">問道於盲</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="141.95">mahndouhyūmàahng</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="143.64" tabindex="0">襪</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="143.64">maht</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="145.16" tabindex="0">襪褲</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="145.16">mahtfu</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="144.98" tabindex="0">物</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="144.98">maht</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="146.84" tabindex="0">物以罕為貴</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="146.84">mahtyíhhónwaihgwai</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="154.67" tabindex="0">晚</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="154.67">máahn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="154.97" tabindex="0">晚霞</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="154.97">máahnhàh</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="160.65" tabindex="0">萬</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="160.65">maahn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="160.65" tabindex="0">萬里長城</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="160.65">maahnléuihjeuhngsìhng</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="164.07" tabindex="0">微</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="164.07">mèih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="164.31" tabindex="0">微乎其微</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="164.31">mèihfùhkèihmèih</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="171.74" tabindex="0">尾</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="171.74">méih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="171.74" tabindex="0">豬尾</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="171.74">jȳuméih</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="174.42" tabindex="0">未</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="174.42">meih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="174.75" tabindex="0">末了緣</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="174.75">muhtlíuhyùhn</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="179.32" tabindex="0">味</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="179.32">meih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="181.09" tabindex="0">味道</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="181.09">meihdouh</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="185.64" tabindex="0">望</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="185.64">mohng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="185.64" tabindex="0">望子成龍</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="185.64">mohngjísìhnglùhng</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
 <footer>粵語速成 中級教材 · 第2課 · Generated by LeoneZhu</footer>
 </div>
-<button id="global-stop" title="停止所有音頻">❚❚</button>
-<script>(function(){var audio=document.querySelectorAll('audio');var btn=document.getElementById('global-stop');function updateBtn(){var any=false;audio.forEach(function(a){if(!a.paused){any=true;}});btn.style.display=any?'flex':'none'}audio.forEach(function(a){a.addEventListener('play',updateBtn);a.addEventListener('pause',updateBtn);a.addEventListener('ended',updateBtn)});btn.addEventListener('click',function(){audio.forEach(function(a){a.pause()})});window.setInterval(updateBtn,500);updateBtn()})();</script>
+<button id="global-stop" type="button" title="停止所有音頻" aria-label="停止所有音頻">❚❚</button>
+<script>(function(){
+var audios={},list=[];
+Array.prototype.forEach.call(document.querySelectorAll('audio[data-section]'),function(a){audios[a.getAttribute('data-section')]=a;list.push(a)});
+var btn=document.getElementById('global-stop');
+function updateBtn(){var any=list.some(function(a){return !a.paused});btn.style.display=any?'flex':'none'}
+document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='AUDIO'){list.forEach(function(a){if(a!==e.target){a.pause()}})}},true);
+list.forEach(function(a){a.addEventListener('play',updateBtn);a.addEventListener('pause',updateBtn);a.addEventListener('ended',updateBtn)});
+btn.addEventListener('click',function(){list.forEach(function(a){a.pause()})});
+function seek(a,t){
+  var go=function(){if(a.seekable.length&&a.seekable.end(a.seekable.length-1)>=t){a.currentTime=t;a.play();return}var p=a.play();if(p&&p.catch){p.catch(function(){})}setTimeout(go,150)};
+  if(a.readyState>=1){go()}else{a.addEventListener('loadedmetadata',go,{once:true});a.load()}}
+var targets=Array.prototype.slice.call(document.querySelectorAll('[data-start][data-audio]'));
+var lastUserScroll=0;
+['wheel','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){lastUserScroll=Date.now()},{passive:true})});
+function reveal(el){if(!el||Date.now()-lastUserScroll<2000){return}var r=el.getBoundingClientRect(),top=Math.max(80,innerHeight*0.18),bottom=innerHeight*0.82;if(r.top<top||r.bottom>bottom){el.scrollIntoView({behavior:(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'center'})}}
+targets.forEach(function(el){var a=audios[el.getAttribute('data-audio')],t=parseFloat(el.getAttribute('data-start'));if(!a||isNaN(t)){return}
+  el.classList.add('playable');
+  el.addEventListener('click',function(){seek(a,t)});
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();seek(a,t)}});
+});
+var lesson=audios.lesson;
+if(lesson){
+  var blocks=targets.filter(function(el){return el.getAttribute('data-audio')==='lesson'}),current=null;
+  function highlight(){var t=lesson.currentTime,act=null;if(!lesson.paused){for(var i=blocks.length-1;i>=0;i--){if(t>=parseFloat(blocks[i].getAttribute('data-start'))-0.05){act=blocks[i];break}}}
+    if(act!==current){if(current){current.classList.remove('active')}current=act;if(current){current.classList.add('active');reveal(current)}}}
+  lesson.addEventListener('timeupdate',highlight);lesson.addEventListener('seeked',highlight);lesson.addEventListener('pause',highlight);lesson.addEventListener('ended',highlight);
+}
+var items=targets.filter(function(el){return el.tagName!=='ARTICLE'}),item=null;
+function highlightItem(){var act=null,tt=-Infinity;list.forEach(function(a){if(!a.paused){var t=a.currentTime;items.forEach(function(el){var s=parseFloat(el.getAttribute('data-start'));if(el.getAttribute('data-audio')===a.getAttribute('data-section')&&t>=s-0.05&&s>tt){act=el;tt=s}})}});
+  if(act!==item){if(item){item.classList.remove('active')}item=act;if(item){item.classList.add('active');reveal(item)}}}
+list.forEach(function(a){a.addEventListener('timeupdate',highlightItem);a.addEventListener('seeked',highlightItem);a.addEventListener('pause',highlightItem);a.addEventListener('ended',highlightItem)});
+updateBtn()})();</script>
 </body>
 </html>

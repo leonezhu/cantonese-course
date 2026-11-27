@@ -5,33 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>粵語速成 中級 — 課程目錄</title>
 <style>
-*{ margin:0;padding:0;box-sizing:border-box; }
-body{ font-family:"Noto Serif TC","Source Han Serif TC","PMingLiu",serif;background:#fdfdfd;color:#333;line-height:1.8; padding:40px 20px; }
-h1{ font-size:1.8em;text-align:center;margin-bottom:10px; }
-.subtitle{ text-align:center;color:#888;margin-bottom:40px;font-size:0.9em; }
-.table-wrap{ max-width:400px;margin:0 auto; }
-table{ width:100%;border-collapse:collapse; }
-th{ background:#eee;padding:12px;text-align:left; }
-td{ padding:12px;border-bottom:1px solid #eee; }
-tr:hover{ background:#f9f9f9; }
-a{ color:#c0392b;text-decoration:none; }
-a:hover{ text-decoration:underline; }
+:root{ --fs-sm:.875rem; --fs-md:.9375rem; --fs-body:1.0625rem; --fs-2xl:2rem;
+  --ink:#2a2a2a; --ink-2:#5a5a5a; --ink-3:#8c8c8c; --paper:#fdfcfa; --line:#e4e2dc; --accent:#b23b2e; --accent-soft:#f8ebe8; }
+*{ box-sizing:border-box; }
+body{ margin:0; padding:2.5rem 1.25rem 3rem; font-family:"Noto Serif TC","Source Han Serif TC","PMingLiu","Songti TC",serif; font-size:var(--fs-body); line-height:1.7; color:var(--ink); background:var(--paper); }
+h1{ margin:0 0 .5rem; font-size:var(--fs-2xl); font-weight:700; line-height:1.3; text-align:center; text-wrap:balance; }
+.subtitle{ margin:0 0 2rem; text-align:center; font-size:var(--fs-sm); color:var(--ink-3); }
+.toc{ max-width:28rem; margin:0 auto; border:1px solid var(--line); border-radius:.375rem; overflow:hidden; }
+.toc ul{ margin:0; padding:0; list-style:none; }
+.toc li + li{ border-top:1px solid var(--line); }
+.toc a{ display:flex; justify-content:center; align-items:baseline; gap:1rem; padding:.55rem .9rem; font-size:var(--fs-md); line-height:1.5rem; color:var(--ink); text-decoration:none; }
+.toc a:hover{ background:var(--accent-soft); }
+.toc a:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+.toc .no{ flex:0 0 4.5rem; text-align:right; font-weight:600; color:var(--accent); }
 </style>
 </head>
 <body>
 <h1>粵語速成 中級</h1>
 <p class="subtitle">課程目錄</p>
-<div class="table-wrap">
-<table>
-<tr><th>課次</th><th>主題</th></tr>
-<tr><td><a href="lessons/ch01.html">第1課</a></td><td>改善居住環境</td></tr>
-<tr><td><a href="lessons/ch02.html">第2課</a></td><td>體驗香港美食</td></tr>
-<tr><td><a href="lessons/ch03.html">第3課</a></td><td>閒話潮流服飾</td></tr>
-<tr><td><a href="lessons/ch04.html">第4課</a></td><td>乘搭交通工具</td></tr>
-<tr><td><a href="lessons/ch05.html">第5課</a></td><td>協助處理罪案</td></tr>
-<tr><td><a href="lessons/ch06.html">第6課</a></td><td>參加文娛活動</td></tr>
-<tr><td><a href="lessons/ch07.html">第7課</a></td><td>了解草根民生</td></tr>
-</table>
-</div>
+<nav class="toc" aria-label="課程目錄">
+<ul>
+<li><a href="lessons/ch01.html"><span class="no">第1課</span><span>改善居住環境</span></a></li>
+<li><a href="lessons/ch02.html"><span class="no">第2課</span><span>體驗香港美食</span></a></li>
+<li><a href="lessons/ch03.html"><span class="no">第3課</span><span>閒話潮流服飾</span></a></li>
+<li><a href="lessons/ch04.html"><span class="no">第4課</span><span>乘搭交通工具</span></a></li>
+<li><a href="lessons/ch05.html"><span class="no">第5課</span><span>協助處理罪案</span></a></li>
+<li><a href="lessons/ch06.html"><span class="no">第6課</span><span>參加文娛活動</span></a></li>
+<li><a href="lessons/ch07.html"><span class="no">第7課</span><span>了解草根民生</span></a></li>
+<li><a href="lessons/ch08.html"><span class="no">第8課</span><span>關注環境保護</span></a></li>
+<li><a href="lessons/ch09.html"><span class="no">第9課</span><span>探討社會問題</span></a></li>
+<li><a href="lessons/ch10.html"><span class="no">第10課</span><span>暢談教育制度</span></a></li>
+</ul>
+</nav>
 </body>
 </html>

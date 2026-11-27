@@ -1,0 +1,73 @@
+{
+  "purpose": "Audit trail for PDF/OCR cleanup, ASR transcription, audio alignment, content patches, and rendering of the Cantonese course.",
+  "archived_on": "2026-11-28",
+  "source_pdf": {
+    "path": "../assert/cantonese_course_book_2.pdf",
+    "note": "165 MB scanned source; kept in the existing gitignored assert/ directory rather than duplicated."
+  },
+  "asr": {
+    "path": "asr/",
+    "lesson_text": {
+      "pattern": "LNN_1_small.json",
+      "count": 10,
+      "engine": "faster-whisper small",
+      "language": "zh",
+      "content": "segment-level transcript with start/end times"
+    },
+    "list_sections": {
+      "pattern": "LNN_K.json (K=2..5)",
+      "count": 40,
+      "engine": "faster-whisper small",
+      "language": "zh",
+      "content": "word timestamps, silence bursts, prompt-biased textbook wording",
+      "sections": {
+        "2": "vocab",
+        "3": "difficult",
+        "4": "extra",
+        "5": "phonetic"
+      }
+    }
+  },
+  "archived_transcripts": {
+    "path": "asr-transcripts/",
+    "source": "git HEAD 9041c09",
+    "count_files": 177,
+    "engine": "whisper.cpp large-v3-turbo",
+    "content": "28-second chunk transcripts for lessons 07-10; preserved without changing the deleted working-tree path."
+  },
+  "legacy_html": {
+    "path": "legacy-html/",
+    "content": "Pre-fix lesson pages and index snapshot taken before the data-driven rebuild; useful for checking OCR and content corrections."
+  },
+  "patches": {
+    "path": "patches/",
+    "content": "Content correction patches applied to build/lessons/ch01-05.json, plus apply.py.",
+    "note": "Patch keys are 1-based block indexes; _append and top-level _keys are supported by apply.py."
+  },
+  "logs": {
+    "path": "logs/",
+    "files": [
+      "align_final.log",
+      "run_lists_A.log",
+      "run_lists_B.log",
+      "run_small_all.log"
+    ]
+  },
+  "scripts": {
+    "path": "scripts/",
+    "files": [
+      "run_asr.py",
+      "run_asr_lists.py",
+      "range_server.py"
+    ],
+    "note": "Project-specific reproduction scripts. Generic reusable versions live in .qoder/skills/book-to-audio-site/scripts/."
+  },
+  "current_source_of_truth": {
+    "content": "build/lessons/ch01-10.json",
+    "renderer": "build/render.py",
+    "romanizer": "build/yale.py",
+    "aligner": "build/align.py",
+    "validator": "build/audit.py",
+    "output": "lessons/ch01-10.html"
+  }
+}

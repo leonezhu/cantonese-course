@@ -1,0 +1,12 @@
+model small loaded in 2.0s
+L07 done: 140 segs, audio 438s, took 165s -> /tmp/asr/L07_1_small.json
+L01 done: 113 segs, audio 411s, took 259s -> /tmp/asr/L01_1_small.json
+L02 done: 111 segs, audio 390s, took 267s -> /tmp/asr/L02_1_small.json
+L03 done: 112 segs, audio 395s, took 241s -> /tmp/asr/L03_1_small.json
+L04 done: 93 segs, audio 383s, took 213s -> /tmp/asr/L04_1_small.json
+L05 done: 87 segs, audio 348s, took 219s -> /tmp/asr/L05_1_small.json
+L06 done: 131 segs, audio 447s, took 239s -> /tmp/asr/L06_1_small.json
+L08 done: 100 segs, audio 397s, took 201s -> /tmp/asr/L08_1_small.json
+L09 done: 111 segs, audio 375s, took 189s -> /tmp/asr/L09_1_small.json
+L10 done: 109 segs, audio 472s, took 630s -> /tmp/asr/L10_1_small.json
+ALL DONE

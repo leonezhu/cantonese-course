@@ -1,0 +1,21 @@
+skip /tmp/asr/L01_2.json
+skip /tmp/asr/L01_3.json
+skip /tmp/asr/L01_4.json
+L01_phonetic: 139 words, 78 bursts, audio 174s, took 103s
+L03_vocab: 134 words, 61 bursts, audio 186s, took 53s
+L03_difficult: 36 words, 17 bursts, audio 67s, took 16s
+L03_extra: 214 words, 90 bursts, audio 227s, took 105s
+L03_phonetic: 186 words, 99 bursts, audio 216s, took 97s
+L05_vocab: 169 words, 73 bursts, audio 236s, took 56s
+L05_difficult: 47 words, 20 bursts, audio 75s, took 18s
+L05_extra: 289 words, 116 bursts, audio 303s, took 126s
+L05_phonetic: 217 words, 110 bursts, audio 251s, took 357s
+L08_vocab: 128 words, 62 bursts, audio 194s, took 70s
+L08_difficult: 34 words, 18 bursts, audio 64s, took 23s
+L08_extra: 103 words, 34 bursts, audio 87s, took 59s
+L08_phonetic: 406 words, 215 bursts, audio 478s, took 461s
+L10_vocab: 153 words, 64 bursts, audio 212s, took 127s
+L10_difficult: 40 words, 20 bursts, audio 64s, took 20s
+L10_extra: 251 words, 80 bursts, audio 234s, took 100s
+L10_phonetic: 153 words, 65 bursts, audio 188s, took 98s
+ALL DONE

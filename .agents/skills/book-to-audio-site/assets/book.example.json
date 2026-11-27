@@ -1,0 +1,15 @@
+{
+  "title": "示例教材",
+  "subtitle": "音文對照點讀版",
+  "language": "zh-Hant",
+  "audio_dir": "audio",
+  "lessons_dir": "lessons",
+  "output_dir": "site",
+  "sections": [
+    {"key": "lesson", "title": "1 課文", "audio_index": 1},
+    {"key": "vocab", "title": "2.1 生詞", "audio_index": 2},
+    {"key": "difficult", "title": "2.2 難讀字詞", "audio_index": 3},
+    {"key": "extra", "title": "3 附加詞彙", "audio_index": 4},
+    {"key": "phonetic", "title": "4 語音練習", "audio_index": 5}
+  ]
+}
