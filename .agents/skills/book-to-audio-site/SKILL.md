@@ -127,7 +127,7 @@ The bundled template provides:
 - Hidden audio elements; no visible player or play buttons.
 - Click/keyboard point reading with continuous playback.
 - Global single-audio behavior and a stop-all button.
-- Active sentence/row/cell highlight with auto-scroll and a manual-scroll guard.
+- Active sentence/row/cell highlight with auto-scroll, a manual-scroll guard, and a floating locate-current-playback button.
 
 Change `assets/site.css`, `assets/site.js`, or `assets/site-template.html` once; re-render all lessons.
 
