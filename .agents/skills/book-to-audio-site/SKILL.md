@@ -125,8 +125,8 @@ The bundled template provides:
 
 - Rem-based type scale, ruby annotations, semantic tables, container-query stacked layout.
 - Hidden audio elements; no visible player or play buttons.
-- Click/keyboard point reading with continuous playback.
-- Global single-audio behavior and a stop-all button.
+- Click/keyboard point reading with continuous playback; Space pauses/resumes the focused target without losing its position.
+- Global single-audio behavior and a persistent SVG play/pause button that resumes the last clip.
 - Active sentence/row/cell highlight with auto-scroll, a manual-scroll guard, and a floating locate-current-playback button.
 
 Change `assets/site.css`, `assets/site.js`, or `assets/site-template.html` once; re-render all lessons.

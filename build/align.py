@@ -2,6 +2,8 @@
 """Align each lesson block to the start of its utterance in audio/LessonNN_1.mp3.
 
   python3 build/align.py 7 /tmp/asr/L07_1_small.json [...]     # writes "start" into build/lessons/chNN.json
+  python3 build/align.py --course advanced 1 /tmp/asr/A01_1.json # another course from build/courses.json
+  python3 build/align.py lists /tmp/asr 7 8                      # list sections (vocab/difficult/extra/phonetic)
 
 ASR segments (any engine, with start/end/text) are aligned to the known script by character-level
 sequence matching; a block start is then snapped to the nearest speech onset (end of a pause)
@@ -18,7 +20,7 @@ from opencc import OpenCC
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from render import normalize_data  # noqa: E402
+from render import default_course, load_courses, normalize_data  # noqa: E402
 CJK = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
 s2hk = OpenCC("s2hk")
 
@@ -353,14 +355,129 @@ def align_list(entries, asr, numbered=False, split_chars=None):
     return out
 
 
-def align_lists(data, n, asr_dir):
+ORDINAL_TOK = re.compile(r"^(?:[一二三四五六七八九十百零〇两兩0-9]{1,4})(?:[.．][0-9]{1,2})?$")
+
+
+def cn_num(t):
+    """'12' / '十二' / '7.1' -> float ordinal, else None."""
+    if re.fullmatch(r"[0-9]{1,3}(?:[.．][0-9]{1,2})?", t):
+        return float(t.replace("．", "."))
+    m = re.fullmatch(r"([一二三四五六七八九十]{1,3})(?:[.．]([0-9]{1,2}))?", t)
+    if not m:
+        return None
+    digs = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}
+    if "十" in m.group(1):
+        a, _, b = m.group(1).partition("十")
+        val = (digs.get(a, 1) if a else 1) * 10 + (digs.get(b, 0) if b else 0)
+    else:
+        val = digs.get(m.group(1), 0)
+    return float(val) + (float("0." + m.group(2)) if m.group(2) else 0)
+
+
+def align_words_monotonic(entries, asr):
+    """Match each entry to whole ASR word tokens (never inside a longer word such as 今日), in order.
+    Candidate text is the entry itself plus its Mandarin gloss. The earliest best window after the
+    previous entry wins; unmatched entries stay None, so a wrong anchor is never invented."""
+    s2t = OpenCC("s2t")
+    def norm(x):
+        return "".join(CJK.findall(s2t.convert(x)))
+    toks = []
+    for w in asr.get("words", []):
+        t = norm(w["w"])
+        if t:
+            toks.append((t, float(w["s"]), float(w["e"])))
+    times, pos = [], 0
+    for ent in entries:
+        raw = " ".join(str(x) for x in ent) if isinstance(ent, list) else ent
+        cands = match_candidates(raw) + [x for x in re.split(r"[\s、／/]+", raw) if x]
+        targets = [norm(c) for c in cands if norm(c)]
+        best, bi, bj = 0.0, None, None
+        for i in range(pos, len(toks)):
+            for j in range(i + 1, min(len(toks), i + 4) + 1):
+                text = "".join(t[0] for t in toks[i:j])
+                for target in targets:
+                    if len(text) != len(target):
+                        continue  # never anchor 日 inside 今日, or a short entry inside a longer phrase
+                    sc = 1.0 if target == text else difflib.SequenceMatcher(None, target, text).ratio()
+                    if sc > best + 1e-9:
+                        best, bi, bj = sc, i, j
+                if best >= 0.999:
+                    break
+            if best >= 0.999:
+                break
+        if bi is None or best < 0.6:
+            times.append(None)
+            continue
+        times.append([round(toks[bi][1], 2), round(toks[bj - 1][2], 2), round(best, 3)])
+        pos = bj
+    return times
+
+
+def align_vocab_segments(entries, asr):
+    """Segment-level fallback for vocabulary recordings read item by item ('三, 同, 四, 我哋, 4.1, 我們 ...').
+    Every spoken word token is matched (Cantonese or Mandarin gloss) to the nearest entry at or after a
+    monotonic pointer; ordinal tokens are skipped. Start times are interpolated inside the segment."""
+    toks = []
+    for seg in asr["segments"]:
+        parts = [t.strip() for t in re.split(r"[^\u3400-\u9fff\w.．]+", seg["text"]) if t.strip()]
+        total = max(sum(len(t) for t in parts), 1)
+        off = 0
+        for t in parts:
+            toks.append((seg["start"] + (seg["end"] - seg["start"]) * off / total, t))
+            off += len(t)
+    times = [None] * len(entries)
+    ptr = 0
+    for t, tok in toks:
+        if cn_num(tok) is not None or not CJK.search(tok) or len(tok) > 12:
+            continue
+        w = "".join(CJK.findall(tok))
+        best, bi = 0.0, None
+        for i in range(ptr, min(len(entries), ptr + 8)):
+            cand = "".join(CJK.findall("".join(str(x) for x in entries[i])))
+            r = 1.0 if w in cand else difflib.SequenceMatcher(None, w, cand).ratio()
+            if r > best:
+                best, bi = r, i
+        if bi is not None and best >= 0.5 and times[bi] is None:
+            times[bi] = [round(t, 2), None]
+            ptr = bi
+    # the recording reads every entry in order: entries the ASR lost between two timed neighbours get an
+    # evenly spaced estimate (flagged by a negative end so the report can list them)
+    timed = [i for i, x in enumerate(times) if x]
+    for a, b in zip(timed, timed[1:]):
+        if b - a > 1:
+            t0, t1 = times[a][0], times[b][0]
+            for k, i in enumerate(range(a + 1, b), 1):
+                times[i] = [round(t0 + (t1 - t0) * k / (b - a), 2), None]
+    nxt = None
+    for i in range(len(times) - 1, -1, -1):
+        if times[i]:
+            times[i][1] = nxt
+            nxt = times[i][0]
+    return times
+
+
+def align_lists(data, n, asr_dir, section_file=None):
+    section_file = section_file or SECTION_FILE
     times, report = {}, []
     def load(key):
-        p = os.path.join(asr_dir, f"L{n:02d}_{SECTION_FILE[key]}.json")
+        if key not in section_file:
+            return None
+        p = os.path.join(asr_dir, f"L{n:02d}_{section_file[key]}.json")
+        if not os.path.exists(p):
+            for suffix in ("_small", "_base"):
+                q = os.path.join(asr_dir, f"L{n:02d}_{section_file[key]}{suffix}.json")
+                if os.path.exists(q):
+                    p = q
+                    break
         return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
     asr = load("vocab")
     if asr:
-        times["vocab"] = align_list([v[0] for v in data["vocab"]], asr, numbered=True)
+        if asr.get("words") and not asr.get("bursts"):
+            times["vocab"] = align_words_monotonic(data["vocab"], asr)
+        elif asr.get("words"):
+            times["vocab"] = align_list([v[0] for v in data["vocab"]], asr, numbered=True)
+        else:
+            times["vocab"] = align_vocab_segments([(v if isinstance(v, list) else [v]) for v in data["vocab"]], asr)
         report += [("vocab", v[0], t) for v, t in zip(data["vocab"], times["vocab"])]
     asr = load("difficult")
     if asr:
@@ -378,7 +495,7 @@ def align_lists(data, n, asr_dir):
             times["extra"].append([None] * len(rows) if si in skip else res[pos:pos + len(rows)])
             pos += 0 if si in skip else len(rows)
     asr = load("phonetic")
-    if asr:
+    if asr and not any(isinstance(items, dict) for _, items in data["phonetic"]):
         skip_ph = set(data.get("no_audio", {}).get("phonetic", []))
         flat = [(si, (it[0] + " " + (it[1] if len(it) > 1 else "")).strip(), len(match_text(it[0]))) for si, (_, rows) in enumerate(data["phonetic"]) if si not in skip_ph for it in rows]
         res = align_list([w for _, w, _ in flat], asr, split_chars=[c for _, _, c in flat])
@@ -404,14 +521,113 @@ def align_lists(data, n, asr_dir):
     return report
 
 
+def audio_duration(path):
+    try:
+        return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                                    capture_output=True, text=True).stdout.strip())
+    except Exception:
+        return None
+
+
+def clamp_times(times, durations):
+    """No anchor may start after its own section recording ends (legacy end-of-file arithmetic can overshoot)."""
+    def one(t, duration):
+        if not t or not duration:
+            return
+        t[0] = round(max(0.0, min(float(t[0]), max(0.0, duration - 0.05))), 2)
+        if len(t) > 1 and t[1] is not None:
+            t[1] = round(max(t[0] + 0.05, min(float(t[1]), duration)), 2)
+    for key, val in times.items():
+        duration = durations.get(key)
+        if key in ("vocab", "difficult"):
+            for t in val:
+                one(t, duration)
+        else:
+            for rows_ in val:
+                for t in rows_:
+                    one(t, duration)
+
+
+def align_texts(data, asrs, wavs):
+    """Blocks grouped by 課文一/課文二 headings; each group is aligned to its own recording (ASR + wav)."""
+    groups, g = [], []
+    lead = [b for b in data["blocks"] if not b.get("heading")]
+    started = not any(b.get("heading") for b in data["blocks"])
+    for b in data["blocks"]:
+        if b.get("heading") and g and started:
+            groups.append(g)
+            g = []
+        if b.get("heading"):
+            started = True
+        g.append(b)
+    if g:
+        groups.append(g)
+    rows, offset = [], 0
+    for i, grp in enumerate(groups[:len(asrs)]):
+        asr = json.load(open(asrs[i], encoding="utf-8"))
+        part = align({"blocks": grp}, asr, wavs[i])
+        for r in part:
+            r["i"] += offset
+            r["text"] = i + 1
+        rows.extend(part)
+        offset += len(grp)
+    # weak runs between strong anchors: the global matcher may skip ASR passages that were transcribed with
+    # very different wording; re-estimate their starts by character count between the anchors.
+    strong = [k for k, r in enumerate(rows) if r["ratio"] >= 0.5]
+    for a, b in zip(strong, strong[1:]):
+        run = list(range(a + 1, b))
+        if not run or sum(1 for k in run if rows[k]["ratio"] < 0.2) < max(1, len(run) - 1):
+            continue
+        t0, t1 = rows[a]["start"], rows[b]["start"]
+        if t1 <= t0:
+            continue
+        lens = [max(len(CJK.findall(data["blocks"][rows[k]["i"]]["cn"])), 1) for k in run]
+        total = sum(lens)
+        t = t0
+        for k, L in zip(run, lens):
+            t += (t1 - t0) * L / total
+            rows[k]["start"] = round(t, 2)
+            data["blocks"][rows[k]["i"]]["start"] = rows[k]["start"]
+            rows[k]["raw"] = rows[k]["start"]
+    # starts must never run backwards within a text
+    for i in range(1, len(rows)):
+        if rows[i]["text"] == rows[i - 1]["text"] and rows[i]["start"] < rows[i - 1]["start"]:
+            rows[i]["start"] = rows[i - 1]["start"]
+            data["blocks"][rows[i]["i"]]["start"] = rows[i]["start"]
+    return rows
+
+
 def main(argv):
-    if argv[1] == "lists":
-        asr_dir = argv[2]
-        for a in argv[3:]:
+    args = argv[1:]
+    course = default_course()
+    if "--course" in args:
+        i = args.index("--course")
+        course = next(c for c in load_courses()["courses"] if c["id"] == args[i + 1])
+        del args[i:i + 2]
+    data_dir = os.path.join(ROOT, course["data_dir"])
+    audio_dir = os.path.join(ROOT, course["audio_dir"])
+    if args[0] == "texts":
+        n, asrs = int(args[1]), args[2:]
+        jpath = os.path.join(data_dir, f"ch{n:02d}.json")
+        data = normalize_data(json.load(open(jpath, encoding="utf-8")))
+        wavs = [os.path.join(audio_dir, f"Lesson{n:02d}_{k}.mp3") for k in range(1, len(asrs) + 1)]
+        rows = align_texts(data, asrs, wavs)
+        json.dump(data, open(jpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"== ch{n:02d}: {len(rows)} blocks in {len(asrs)} texts, mean ratio {sum(r['ratio'] for r in rows) / max(len(rows), 1):.2f}")
+        for r in rows:
+            flag = "  <-- weak" if r["ratio"] < 0.5 else ""
+            print(f"  T{r['text']} {r['i'] + 1:3d} {r['start']:7.2f} (raw {r['raw']:7.2f}) ratio {r['ratio']:.2f} {r['cn']}{flag}")
+        return
+    if args[0] == "lists":
+        asr_dir = args[1]
+        for a in args[2:]:
             n = int(a)
-            jpath = os.path.join(ROOT, "build", "lessons", f"ch{n:02d}.json")
+            jpath = os.path.join(data_dir, f"ch{n:02d}.json")
             data = normalize_data(json.load(open(jpath, encoding="utf-8")))
-            report = align_lists(data, n, asr_dir)
+            report = align_lists(data, n, asr_dir, course.get("section_tracks"))
+            tracks = course.get("section_tracks", SECTION_FILE)
+            durations = {key: audio_duration(os.path.join(audio_dir, f"Lesson{n:02d}_{k}.mp3")) for key, k in tracks.items()}
+            clamp_times(data.get("times", {}), durations)
             json.dump(data, open(jpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             ok = sum(1 for _, _, t in report if t)
             print(f"== ch{n:02d}: {ok}/{len(report)} entries timed")
@@ -419,12 +635,12 @@ def main(argv):
                 if not t or t[2] < 0.8:
                     print(f"   {sec:9s} {w:12s} {'-- unmatched --' if not t else f'{t[0]:7.2f}-{t[1]:7.2f} score {t[2]:.2f}'}")
         return
-    for k in range(1, len(argv), 2):
-        n, asr_path = int(argv[k]), argv[k + 1]
-        jpath = os.path.join(ROOT, "build", "lessons", f"ch{n:02d}.json")
+    for k in range(0, len(args), 2):
+        n, asr_path = int(args[k]), args[k + 1]
+        jpath = os.path.join(data_dir, f"ch{n:02d}.json")
         data = normalize_data(json.load(open(jpath, encoding="utf-8")))
         asr = json.load(open(asr_path, encoding="utf-8"))
-        rows = align(data, asr, os.path.join(ROOT, "audio", f"Lesson{n:02d}_1.mp3"))
+        rows = align(data, asr, os.path.join(audio_dir, f"Lesson{n:02d}_1.mp3"))
         json.dump(data, open(jpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print(f"== ch{n:02d}: {len(rows)} blocks, audio {asr.get('duration', 0):.0f}s, mean ratio {sum(r['ratio'] for r in rows) / len(rows):.2f}")
         for r in rows:

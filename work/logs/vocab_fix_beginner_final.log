@@ -1,0 +1,217 @@
+L02_2: 176 words, audio 253s, took 72s -> work/asr-vocab-beginner/L02_2_small.json
+L03_2: 164 words, audio 245s, took 51s -> work/asr-vocab-beginner/L03_2_small.json
+L04_2: 174 words, audio 254s, took 79s -> work/asr-vocab-beginner/L04_2_small.json
+L05_2: 116 words, audio 192s, took 113s -> work/asr-vocab-beginner/L05_2_small.json
+L06_2: 133 words, audio 174s, took 80s -> work/asr-vocab-beginner/L06_2_small.json
+L07_2: 138 words, audio 148s, took 98s -> work/asr-vocab-beginner/L07_2_small.json
+L08_2: 137 words, audio 139s, took 84s -> work/asr-vocab-beginner/L08_2_small.json
+L09_2: 156 words, audio 160s, took 74s -> work/asr-vocab-beginner/L09_2_small.json
+L10_2: 172 words, audio 173s, took 40s -> work/asr-vocab-beginner/L10_2_small.json
+ALL DONE
+== ch01: 32/40 entries timed
+   vocab     吖            -- unmatched --
+   vocab     呃            -- unmatched --
+   vocab     讓            -- unmatched --
+   vocab     喇喇           -- unmatched --
+   vocab     嘞            -- unmatched --
+   vocab     咯            -- unmatched --
+   vocab     唔識           -- unmatched --
+   vocab     嗰            -- unmatched --
+   vocab     使唔使           200.20- 202.00 score 0.67
+== ch02: 17/48 entries timed
+   vocab     癐癐哋          -- unmatched --
+   vocab     咁            -- unmatched --
+   vocab     嚇            -- unmatched --
+   vocab     傾偈           -- unmatched --
+   vocab     幾            -- unmatched --
+   vocab     唔係幾          -- unmatched --
+   vocab     唔好           -- unmatched --
+   vocab     喎            -- unmatched --
+   vocab     啦            -- unmatched --
+   vocab     ～緊           -- unmatched --
+   vocab     仲有           -- unmatched --
+   vocab     真係           -- unmatched --
+   vocab     㗎？           -- unmatched --
+   vocab     玊時           -- unmatched --
+   vocab     晏            -- unmatched --
+   vocab     上書           -- unmatched --
+   vocab     下畫           -- unmatched --
+   vocab     多數           -- unmatched --
+   vocab     轉堂           -- unmatched --
+   vocab     搭            -- unmatched --
+   vocab     坐            -- unmatched --
+   vocab     校巴           -- unmatched --
+   vocab     落車           -- unmatched --
+   vocab     行            -- unmatched --
+   vocab     行街           -- unmatched --
+   vocab     行路           -- unmatched --
+   vocab     行山           -- unmatched --
+   vocab     噃            -- unmatched --
+   vocab     好似           -- unmatched --
+   vocab     唔係⋯⋯         -- unmatched --
+   vocab     末            -- unmatched --
+== ch03: 37/44 entries timed
+   vocab     唔詨           -- unmatched --
+   vocab     等我睇嚇           88.80-  89.96 score 0.75
+   vocab     冚唪唥          -- unmatched --
+   vocab     咋            -- unmatched --
+   vocab     咋？           -- unmatched --
+   vocab     唔緊耍           143.62- 145.96 score 0.67
+   vocab     嚿            -- unmatched --
+   vocab     講起上嚟説起來      -- unmatched --
+   vocab     /光顧着         -- unmatched --
+== ch04: 38/44 entries timed
+   vocab     第四課          -- unmatched --
+   vocab     噉            -- unmatched --
+   vocab     係噉話啦           71.08-  72.60 score 0.75
+   vocab     旺            -- unmatched --
+   vocab     寪低           -- unmatched --
+   vocab     噉啦           -- unmatched --
+   vocab     第            -- unmatched --
+== ch05: 26/29 entries timed
+   vocab     啩            -- unmatched --
+   vocab     唱K           -- unmatched --
+   vocab     講閉又講          122.62- 123.88 score 0.75
+   vocab     槁笑           -- unmatched --
+== ch06: 22/41 entries timed
+   vocab     嗰排           -- unmatched --
+   vocab     着            -- unmatched --
+   vocab     衞恤           -- unmatched --
+   vocab     遲幾日            79.56-  81.30 score 0.67
+   vocab     諗住           -- unmatched --
+   vocab     今次           -- unmatched --
+   vocab     貪靚           -- unmatched --
+   vocab     得滯           -- unmatched --
+   vocab     冇鋯           -- unmatched --
+   vocab     頂唔順          -- unmatched --
+   vocab     將            -- unmatched --
+   vocab     樽領           -- unmatched --
+   vocab     大褸           -- unmatched --
+   vocab     棉衲           -- unmatched --
+   vocab     攬            -- unmatched --
+   vocab     頸巾           -- unmatched --
+   vocab     媽咪           -- unmatched --
+   vocab     織            -- unmatched --
+   vocab     早堂           -- unmatched --
+   vocab     早唞3附加詞𢑥      -- unmatched --
+== ch07: 31/36 entries timed
+   vocab     錫            -- unmatched --
+   vocab     阿嫲           -- unmatched --
+   vocab     細佬           -- unmatched --
+   vocab     咁            -- unmatched --
+   vocab     菲傭           -- unmatched --
+== ch08: 29/39 entries timed
+   vocab     痾            -- unmatched --
+   vocab     瞓落牀            25.44-  27.68 score 0.67
+   vocab     唔着           -- unmatched --
+   vocab     探熱           -- unmatched --
+   vocab     發燙           -- unmatched --
+   vocab     想不⋯也不成       -- unmatched --
+   vocab     唔妥           -- unmatched --
+   vocab     十宇車/         -- unmatched --
+   vocab     唞            -- unmatched --
+   vocab     喇啩           -- unmatched --
+   vocab     都唔定          -- unmatched --
+== ch09: 29/39 entries timed
+   vocab     吖嗎           -- unmatched --
+   vocab     啦嗎           -- unmatched --
+   vocab     擒青           -- unmatched --
+   vocab     咪            -- unmatched --
+   vocab     真            -- unmatched --
+   vocab     直            -- unmatched --
+   vocab     嘥氣           -- unmatched --
+   vocab     吖？！          -- unmatched --
+   vocab     話口未完話音未落     -- unmatched --
+   vocab     乒            -- unmatched --
+== ch10: 20/42 entries timed
+   vocab     一條           -- unmatched --
+   vocab     唔啱           -- unmatched --
+   vocab     墟冚           -- unmatched --
+   vocab     櫃枱           -- unmatched --
+   vocab     搦            -- unmatched --
+   vocab     機            -- unmatched --
+   vocab     米舖           -- unmatched --
+   vocab     舖頭           -- unmatched --
+   vocab     踱嚇           -- unmatched --
+   vocab     密質質          -- unmatched --
+   vocab     貴責           -- unmatched --
+   vocab     貴一貴          -- unmatched --
+   vocab     逼狹           -- unmatched --
+   vocab     一家幾口         -- unmatched --
+   vocab     豆腐膶咁         -- unmatched --
+   vocab     大大           -- unmatched --
+   vocab     㗎咋           -- unmatched --
+   vocab     人頭湧湧人很多      -- unmatched --
+   vocab     踎喺度           127.30- 128.40 score 0.67
+   vocab     㗎咩           -- unmatched --
+   vocab     吖嗱           -- unmatched --
+   vocab     歎            -- unmatched --
+   vocab     V返夠本V個痛快     -- unmatched --
+wrote beginner/ch01.html 54496 bytes
+wrote beginner/ch02.html 59881 bytes
+wrote beginner/ch03.html 70332 bytes
+wrote beginner/ch04.html 70814 bytes
+wrote beginner/ch05.html 51416 bytes
+wrote beginner/ch06.html 51540 bytes
+wrote beginner/ch07.html 53284 bytes
+wrote beginner/ch08.html 48540 bytes
+wrote beginner/ch09.html 61675 bytes
+wrote beginner/ch10.html 56458 bytes
+wrote lessons/ch01.html 83314 bytes
+wrote lessons/ch02.html 82926 bytes
+wrote lessons/ch03.html 91116 bytes
+wrote lessons/ch04.html 98901 bytes
+wrote lessons/ch05.html 92539 bytes
+wrote lessons/ch06.html 94520 bytes
+wrote lessons/ch07.html 93215 bytes
+wrote lessons/ch08.html 102006 bytes
+wrote lessons/ch09.html 77443 bytes
+wrote lessons/ch10.html 86426 bytes
+wrote advanced/ch01.html 78043 bytes
+wrote advanced/ch02.html 72809 bytes
+wrote advanced/ch03.html 71541 bytes
+wrote advanced/ch04.html 70028 bytes
+wrote advanced/ch05.html 67466 bytes
+wrote advanced/ch06.html 66900 bytes
+wrote advanced/ch07.html 78725 bytes
+wrote advanced/ch08.html 74364 bytes
+wrote advanced/ch09.html 70294 bytes
+wrote advanced/ch10.html 84288 bytes
+wrote index.html 10077 bytes
+beginner/ch01.html: blocks= 14 vocab= 40 timed rows= 32 audio(s)=['119', '212']
+beginner/ch02.html: blocks= 19 vocab= 48 timed rows= 17 audio(s)=['172', '253']
+beginner/ch03.html: blocks= 38 vocab= 44 timed rows= 37 audio(s)=['195', '245']
+   ~ 7 blocks without mandarin line
+beginner/ch04.html: blocks= 42 vocab= 44 timed rows= 38 audio(s)=['208', '254']
+   ~ 7 blocks without mandarin line
+beginner/ch05.html: blocks= 34 vocab= 29 timed rows= 26 audio(s)=['135', '192']
+beginner/ch06.html: blocks= 31 vocab= 41 timed rows= 22 audio(s)=['138', '174']
+   ~ 4 blocks without mandarin line
+beginner/ch07.html: blocks= 34 vocab= 36 timed rows= 31 audio(s)=['227', '148']
+beginner/ch08.html: blocks= 32 vocab= 39 timed rows= 29 audio(s)=['180', '139']
+   ~ 5 blocks without mandarin line
+beginner/ch09.html: blocks= 49 vocab= 39 timed rows= 29 audio(s)=['220', '160']
+   ~ 6 blocks without mandarin line
+beginner/ch10.html: blocks= 33 vocab= 42 timed rows= 20 audio(s)=['189', '173']
+   ~ 3 blocks without mandarin line
+lessons/ch01.html: blocks= 26 vocab= 33 timed rows=143 audio(s)=['411', '206', '53', '223', '174']
+lessons/ch02.html: blocks= 32 vocab= 32 timed rows=163 audio(s)=['390', '194', '73', '217', '254']
+lessons/ch03.html: blocks= 37 vocab= 30 timed rows=160 audio(s)=['395', '186', '67', '227', '216']
+lessons/ch04.html: blocks= 25 vocab= 32 timed rows=202 audio(s)=['383', '204', '74', '276', '335']
+lessons/ch05.html: blocks= 30 vocab= 36 timed rows=199 audio(s)=['348', '236', '75', '303', '251']
+lessons/ch06.html: blocks= 33 vocab= 34 timed rows=174 audio(s)=['447', '226', '74', '273', '193']
+lessons/ch07.html: blocks= 31 vocab= 37 timed rows=164 audio(s)=['438', '258', '70', '163', '273']
+lessons/ch08.html: blocks= 31 vocab= 30 timed rows=171 audio(s)=['397', '194', '64', '87', '478']
+lessons/ch09.html: blocks= 15 vocab= 39 timed rows=129 audio(s)=['375', '269', '69', '117', '208']
+lessons/ch10.html: blocks= 19 vocab= 31 timed rows=151 audio(s)=['472', '212', '64', '234', '188']
+advanced/ch01.html: blocks= 56 vocab= 30 timed rows=  0 audio(s)=['315', '159']
+advanced/ch02.html: blocks= 43 vocab= 33 timed rows=  0 audio(s)=['315', '106']
+advanced/ch03.html: blocks= 60 vocab= 14 timed rows=  0 audio(s)=['313', '99']
+advanced/ch04.html: blocks= 49 vocab= 29 timed rows=  0 audio(s)=['325', '63']
+advanced/ch05.html: blocks= 49 vocab= 31 timed rows=  0 audio(s)=['261', '111']
+advanced/ch06.html: blocks= 46 vocab= 33 timed rows=  0 audio(s)=['305', '72']
+advanced/ch07.html: blocks= 40 vocab= 32 timed rows=  0 audio(s)=['271', '117']
+advanced/ch08.html: blocks= 65 vocab= 31 timed rows=  0 audio(s)=['356', '158']
+advanced/ch09.html: blocks= 33 vocab= 29 timed rows=  0 audio(s)=['314', '66']
+advanced/ch10.html: blocks= 69 vocab= 35 timed rows=  0 audio(s)=['396', '184']
+ALL OK

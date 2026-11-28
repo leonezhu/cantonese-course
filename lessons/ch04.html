@@ -26,6 +26,7 @@ audio[data-section]{ display:none; }
 .dialogue{ display:grid; grid-template-columns:minmax(0,1fr); gap:.875rem; min-inline-size:0; }
 .line-block{ min-inline-size:0; max-inline-size:100%; overflow-wrap:anywhere; margin:0; padding:.8rem 1rem .9rem 1.1rem; background:var(--panel); border-inline-start:3px solid transparent; border-radius:0 .5rem .5rem 0; transition:background-color .2s, border-color .2s; }
 .line-block.active{ background:var(--accent-soft); border-inline-start-color:var(--accent); }
+.text-heading{ margin:.75rem 0 -.25rem; }
 .line-head{ margin-bottom:.1rem; }
 .speaker{ font-size:var(--fs-base); font-weight:600; color:var(--accent); }
 .playable{ cursor:pointer; }
@@ -63,8 +64,12 @@ tbody th.active, tbody td.active{ background:var(--accent-soft); }
   td:empty{ display:none; }
 }
 
-#global-stop{ position:fixed; right:calc(1.25rem + env(safe-area-inset-right,0px)); bottom:calc(1.25rem + env(safe-area-inset-bottom,0px)); display:none; align-items:center; justify-content:center; min-width:2.75rem; min-height:2.75rem; aspect-ratio:1; padding:0; border:0; border-radius:50%; background:var(--accent); color:#fff; font-size:1.25rem; line-height:1; cursor:pointer; z-index:9999; box-shadow:0 .25rem .75rem rgba(0,0,0,.25); }
+#global-stop{ position:fixed; right:calc(1.25rem + env(safe-area-inset-right,0px)); bottom:calc(1.25rem + env(safe-area-inset-bottom,0px)); display:flex; align-items:center; justify-content:center; min-width:2.75rem; min-height:2.75rem; aspect-ratio:1; padding:0; border:0; border-radius:50%; background:var(--accent); color:#fff; font-size:0; line-height:1; cursor:pointer; z-index:9999; box-shadow:0 .25rem .75rem rgba(0,0,0,.25); }
 #global-stop:hover{ background:#9a3025; }
+#global-stop svg{ width:1.15rem; height:1.15rem; fill:currentColor; pointer-events:none; }
+#global-stop .icon-play{ display:none; }
+#global-stop[data-state="paused"] .icon-pause{ display:none; }
+#global-stop[data-state="paused"] .icon-play{ display:block; }
 #global-locate{ position:fixed; right:calc(1.25rem + env(safe-area-inset-right,0px)); bottom:calc(4.75rem + env(safe-area-inset-bottom,0px)); display:none; align-items:center; justify-content:center; width:2.75rem; min-width:2.75rem; height:2.75rem; min-height:2.75rem; padding:0; border:1px solid var(--line-2); border-radius:50%; background:rgba(255,255,255,.96); color:var(--accent); font:inherit; font-size:0; cursor:pointer; z-index:9998; box-shadow:0 .25rem .75rem rgba(0,0,0,.18); }
 #global-locate::before{ content:"◎"; font-size:1.2rem; }
 #global-locate:hover{ border-color:var(--accent); }
@@ -74,8 +79,9 @@ footer{ margin-top:4rem; padding:1.25rem 0; text-align:center; font-size:var(--f
   .nav{ position:fixed; top:env(safe-area-inset-top,0px); left:0; right:0; margin:0; padding:.65rem 1rem; gap:.25rem 1rem; }
   .container{ padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 1rem); }
   #global-stop{ left:auto; right:calc(1rem + env(safe-area-inset-right,0px)); transform:none; bottom:calc(.75rem + env(safe-area-inset-bottom,0px)); width:2.75rem; min-width:2.75rem; height:2.75rem; min-height:2.75rem; border-radius:50%; font-size:0; }
-  #global-stop::before{ content:"❚❚"; font-size:1rem; }
-  #global-stop::after{ display:none; }
+  .cn{ line-height:1.65; }
+  .cn ruby{ margin-inline:0; }
+  .cn rt{ font-size:.48em; letter-spacing:-.035em; }
   #global-locate{ right:calc(1rem + env(safe-area-inset-right,0px)); bottom:calc(4.5rem + env(safe-area-inset-bottom,0px)); }
 }
 </style>
@@ -262,7 +268,7 @@ footer{ margin-top:4rem; padding:1.25rem 0; text-align:center; font-size:var(--f
     <tr data-audio="vocab" data-start="195.05" tabindex="0"><th class="word" scope="row">焗</th><td class="jyutping" style='--label:"粵拼"'>guhk</td><td class="meaning" style='--label:"釋義"'>悶熱</td></tr>
     <tr data-audio="vocab" data-start="200.01" tabindex="0"><th class="word" scope="row">夠運</th><td class="jyutping" style='--label:"粵拼"'>gauwahn</td><td class="meaning" style='--label:"釋義"'>運氣好</td></tr>
     <tr><th class="word" scope="row">樞紐</th><td class="jyutping" style='--label:"粵拼"'>sȳunáu</td><td class="meaning" style='--label:"釋義"'>交通中樞；關鍵</td></tr>
-    <tr data-audio="vocab" data-start="203.81" tabindex="0"><th class="word" scope="row">爭先恐後</th><td class="jyutping" style='--label:"粵拼"'>jāngsīnhúnghauh</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="vocab" data-start="203.71" tabindex="0"><th class="word" scope="row">爭先恐後</th><td class="jyutping" style='--label:"粵拼"'>jāngsīnhúnghauh</td><td class="meaning" style='--label:"釋義"'></td></tr>
   </tbody>
 </table>
 </div>
@@ -440,7 +446,7 @@ footer{ margin-top:4rem; padding:1.25rem 0; text-align:center; font-size:var(--f
   <tbody>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="7.56" tabindex="0">家</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="7.56">gā</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="9.03" tabindex="0">家庭</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="9.03">gātìhng</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="11.00" tabindex="0">假</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="11.00">gá</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="12.60" tabindex="0">真假</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="12.60">jāngá</td></tr>
-    <tr><th class="word" scope="row" data-audio="phonetic" data-start="16.56" tabindex="0">假</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="16.56">gá</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="16.56" tabindex="0">放假</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="16.56">fongga</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="16.56" tabindex="0">假</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="16.56">gá</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="16.61" tabindex="0">放假</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="16.61">fongga</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="19.87" tabindex="0">價</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="19.87">ga</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="21.36" tabindex="0">大減價</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="21.36">daaihgáamga</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="24.31" tabindex="0">佳</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="24.31">gāai</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="24.75" tabindex="0">百佳</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="24.75">baakgāai</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="28.69" tabindex="0">解</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="28.69">gáai</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="30.48" tabindex="0">解釋</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="30.48">gáaisīk</td></tr>
@@ -479,12 +485,12 @@ footer{ margin-top:4rem; padding:1.25rem 0; text-align:center; font-size:var(--f
   <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
   <tbody>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="140.97" tabindex="0">及</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="140.97">kahp</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="146.57" tabindex="0">緊急</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="146.57">gángāp</td></tr>
-    <tr><th class="word" scope="row" data-audio="phonetic" data-start="152.33" tabindex="0">級</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="152.33">kāp</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="152.33" tabindex="0">石級</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="152.33">sehkkāp</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="152.33" tabindex="0">級</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="152.33">kāp</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="152.38" tabindex="0">石級</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="152.38">sehkkāp</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="140.07" tabindex="0">愛屋及烏</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="140.07">oiūkkahpwū</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="147.79" tabindex="0">愛屋及烏</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="147.79">oiūkkahpwū</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="154.83" tabindex="0">舅</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="154.83">káuh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="155.16" tabindex="0">舅父</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="155.16">káuhfuh</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="159.11" tabindex="0">拒</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="159.11">kéuih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="160.85" tabindex="0">拒絕</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="160.85">kéuihjuht</td></tr>
-    <tr><th class="word" scope="row" data-audio="phonetic" data-start="163.29" tabindex="0">鯨</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="163.29">kìhng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="163.29" tabindex="0">鯨魚</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="163.29">kìhngyùh</td></tr>
-    <tr><th class="word" scope="row" data-audio="phonetic" data-start="167.40" tabindex="0">決</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="167.40">kut</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="167.40" tabindex="0">決定</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="167.40">kutdihng</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="163.29" tabindex="0">鯨</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="163.29">kìhng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="163.34" tabindex="0">鯨魚</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="163.34">kìhngyùh</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="167.40" tabindex="0">決</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="167.40">kut</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="167.45" tabindex="0">決定</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="167.45">kutdihng</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="171.67" tabindex="0">訣</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="171.67">kut</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="171.83" tabindex="0">秘訣</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="171.83">beikut</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="176.08" tabindex="0">缺</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="176.08">kut</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="176.24" tabindex="0">缺乏</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="176.24">kutfaht</td></tr>
   </tbody>
@@ -500,7 +506,7 @@ footer{ margin-top:4rem; padding:1.25rem 0; text-align:center; font-size:var(--f
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="182.74" tabindex="0">仇</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="182.74">sàuh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="186.21" tabindex="0">尋仇</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="186.21">chàhmsàuh</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="188.31" tabindex="0">唇</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="188.31">sèuhn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="188.66" tabindex="0">唇膏</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="188.66">sèuhngōu</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="191.79" tabindex="0">純</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="191.79">sèuhn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="193.13" tabindex="0">純正</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="193.13">sèuhnjing</td></tr>
-    <tr><th class="word" scope="row" data-audio="phonetic" data-start="195.01" tabindex="0">常</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="195.01">sèuhng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="195.01" tabindex="0">常識</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="195.01">sèuhngsīk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="195.01" tabindex="0">常</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="195.01">sèuhng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="195.06" tabindex="0">常識</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="195.06">sèuhngsīk</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="198.92" tabindex="0">嘗</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="198.92">sèuhng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="199.29" tabindex="0">嘗試</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="199.29">sèuhngsi</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="200.35" tabindex="0">垂</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="200.35">sèuih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="200.95" tabindex="0">垂注</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="200.95">sèuihjyu</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="205.88" tabindex="0">承</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="205.88">sìhng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="206.45" tabindex="0">承辦</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="206.45">sìhngbaahn</td></tr>
@@ -520,7 +526,7 @@ footer{ margin-top:4rem; padding:1.25rem 0; text-align:center; font-size:var(--f
   <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
   <tbody>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="233.02" tabindex="0">任</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="233.02">yahm</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="234.40" tabindex="0">主任</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="234.40">jýuyahm</td></tr>
-    <tr><th class="word" scope="row" data-audio="phonetic" data-start="236.88" tabindex="0">忍</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="236.88">yán</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="236.88" tabindex="0">是可忍，孰不可忍</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="236.88">sih hóyán suhkbāthóyán</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="236.88" tabindex="0">忍</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="236.88">yán</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="236.93" tabindex="0">是可忍，孰不可忍</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="236.93">sih hóyán suhkbāthóyán</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="243.94" tabindex="0">人</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="243.94">yàhn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="246.44" tabindex="0">衰人</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="246.44">sēuiyàhn</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="246.44" tabindex="0">仁</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="246.44">yàhn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="246.82" tabindex="0">杏仁</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="246.82">hahngyàhn</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="250.38" tabindex="0">入</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="250.38">yahp</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="250.69" tabindex="0">入鄉隨俗</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="250.69">yahphēungchèuihjuhk</td></tr>
@@ -530,7 +536,7 @@ footer{ margin-top:4rem; padding:1.25rem 0; text-align:center; font-size:var(--f
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="268.65" tabindex="0">若</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="268.65">yeuhk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="268.82" tabindex="0">若干</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="268.82">yeuhkgōn</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="272.72" tabindex="0">染</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="272.72">yíhm</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="274.00" tabindex="0">傳染</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="274.00">chỳuhnyíhm</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="276.79" tabindex="0">然</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="276.79">yìhn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="277.96" tabindex="0">自然</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="277.96">jihyìhn</td></tr>
-    <tr><th class="word" scope="row" data-audio="phonetic" data-start="281.29" tabindex="0">認</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="281.29">yihng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="281.29" tabindex="0">承認</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="281.29">sìhngyihng</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="281.29" tabindex="0">認</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="281.29">yihng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="281.34" tabindex="0">承認</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="281.34">sìhngyihng</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="283.60" tabindex="0">熱</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="283.60">yiht</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="285.30" tabindex="0">熱情如火</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="285.30">yihtchìhngyùhfó</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="288.64" tabindex="0">饒</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="288.64">yìuh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="288.88" tabindex="0">饒恕</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="288.88">yìuhsyu</td></tr>
     <tr><th class="word" scope="row" data-audio="phonetic" data-start="289.91" tabindex="0">懦</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="289.91">noh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="290.49" tabindex="0">儒家</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="290.49">yùhgā</td></tr>
@@ -568,16 +574,20 @@ footer{ margin-top:4rem; padding:1.25rem 0; text-align:center; font-size:var(--f
 </section>
 <footer>粵語速成 中級教材 · 第4課 · Generated by LeoneZhu</footer>
 </div>
-<button id="global-stop" type="button" title="停止所有音頻" aria-label="停止所有音頻">❚❚</button>
+<button id="global-stop" type="button" title="繼續播放" aria-label="繼續播放" data-state="paused">
+  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg>
+  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+</button>
 <button id="global-locate" type="button" title="定位到當前播放" aria-label="定位到當前播放"></button>
 <script>(function(){
+try{var m=location.pathname.match(/[^\/]+\/ch\d\d\.html/);if(m){localStorage.setItem('visited:'+m[0],'1');localStorage.setItem('last-lesson',m[0])}}catch(e){}
 var audios={},list=[];
 Array.prototype.forEach.call(document.querySelectorAll('audio[data-section]'),function(a){audios[a.getAttribute('data-section')]=a;list.push(a)});
-var btn=document.getElementById('global-stop'),locateBtn=document.getElementById('global-locate'),playingSection=null;
-function updateBtn(){var playing=list.filter(function(a){return !a.paused}),any=playing.length>0;playingSection=any?playing[0].getAttribute('data-section'):null;btn.style.display=any?'flex':'none';updateLocate()}
+var btn=document.getElementById('global-stop'),locateBtn=document.getElementById('global-locate'),playingSection=null,lastAudio=null,lastTarget=null;
+function updateBtn(){var playing=list.filter(function(a){return !a.paused}),any=playing.length>0;if(any){lastAudio=playing[0]}playingSection=any?playing[0].getAttribute('data-section'):null;btn.setAttribute('data-state',any?'playing':'paused');btn.setAttribute('aria-label',any?'暫停':'繼續播放');btn.title=any?'暫停':'繼續播放';updateLocate()}
 document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='AUDIO'){list.forEach(function(a){if(a!==e.target){a.pause()}})}},true);
-list.forEach(function(a){a.addEventListener('play',updateBtn);a.addEventListener('pause',updateBtn);a.addEventListener('ended',updateBtn)});
-btn.addEventListener('click',function(){list.forEach(function(a){a.pause()})});
+list.forEach(function(a){a.addEventListener('play',updateBtn);a.addEventListener('pause',updateBtn);a.addEventListener('ended',function(){var next=list[list.indexOf(a)+1];if(next){lastAudio=next;next.currentTime=0;next.play().catch(function(){})}updateBtn()})});
+btn.addEventListener('click',function(){var playing=list.filter(function(a){return !a.paused});if(playing.length){playing.forEach(function(a){a.pause()})}else if(lastAudio){lastAudio.play().catch(function(){})}});
 function seek(a,t){
   var go=function(){if(a.seekable.length&&a.seekable.end(a.seekable.length-1)>=t){a.currentTime=t;a.play();return}var p=a.play();if(p&&p.catch){p.catch(function(){})}setTimeout(go,150)};
   if(a.readyState>=1){go()}else{a.addEventListener('loadedmetadata',go,{once:true});a.load()}}
@@ -587,25 +597,26 @@ if(nav){var syncNav=function(){document.documentElement.style.setProperty('--nav
 var lastUserScroll=0;
 ['wheel','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){lastUserScroll=Date.now()},{passive:true})});
 function reveal(el,force){if(!el||(!force&&Date.now()-lastUserScroll<2000)){return}var r=el.getBoundingClientRect(),top=Math.max(80,innerHeight*0.18),bottom=innerHeight*0.82;if(force||r.top<top||r.bottom>bottom){el.scrollIntoView({behavior:(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'center'})}}
-function updateLocate(){var el=playingSection==='lesson'?current:item;if(!playingSection||!el){locateBtn.style.display='none';return}var r=el.getBoundingClientRect(),top=(nav?nav.getBoundingClientRect().bottom:0)+8,bottom=innerHeight-88;locateBtn.style.display=(r.bottom>top&&r.top<bottom)?'none':'flex'}
+function updateLocate(){var el=currents[playingSection]||item;if(!playingSection||!el){locateBtn.style.display='none';return}var r=el.getBoundingClientRect(),top=(nav?nav.getBoundingClientRect().bottom:0)+8,bottom=innerHeight-88;locateBtn.style.display=(r.bottom>top&&r.top<bottom)?'none':'flex'}
 window.addEventListener('scroll',updateLocate,{passive:true});window.addEventListener('resize',updateLocate);
 targets.forEach(function(el){var a=audios[el.getAttribute('data-audio')],t=parseFloat(el.getAttribute('data-start'));if(!a||isNaN(t)){return}
   el.classList.add('playable');
-  el.addEventListener('click',function(){seek(a,t)});
-  el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();seek(a,t)}});
+  el.addEventListener('click',function(){lastTarget=el;lastAudio=a;seek(a,t)});
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();lastTarget=el;lastAudio=a;seek(a,t)}else if(e.key===' '){e.preventDefault();el._spaceDown=true}});
+  el.addEventListener('keyup',function(e){if(e.key===' '){e.preventDefault();if(!el._spaceDown){return}el._spaceDown=false;if(!a.paused){a.pause()}else if(lastTarget===el&&lastAudio===a&&a.currentTime>0){a.play().catch(function(){})}else{lastTarget=el;lastAudio=a;seek(a,t)}}});
 });
-var lesson=audios.lesson;
-if(lesson){
-  var blocks=targets.filter(function(el){return el.getAttribute('data-audio')==='lesson'}),current=null;
-  function highlight(){var t=lesson.currentTime,act=null;if(!lesson.paused){for(var i=blocks.length-1;i>=0;i--){if(t>=parseFloat(blocks[i].getAttribute('data-start'))-0.05){act=blocks[i];break}}}
-    if(act!==current){if(current){current.classList.remove('active')}current=act;if(current){current.classList.add('active');reveal(current)}updateLocate()}}
+var currents={};
+Object.keys(audios).filter(function(k){return k.indexOf('lesson')===0}).forEach(function(key){var lesson=audios[key];
+  var blocks=targets.filter(function(el){return el.getAttribute('data-audio')===key}),current=null;
+  function highlight(){var t=lesson.currentTime,act=null;if(!lesson.paused&&!lesson.ended){for(var i=blocks.length-1;i>=0;i--){if(t>=parseFloat(blocks[i].getAttribute('data-start'))-0.05){act=blocks[i];break}}}
+    if(act!==current&&(act||lesson.ended)){if(current){current.classList.remove('active')}current=act;currents[key]=current;if(current){current.classList.add('active');reveal(current)}updateLocate()}}
   lesson.addEventListener('timeupdate',highlight);lesson.addEventListener('seeked',highlight);lesson.addEventListener('pause',highlight);lesson.addEventListener('ended',highlight);
-}
+});
 var items=targets.filter(function(el){return el.tagName!=='ARTICLE'}),item=null;
 function highlightItem(){var act=null,tt=-Infinity;list.forEach(function(a){if(!a.paused){var t=a.currentTime;items.forEach(function(el){var s=parseFloat(el.getAttribute('data-start'));if(el.getAttribute('data-audio')===a.getAttribute('data-section')&&t>=s-0.05&&s>tt){act=el;tt=s}})}});
-  if(act!==item){if(item){item.classList.remove('active')}item=act;if(item){item.classList.add('active');reveal(item)}updateLocate()}}
+  if(act&&act!==item){if(item){item.classList.remove('active')}item=act;item.classList.add('active');reveal(item);updateLocate()}}
 list.forEach(function(a){a.addEventListener('timeupdate',highlightItem);a.addEventListener('seeked',highlightItem);a.addEventListener('pause',highlightItem);a.addEventListener('ended',highlightItem)});
-locateBtn.addEventListener('click',function(){var el=playingSection==='lesson'?current:item;if(el){reveal(el,true)}else if(playingSection){var sec=document.getElementById(playingSection);if(sec){sec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}});
+locateBtn.addEventListener('click',function(){var el=currents[playingSection]||item;if(el){reveal(el,true)}else if(playingSection){var sec=document.getElementById(playingSection);if(sec){sec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}});
 updateBtn()})();</script>
 </body>
 </html>

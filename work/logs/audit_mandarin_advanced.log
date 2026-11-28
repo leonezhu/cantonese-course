@@ -1,0 +1,37 @@
+beginner/ch01.html: blocks= 14 vocab= 40 timed rows= 32 audio(s)=['119', '212']
+beginner/ch02.html: blocks= 19 vocab= 48 timed rows=  0 audio(s)=['172', '253']
+beginner/ch03.html: blocks= 38 vocab= 44 timed rows=  0 audio(s)=['195', '245']
+   ~ 7 blocks without mandarin line
+beginner/ch04.html: blocks= 42 vocab= 44 timed rows=  0 audio(s)=['208', '254']
+   ~ 7 blocks without mandarin line
+beginner/ch05.html: blocks= 34 vocab= 29 timed rows=  0 audio(s)=['135', '192']
+beginner/ch06.html: blocks= 31 vocab= 41 timed rows=  0 audio(s)=['138', '174']
+   ~ 4 blocks without mandarin line
+beginner/ch07.html: blocks= 34 vocab= 36 timed rows=  0 audio(s)=['227', '148']
+beginner/ch08.html: blocks= 32 vocab= 39 timed rows=  0 audio(s)=['180', '139']
+   ~ 5 blocks without mandarin line
+beginner/ch09.html: blocks= 49 vocab= 39 timed rows=  0 audio(s)=['220', '160']
+   ~ 6 blocks without mandarin line
+beginner/ch10.html: blocks= 33 vocab= 42 timed rows=  0 audio(s)=['189', '173']
+   ~ 3 blocks without mandarin line
+lessons/ch01.html: blocks= 26 vocab= 33 timed rows=143 audio(s)=['411', '206', '53', '223', '174']
+lessons/ch02.html: blocks= 32 vocab= 32 timed rows=163 audio(s)=['390', '194', '73', '217', '254']
+lessons/ch03.html: blocks= 37 vocab= 30 timed rows=160 audio(s)=['395', '186', '67', '227', '216']
+lessons/ch04.html: blocks= 25 vocab= 32 timed rows=202 audio(s)=['383', '204', '74', '276', '335']
+lessons/ch05.html: blocks= 30 vocab= 36 timed rows=199 audio(s)=['348', '236', '75', '303', '251']
+lessons/ch06.html: blocks= 33 vocab= 34 timed rows=174 audio(s)=['447', '226', '74', '273', '193']
+lessons/ch07.html: blocks= 31 vocab= 37 timed rows=164 audio(s)=['438', '258', '70', '163', '273']
+lessons/ch08.html: blocks= 31 vocab= 30 timed rows=171 audio(s)=['397', '194', '64', '87', '478']
+lessons/ch09.html: blocks= 15 vocab= 39 timed rows=129 audio(s)=['375', '269', '69', '117', '208']
+lessons/ch10.html: blocks= 19 vocab= 31 timed rows=151 audio(s)=['472', '212', '64', '234', '188']
+advanced/ch01.html: blocks= 56 vocab= 30 timed rows=  0 audio(s)=['315', '159']
+advanced/ch02.html: blocks= 43 vocab= 33 timed rows=  0 audio(s)=['315', '106']
+advanced/ch03.html: blocks= 60 vocab= 14 timed rows=  0 audio(s)=['313', '99']
+advanced/ch04.html: blocks= 49 vocab= 29 timed rows=  0 audio(s)=['325', '63']
+advanced/ch05.html: blocks= 49 vocab= 31 timed rows=  0 audio(s)=['261', '111']
+advanced/ch06.html: blocks= 46 vocab= 33 timed rows=  0 audio(s)=['305', '72']
+advanced/ch07.html: blocks= 40 vocab= 32 timed rows=  0 audio(s)=['271', '117']
+advanced/ch08.html: blocks= 65 vocab= 31 timed rows=  0 audio(s)=['356', '158']
+advanced/ch09.html: blocks= 33 vocab= 29 timed rows=  0 audio(s)=['314', '66']
+advanced/ch10.html: blocks= 69 vocab= 35 timed rows=  0 audio(s)=['396', '184']
+ALL OK

@@ -16,7 +16,10 @@
 {{BODY}}
 <footer>{{FOOTER}}</footer>
 </div>
-<button id="global-stop" type="button" title="停止所有音頻" aria-label="停止所有音頻">❚❚</button>
+<button id="global-stop" type="button" title="繼續播放" aria-label="繼續播放" data-state="paused">
+  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg>
+  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+</button>
 <button id="global-locate" type="button" title="定位到當前播放" aria-label="定位到當前播放"></button>
 <script>
 {{JS}}

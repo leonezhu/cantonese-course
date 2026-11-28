@@ -1,0 +1,7 @@
+desktop static {"width": 1280, "scrollWidth": 1280, "articles": 56, "cn": 56, "md": 56, "mdLang": true, "timed": 56, "emptyRuby": false}
+after click {"paused": false, "currentTime": 21.522113, "expected": 21.28, "active": 1, "button": "playing"}
+after stop {"paused": true, "button": "paused"}
+after space {"paused": false, "currentTime": 35.805931, "focused": "ARTICLE", "button": "playing"}
+mobile320 {"width": 320, "scrollWidth": 320, "md": 56}
+mobile390 {"width": 390, "scrollWidth": 390, "md": 56}
+page errors []

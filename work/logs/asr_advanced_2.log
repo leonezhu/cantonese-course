@@ -1,0 +1,13 @@
+model small loaded in 1.7s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-advanced
+L01_2 done: 31 segs, audio 159s, took 61s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-advanced/L01_2_small.json
+L02_2 done: 17 segs, audio 106s, took 28s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-advanced/L02_2_small.json
+L03_2 done: 21 segs, audio 99s, took 27s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-advanced/L03_2_small.json
+L04_2 done: 17 segs, audio 63s, took 73s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-advanced/L04_2_small.json
+L05_2 done: 36 segs, audio 111s, took 28s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-advanced/L05_2_small.json
+L06_2 done: 17 segs, audio 72s, took 18s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-advanced/L06_2_small.json
+L07_2 done: 26 segs, audio 117s, took 31s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-advanced/L07_2_small.json
+L08_2 done: 30 segs, audio 158s, took 46s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-advanced/L08_2_small.json
+L09_2 done: 17 segs, audio 66s, took 19s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-advanced/L09_2_small.json
+L10_2 done: 47 segs, audio 184s, took 46s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-advanced/L10_2_small.json
+ALL DONE
+ASR exit 0

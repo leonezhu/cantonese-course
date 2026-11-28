@@ -1,0 +1,29 @@
+model small loaded in 3.5s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner
+L01_1 done: 24 segs, audio 119s, took 53s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L01_1_small.json
+L02_1 done: 40 segs, audio 172s, took 57s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L02_1_small.json
+L03_1 done: 50 segs, audio 195s, took 66s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L03_1_small.json
+L04_1 done: 55 segs, audio 208s, took 55s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L04_1_small.json
+L05_1 done: 30 segs, audio 135s, took 49s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L05_1_small.json
+L06_1 done: 33 segs, audio 138s, took 43s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L06_1_small.json
+L07_1 done: 47 segs, audio 227s, took 61s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L07_1_small.json
+L08_1 done: 53 segs, audio 180s, took 63s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L08_1_small.json
+L09_1 done: 62 segs, audio 220s, took 100s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L09_1_small.json
+L10_1 done: 54 segs, audio 189s, took 75s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L10_1_small.json
+ALL DONE
+model small loaded in 3.3s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner
+L01_2 done: 21 segs, audio 212s, took 242s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L01_2_small.json
+L02_2 done: 27 segs, audio 253s, took 64s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L02_2_small.json
+L03_2 done: 40 segs, audio 245s, took 99s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L03_2_small.json
+L04_2 done: 23 segs, audio 254s, took 37s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L04_2_small.json
+L05_2 done: 20 segs, audio 192s, took 34s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L05_2_small.json
+L06_2 done: 33 segs, audio 174s, took 51s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L06_2_small.json
+L07_2 done: 30 segs, audio 148s, took 44s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L07_2_small.json
+L08_2 done: 29 segs, audio 139s, took 67s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L08_2_small.json
+L09_2 done: 43 segs, audio 160s, took 84s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L09_2_small.json
+L10_2 done: 39 segs, audio 173s, took 58s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L10_2_small.json
+ALL DONE
+model small loaded in 1.8s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner
+L01_3 done: 10 segs, audio 234s, took 27s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L01_3_small.json
+L02_3 done: 16 segs, audio 193s, took 127s -> /Users/xiong/Documents/GitHub/cantonese-course/work/asr-beginner/L02_3_small.json
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/multiprocessing/resource_tracker.py:324: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-7m2k6w08'}
+  warnings.warn(
