@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Align each lesson block to the start of its utterance in audio/LessonNN_1.mp3.
 
-  python3 build/align.py 7 /tmp/asr/L07_1_small.json [...]     # writes "start" into build/lessons/chNN.json
-  python3 build/align.py --course advanced 1 /tmp/asr/A01_1.json # another course from build/courses.json
-  python3 build/align.py lists /tmp/asr 7 8                      # list sections (vocab/difficult/extra/phonetic)
+  python3 tools/align.py 7 /tmp/asr/L07_1_small.json [...]     # writes "start" into data/lessons/chNN.json
+  python3 tools/align.py --course advanced 1 /tmp/asr/A01_1.json # another course from data/courses.json
+  python3 tools/align.py lists /tmp/asr 7 8                      # list sections (vocab/difficult/extra/phonetic)
 
 ASR segments (any engine, with start/end/text) are aligned to the known script by character-level
 sequence matching; a block start is then snapped to the nearest speech onset (end of a pause)

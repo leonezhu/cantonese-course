@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""OCR a scanned PDF with the macOS Vision framework (build/ocr_vision.swift, compiled on demand).
+"""OCR a scanned PDF with the macOS Vision framework (tools/ocr_vision.swift, compiled on demand).
 
 Writes one JSON per page (<out>/pNNN.json: lines with text/conf/box) and <out>/all.txt for review.
 Raw OCR is an audit artifact: treat it as untrusted and correct it against the audio and page images.
 
 Usage:
-  python3 build/ocr.py assert/cantonese_course_book_3.pdf --out build/advanced/ocr [--pages 1-218] [--zoom 2.2]
+  python3 tools/ocr.py sources/cantonese_course_book_3.pdf --out data/advanced/ocr [--pages 1-218] [--zoom 2.2]
 """
 import argparse
 import json

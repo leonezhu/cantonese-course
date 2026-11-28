@@ -3,7 +3,7 @@
 import json, os, sys, time
 from faster_whisper import WhisperModel
 
-ROOT = "/Users/xiong/Documents/GitHub/cantonese-course"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = "/tmp/asr"
 os.makedirs(OUT, exist_ok=True)
 model_name = sys.argv[1]           # label e.g. small

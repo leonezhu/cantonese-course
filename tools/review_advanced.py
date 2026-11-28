@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Review aid for the advanced course: flag OCR-garbled characters and weak ASR matches per lesson.
 
-Writes build/advanced/review_chNN.md: one line per lesson block (ratio, text, the ASR characters aligned to the
+Writes data/advanced/review_chNN.md: one line per lesson block (ratio, text, the ASR characters aligned to the
 same span, suspicious characters) plus suspicious vocabulary / extra entries. Corrections go into
-build/advanced/fixes.json (global or per lesson) and are applied by extract_advanced.to_site().
+data/advanced/fixes.json (global or per lesson) and are applied by extract_advanced.to_site().
 
-Usage: python3 build/review_advanced.py 1 [2 ...]
+Usage: python3 tools/review_advanced.py 1 [2 ...]
 """
 import difflib
 import json
@@ -18,7 +18,8 @@ sys.path.insert(0, HERE)
 from align import CJK, s2hk  # noqa: E402
 import pycantonese as pc  # noqa: E402
 
-ADV = os.path.join(HERE, "advanced")
+DATA = os.path.join(os.path.dirname(HERE), "data")
+ADV = os.path.join(DATA, "advanced")
 _NO_READING = {}
 
 
@@ -62,7 +63,7 @@ def review(n):
     lines.append("|---|---|---|---|---|---|")
     idx = 0
     for t, grp in enumerate(groups, 1):
-        asr_path = os.path.join(HERE, "..", "work", "asr-advanced", f"L{n:02d}_{t}_small.json")
+        asr_path = os.path.join(HERE, "..", "audit", "asr-advanced", f"L{n:02d}_{t}_small.json")
         asr = json.load(open(asr_path, encoding="utf-8")) if os.path.exists(asr_path) else None
         blocks = ["".join(CJK.findall(b["cn"])) for b in grp]
         bstart, script = [], ""

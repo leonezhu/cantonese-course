@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Extract 《粵語速成 高級教材》 lesson data from the Vision OCR pages (build/advanced/ocr/pNNN.json).
+"""Extract 《粵語速成 高級教材》 lesson data from the Vision OCR pages (data/advanced/ocr/pNNN.json).
 
 The lesson layout (same family as the intermediate book): 課文 (two columns: Yale | Cantonese) →
 語義文化註釋 → 2.1 生詞 / 2.2 難讀字詞 → 3.x 附加詞彙 → 4.x 語音練習 → 5 情景說話練習 (skipped).
 Tables are [# | 粵拼 | 廣東話 | 普通話] (3.x: no number). Yale cells are dropped; the site regenerates
-readings from Jyutping. Raw OCR stays in build/advanced/ocr for audit.
+readings from Jyutping. Raw OCR stays in data/advanced/ocr for audit.
 
-Usage: python3 build/extract_advanced.py 1 [2 ...]   -> build/advanced/chNN.raw.json
+Usage: python3 tools/extract_advanced.py 1 [2 ...]   -> data/advanced/chNN.raw.json
 """
 import json
 import os
@@ -15,6 +15,7 @@ import statistics
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(os.path.dirname(HERE), "data")
 BOOKS = {
     "advanced": {"ocr": "advanced/ocr", "out": "advanced", "start": {1: 15, 2: 31, 3: 46, 4: 61, 5: 76, 6: 91, 7: 105, 8: 121, 9: 135, 10: 150}, "end": 165,
                  "titles": {1: "關注年青一代", 2: "計劃多彩假期", 3: "漫談本地娛圈", 4: "參與體育活動", 5: "討論香港政策",
@@ -24,7 +25,7 @@ BOOKS = {
                             6: "談香港天氣", 7: "介紹我嘅屋企", 8: "去睇醫生", 9: "介紹香港", 10: "論香港民生"}},
 }
 BOOK = "advanced"
-OCR = os.path.join(HERE, BOOKS[BOOK]["ocr"])
+OCR = os.path.join(DATA, BOOKS[BOOK]["ocr"])
 CJK = re.compile(r"[\u3400-\u9fff]")
 CJK_ALL = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\U00020000-\U0003ffff]")
 LATIN_WORD = re.compile(r"[A-Za-z]{3,}")
@@ -40,13 +41,13 @@ def use_book(name):
     """Switch the module-level paths / page ranges / titles to a book declared in BOOKS."""
     global BOOK, OCR, LESSON_START, BOOK_END, TITLES, FIXES_PATH
     BOOK = name
-    OCR = os.path.join(HERE, BOOKS[name]["ocr"])
+    OCR = os.path.join(DATA, BOOKS[name]["ocr"])
     LESSON_START, BOOK_END, TITLES = BOOKS[name]["start"], BOOKS[name]["end"], BOOKS[name]["titles"]
-    FIXES_PATH = os.path.join(HERE, BOOKS[name]["out"], "fixes.json")
+    FIXES_PATH = os.path.join(DATA, BOOKS[name]["out"], "fixes.json")
 
 
 def out_dir():
-    return os.path.join(HERE, BOOKS[BOOK]["out"])
+    return os.path.join(DATA, BOOKS[BOOK]["out"])
 
 
 def page(n):
@@ -519,7 +520,7 @@ def generic_table(items):
     return {"columns": cols, "rows": out, "notes": notes}
 
 
-FIXES_PATH = os.path.join(HERE, "advanced", "fixes.json")  # reassigned by use_book()
+FIXES_PATH = os.path.join(DATA, "advanced", "fixes.json")  # reassigned by use_book()
 
 
 def load_fixes():
@@ -534,10 +535,10 @@ def apply_fixes(text, fixes):
 
 
 def apply_mandarin(n, blocks):
-    """Fill build/<book>/mandarin/chNN.json ([[cantonese, mandarin], ...]) into the final text blocks.
+    """Fill data/<book>/mandarin/chNN.json ([[cantonese, mandarin], ...]) into the final text blocks.
     Exact text matches survive OCR blocks being dropped or added; position is only a fallback when the
     lesson still has exactly as many blocks as translation pairs (the printed book's Mandarin is kept)."""
-    path = os.path.join(HERE, BOOKS[BOOK]["out"], "mandarin", f"ch{n:02d}.json")
+    path = os.path.join(DATA, BOOKS[BOOK]["out"], "mandarin", f"ch{n:02d}.json")
     if not os.path.exists(path):
         return
     pairs = json.load(open(path, encoding="utf-8"))
@@ -585,7 +586,7 @@ def phrases_section(items):
 
 
 def to_site(d):
-    """Raw extraction -> the site schema used by build/render.py (OpenCC s2hk, then build/advanced/fixes.json)."""
+    """Raw extraction -> the site schema used by tools/render.py (OpenCC s2hk, then data/advanced/fixes.json)."""
     from opencc import OpenCC
     cc = OpenCC("s2hk")
     fx = load_fixes()

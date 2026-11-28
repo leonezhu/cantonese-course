@@ -5,8 +5,8 @@ The recording reads '一, 日, 二, 今日, ...' (including decimal sub-items). 
 for anchors; long-segment interpolation is not. Uses the local faster-whisper base/small snapshot, no network.
 
 Usage:
-  python3 build/asr_lists.py --course beginner --section 2 --out work/asr-vocab-beginner 1 2 3
-  python3 build/asr_lists.py --course intermediate --section 2 --out /tmp/vocab 1
+  python3 tools/asr_lists.py --course beginner --section 2 --out audit/asr-vocab-beginner 1 2 3
+  python3 tools/asr_lists.py --course intermediate --section 2 --out /tmp/vocab 1
 """
 import argparse
 import glob

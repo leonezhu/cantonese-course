@@ -1,4 +1,19 @@
-.vercel
+# Local tooling and deployment state
+.DS_Store
+.vercel/
+tools/bin/
+
+# Local source scans
+sources/
+
+# Python caches
 __pycache__/
-assert/
-build/bin/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Optional local environments
+.venv/
+venv/
+node_modules/

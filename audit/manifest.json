@@ -1,0 +1,100 @@
+{
+  "purpose": "Audit trail for PDF/OCR cleanup, ASR transcription, audio alignment, content patches, and rendering of the Cantonese course.",
+  "archived_on": "2026-11-28",
+  "source_pdf": {
+    "path": "../sources/cantonese_course_book_2.pdf",
+    "note": "165 MB scanned source; kept in the gitignored sources/ directory rather than duplicated."
+  },
+  "asr": {
+    "path": "asr/",
+    "lesson_text": {
+      "pattern": "LNN_1_small.json",
+      "count": 10,
+      "engine": "faster-whisper small",
+      "language": "zh",
+      "content": "segment-level transcript with start/end times"
+    },
+    "list_sections": {
+      "pattern": "LNN_K.json (K=2..5)",
+      "count": 40,
+      "engine": "faster-whisper small",
+      "language": "zh",
+      "content": "word timestamps, silence bursts, prompt-biased textbook wording",
+      "sections": {
+        "2": "vocab",
+        "3": "difficult",
+        "4": "extra",
+        "5": "phonetic"
+      }
+    }
+  },
+  "archived_transcripts": {
+    "path": "asr-transcripts/",
+    "source": "git HEAD 9041c09",
+    "count_files": 177,
+    "engine": "whisper.cpp large-v3-turbo",
+    "content": "176 chunk transcripts plus README for lessons 07-10; preserved without changing the archived text."
+  },
+  "screenshots": {
+    "path": "screenshots/",
+    "content": "Desktop and mobile QA captures for the homepage, lesson layouts, and playback controls."
+  },
+  "patches": {
+    "path": "patches/",
+    "content": "Content correction patches applied to data/lessons/ch01-05.json, plus apply.py.",
+    "note": "Patch keys are 1-based block indexes; _append and top-level _keys are supported by apply.py."
+  },
+  "logs": {
+    "path": "logs/",
+    "content": "Execution and audit logs; historical paths are preserved verbatim."
+  },
+  "scripts": {
+    "path": "scripts/",
+    "files": [
+      "run_asr.py",
+      "run_asr_lists.py",
+      "range_server.py"
+    ],
+    "note": "Project-specific reproduction scripts. Generic reusable versions live in .agents/skills/book-to-audio-site/scripts/."
+  },
+  "current_source_of_truth": {
+    "courses": "data/courses.json (series, level labels, data/out/audio dirs per course)",
+    "content": "data/beginner/ch01-10.json, data/lessons/ch01-10.json, data/advanced/ch01-10.json",
+    "renderer": "tools/render.py (data | index | all)",
+    "romanizer": "tools/yale.py",
+    "aligner": "tools/align.py (--course; default course reproduces the intermediate JSON byte-for-byte)",
+    "validator": "tools/audit.py (course-aware)",
+    "output": "beginner/ch01-10.html, lessons/ch01-10.html, advanced/ch01-10.html, index.html",
+    "ocr": "tools/ocr.py (macOS Vision via tools/ocr_vision.swift; raw page JSON + all.txt under each course's data dir)",
+    "asr": "tools/asr.py (faster-whisper small, --course/--section; archived run scripts in audit/scripts/)"
+  },
+  "advanced_course": {
+    "book": "粵語速成 高級教材 · 香港中文大學雅禮中國語文研習所 · 商務印書館(香港) 2013 · ISBN 9789620719837 · 十課附 MP3",
+    "status": "built (10 lessons rendered to advanced/, audit ALL OK)",
+    "source_pdf": "sources/cantonese_course_book_3.pdf",
+    "audio": "audio-advanced/LessonNN_K.mp3 (K=1 課文一, K=2 課文二)",
+    "data": "data/advanced/chNN.raw.json (extraction) -> chNN.json (OpenCC + fixes.json)",
+    "output": "advanced/chNN.html",
+    "note": "Intermediate PDF/MP3 were obtained from twirpx (cantonese_course_book_2); the same site gates automated access behind a captcha.",
+    "pipeline": "tools/ocr.py -> chNN.json (manual OCR cleanup vs audio) -> tools/asr.py -> tools/align.py --course advanced -> tools/render.py all -> tools/audit.py",
+    "source_files": "PDF+MP3 obtained from twirpx (cantonese_course_book_3) on 2026-11-28; PDF kept in gitignored sources/",
+    "ocr": "data/advanced/ocr/ (Vision, 210 pages)",
+    "asr": "audit/asr-advanced/ (faster-whisper small, 20 tracks)",
+    "fixes": "data/advanced/fixes.json (global / lessons / blocks / drop / uncertain) + review_chNN.md + README.md (uncertain list)",
+    "mandarin": "data/advanced/mandarin/chNN.json (hand-written simplified Putonghua, 510 pairs; the source book prints no Mandarin text column; applied by extract_advanced.to_site after OCR fixes)"
+  },
+  "beginner_course": {
+    "book": "粵語速成 初級教材 · 吳偉平 總主編 · 李兆麟 編審 · 商務印書館(香港) 2010/2019 · ISBN 9789620719141 · 十課附 MP3（每課四軌）",
+    "status": "built (10 lessons rendered to beginner/; lesson + vocab point-reading)",
+    "source_pdf": "sources/cantonese_course_book_1.pdf (gitignored; Google Books scan, 186 pages)",
+    "audio": "audio-beginner/LessonNN_K.mp3 (K=1 課文, K=2 詞語, K=3/4 待定)",
+    "ocr": "data/beginner/ocr/ (Vision with per-character x positions, zoom 3.0)",
+    "asr": "audit/asr-beginner/ (faster-whisper small, 22 archived files)",
+    "data": "data/beginner/chNN.raw.json -> chNN.json (OpenCC + fixes.json); extractor: tools/extract_advanced.py --book beginner",
+    "output": "beginner/chNN.html",
+    "vocab_asr": "audit/asr-vocab-beginner/LNN_2_small.json (chunked faster-whisper small, word timestamps); align.py uses whole-word monotonic matching"
+  },
+  "tests": {
+    "vocab_anchors": "tools/tests/test_vocab_alignment.py (word-level monotonic matching, per-section duration clamp, HTML/JSON/audio consistency, headless first-row click)"
+  }
+}

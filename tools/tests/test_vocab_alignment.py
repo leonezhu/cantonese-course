@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regression tests for point-reading anchors.
 
-Run: python3 -m unittest discover -s build/tests -v
+Run: python3 -m unittest discover -s tools/tests -v
 
 Covers:
 - word-level vocab alignment: the first entry uses its own word timestamp (not a long-segment estimate);
@@ -19,7 +19,7 @@ import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.join(ROOT, "build"))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
 import align as A  # noqa: E402
 
 
@@ -62,8 +62,8 @@ class WordAlignmentTests(unittest.TestCase):
 
 
 class RenderedAnchorTests(unittest.TestCase):
-    COURSES = [("beginner", "build/beginner", "beginner", "audio-beginner"),
-               ("intermediate", "build/lessons", "lessons", "audio")]
+    COURSES = [("beginner", "data/beginner", "beginner", "audio-beginner"),
+               ("intermediate", "data/lessons", "lessons", "audio")]
 
     def test_html_json_and_audio_are_consistent(self):
         for course, data_dir, out_dir, audio_dir in self.COURSES:
@@ -96,7 +96,7 @@ class RenderedAnchorTests(unittest.TestCase):
         """A first item must not drift into the middle of a long ASR segment (the reported 34.82s bug)."""
         for n in range(1, 11):
             with self.subTest(lesson=n):
-                with open(os.path.join(ROOT, "build", "beginner", f"ch{n:02d}.json"), encoding="utf-8") as f:
+                with open(os.path.join(ROOT, "data", "beginner", f"ch{n:02d}.json"), encoding="utf-8") as f:
                     data = json.load(f)
                 first = data["times"]["vocab"][0]
                 self.assertIsNotNone(first)
@@ -104,7 +104,7 @@ class RenderedAnchorTests(unittest.TestCase):
 
     def test_beginner_first_vocab_anchor_matches_its_word(self):
         """Regression for the reported bug: the first row used to seek to 34.82s (middle of a 50s segment)."""
-        asr_path = os.path.join(ROOT, "work", "asr-vocab-beginner", "L01_2_small.json")
+        asr_path = os.path.join(ROOT, "audit", "asr-vocab-beginner", "L01_2_small.json")
         if not os.path.exists(asr_path):
             self.skipTest("word-level beginner vocab ASR not available yet")
         with open(asr_path, encoding="utf-8") as f:

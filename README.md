@@ -19,7 +19,7 @@
 - [第9課 介紹香港](https://leonezhu.github.io/cantonese-course/beginner/ch09.html)
 - [第10課 論香港民生](https://leonezhu.github.io/cantonese-course/beginner/ch10.html)
 
-來源 PDF（不入庫）`assert/cantonese_course_book_1.pdf`，錄音 `audio-beginner/`，處理說明見 `build/beginner/README.md`。
+來源 PDF（不入庫）`sources/cantonese_course_book_1.pdf`，錄音 `audio-beginner/`，處理說明見 `data/beginner/README.md`。
 
 ## 中級教材
 
@@ -49,21 +49,30 @@
 - [第9課 招聘理想人才](https://leonezhu.github.io/cantonese-course/advanced/ch09.html)
 - [第10課 探討道德價值](https://leonezhu.github.io/cantonese-course/advanced/ch10.html)
 
-來源 PDF（不入庫）`assert/cantonese_course_book_3.pdf`，錄音 `audio-advanced/`，處理流程與待核對清單見 `build/advanced/README.md`。
+來源 PDF（不入庫）`sources/cantonese_course_book_3.pdf`，錄音 `audio-advanced/`，處理流程與待核對清單見 `data/advanced/README.md`。
+
+## 項目結構
+
+- `beginner/`、`lessons/`、`advanced/`：發佈用課程頁；`lessons/` 保留爲中級教材的公開地址。
+- `audio/`、`audio-beginner/`、`audio-advanced/`：課程錄音。
+- `tools/`：OCR、ASR、對齊、渲染、審計與回歸測試。
+- `data/`：課程配置、課文 JSON、OCR 原稿、修正與普通話對譯。
+- `audit/`：ASR、轉寫、補丁、日誌、截圖與溯源清單。
+- `sources/`：本地來源 PDF，已忽略，不入庫。
 
 ## 建置
 
-課程（級別、數據目錄、輸出目錄、錄音目錄）統一在 `build/courses.json` 宣告；主頁與課程頁都由數據生成，不要手改 `index.html` 與 `lessons/*.html`。
+課程（級別、數據目錄、輸出目錄、錄音目錄）統一在 `data/courses.json` 宣告；主頁與課程頁都由數據生成，不要手改 `index.html`、`beginner/*.html`、`lessons/*.html` 或 `advanced/*.html`。
 
 ```bash
-python3 build/ocr.py <pdf> --out build/<book>/ocr [--zoom 3.0]   # 掃描版 PDF → 每頁 OCR JSON（macOS Vision，含逐字座標）
-python3 build/extract_advanced.py --book beginner|advanced N…      # OCR → chNN.json（OpenCC + fixes.json）
-python3 build/asr.py --course advanced 1 2 3    # 課文錄音 → ASR JSON（faster-whisper，本地模型）
-python3 build/align.py --course advanced 1 work/asr-advanced/L01_1_small.json   # 句塊對齊，寫回 JSON
-python3 build/render.py all      # 渲染所有課程頁 + 主頁（中級 + 高級）
-python3 build/render.py index    # 只重建主頁
-python3 build/audit.py           # 結構 / 錄音 / 時間戳檢查
-python3 -m unittest discover -s build/tests -v   # 點讀錨點回歸測試（詞級對齊 + 音軌時長鉗制 + 真實點擊）
+python3 tools/ocr.py <pdf> --out data/<book>/ocr [--zoom 3.0]   # 掃描版 PDF → 每頁 OCR JSON（macOS Vision，含逐字座標）
+python3 tools/extract_advanced.py --book beginner|advanced N…      # OCR → chNN.json（OpenCC + fixes.json）
+python3 tools/asr.py --course advanced 1 2 3    # 課文錄音 → ASR JSON（faster-whisper，本地模型）
+python3 tools/align.py --course advanced 1 audit/asr-advanced/L01_1_small.json   # 句塊對齊，寫回 JSON
+python3 tools/render.py all      # 渲染初、中、高級全部課程頁 + 主頁
+python3 tools/render.py index    # 只重建主頁
+python3 tools/audit.py           # 結構 / 錄音 / 時間戳檢查
+python3 -m unittest discover -s tools/tests -v   # 點讀錨點回歸測試（詞級對齊 + 音軌時長鉗制 + 真實點擊）
 ```
 
-審計與溯源資料見 `work/manifest.json`。
+審計與溯源資料見 `audit/manifest.json`。

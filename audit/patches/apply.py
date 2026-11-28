@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Apply block patches {index(1-based): {"cn":..., "md":..., "speaker":...}} to build/lessons/chNN.json."""
-import json, sys
-ROOT = "/Users/xiong/Documents/GitHub/cantonese-course/build/lessons"
+"""Apply block patches {index(1-based): {"cn":..., "md":..., "speaker":...}} to data/lessons/chNN.json."""
+import json, os, sys
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "lessons")
 n, patch_path = int(sys.argv[1]), sys.argv[2]
 p = f"{ROOT}/ch{n:02d}.json"
 d = json.load(open(p, encoding="utf-8"))

@@ -155,7 +155,7 @@ def audit(path, course):
 
 def main():
     ok = True
-    courses = json.load(open(os.path.join(ROOT, "build", "courses.json"), encoding="utf-8"))["courses"]
+    courses = json.load(open(os.path.join(ROOT, "data", "courses.json"), encoding="utf-8"))["courses"]
     pages = [(path, c) for c in courses for path in sorted(glob.glob(os.path.join(ROOT, c["out_dir"], "ch*.html")))]
     for path, course in pages:
         errs, warns, durs, stats = audit(path, course)

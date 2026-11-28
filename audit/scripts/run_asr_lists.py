@@ -12,11 +12,12 @@ import subprocess
 import sys
 import time
 
-sys.path.insert(0, "/Users/xiong/Documents/GitHub/cantonese-course/build")
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
 from render import normalize_data  # noqa: E402
 from faster_whisper import WhisperModel  # noqa: E402
 
-ROOT = "/Users/xiong/Documents/GitHub/cantonese-course"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = "/tmp/asr"
 MODEL = os.path.expanduser("~/.cache/huggingface/hub/models--Systran--faster-whisper-small/snapshots/536b0662742c02347bc0e980a01041f333bce120")
 NUM = {"一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9, "十": 10}
@@ -24,7 +25,7 @@ CJK = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
 
 
 def load(n):
-    return normalize_data(json.load(open(f"{ROOT}/build/lessons/ch{n:02d}.json", encoding="utf-8")))
+    return normalize_data(json.load(open(f"{ROOT}/data/lessons/ch{n:02d}.json", encoding="utf-8")))
 
 
 def prompt_for(data, key):

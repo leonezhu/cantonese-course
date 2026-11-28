@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Transcribe lesson recordings with faster-whisper (local model, no network) for ASR alignment.
 
-Same settings as the archived intermediate run (work/scripts/run_asr.py): language zh with a Cantonese
-prompt, beam 1, VAD, segment-level timestamps. Output JSON is consumed by build/align.py.
+Same settings as the archived intermediate run (audit/scripts/run_asr.py): language zh with a Cantonese
+prompt, beam 1, VAD, segment-level timestamps. Output JSON is consumed by tools/align.py.
 
 Usage:
-  python3 build/asr.py --course advanced 1 2 3            # audio-advanced/Lesson01_1.mp3 -> work/asr-advanced/L01_1_small.json
-  python3 build/asr.py --section 2 --out /tmp/asr 7 8     # vocab track of lessons 7-8 (default course)
+  python3 tools/asr.py --course advanced 1 2 3            # audio-advanced/Lesson01_1.mp3 -> audit/asr-advanced/L01_1_small.json
+  python3 tools/asr.py --section 2 --out /tmp/asr 7 8     # vocab track of lessons 7-8 (default course)
 """
 import argparse
 import glob
@@ -27,9 +27,9 @@ PROMPT = "以下是香港粵語日常對話的逐字稿，使用繁體中文書�
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("lessons", nargs="+", type=int)
-    ap.add_argument("--course", help="course id from build/courses.json (default: first course)")
+    ap.add_argument("--course", help="course id from data/courses.json (default: first course)")
     ap.add_argument("--section", type=int, default=1, help="audio track index K in LessonNN_K.mp3 (default 1 = 課文)")
-    ap.add_argument("--out", help="output dir (default work/asr for the default course, else work/asr-<course id>)")
+    ap.add_argument("--out", help="output dir (default audit/asr for the default course, else audit/asr-<course id>)")
     ap.add_argument("--model-path", help="local faster-whisper snapshot dir (default: cached Systran/small)")
     ap.add_argument("--model-name", default="small")
     ap.add_argument("--prompt", default=PROMPT)
@@ -39,7 +39,7 @@ def main():
     course = default_course()
     if a.course:
         course = next(c for c in load_courses()["courses"] if c["id"] == a.course)
-    out_dir = a.out or os.path.join(ROOT, "work", "asr" if course["id"] == "intermediate" else f"asr-{course['id']}")
+    out_dir = a.out or os.path.join(ROOT, "audit", "asr" if course["id"] == "intermediate" else f"asr-{course['id']}")
     os.makedirs(out_dir, exist_ok=True)
     model_path = a.model_path or sorted(glob.glob(os.path.expanduser(MODEL_GLOB)))
     if not model_path:

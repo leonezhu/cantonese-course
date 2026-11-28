@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Render every lesson page from build/<course>/chNN.json through one template, and the course hub.
+"""Render every lesson page from data/<course>/chNN.json through one template, and the course hub.
 
 All chapters of every course share the same CSS, sticky nav, audio bars, tables, footer and audio
 behaviour (one clip at a time, click a line to seek the lesson recording). Courses (level label,
-data dir, output dir, audio dir) are declared once in build/courses.json.
+data dir, output dir, audio dir) are declared once in data/courses.json.
 
 Usage:
-  python3 build/render.py data build/lessons/ch01.json [...]   # write <course out_dir>/chNN.html
-  python3 build/render.py index                               # write index.html from courses.json + lesson data
-  python3 build/render.py all                                 # every course + index
-  python3 build/render.py extract lessons/ch01.html [...]      # legacy page -> build/lessons/chNN.json
+  python3 tools/render.py data data/lessons/ch01.json [...]   # write <course out_dir>/chNN.html
+  python3 tools/render.py index                               # write index.html from courses.json + lesson data
+  python3 tools/render.py all                                 # every course + index
+  python3 tools/render.py extract lessons/ch01.html [...]      # legacy page -> data/lessons/chNN.json
 """
 import glob
 import html
@@ -21,7 +21,8 @@ import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-COURSES_PATH = os.path.join(HERE, "courses.json")
+DATA = os.path.join(ROOT, "data")
+COURSES_PATH = os.path.join(DATA, "courses.json")
 
 
 def load_courses():
@@ -619,7 +620,7 @@ def main(argv):
     elif mode == "extract":
         for p in argv[2:]:
             data = parse_legacy(p)
-            out = os.path.join(HERE, "lessons", f"ch{data['lesson']:02d}.json")
+            out = os.path.join(DATA, "lessons", f"ch{data['lesson']:02d}.json")
             json.dump(data, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             print("extracted", out, f"blocks={len(data['blocks'])} vocab={len(data['vocab'])} extra={sum(len(s[1]) for s in data['extra'])} phonetic={sum(len(s[1]) for s in data['phonetic'])}")
 
