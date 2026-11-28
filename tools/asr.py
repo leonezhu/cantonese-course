@@ -5,7 +5,7 @@ Same settings as the archived intermediate run (audit/scripts/run_asr.py): langu
 prompt, beam 1, VAD, segment-level timestamps. Output JSON is consumed by tools/align.py.
 
 Usage:
-  python3 tools/asr.py --course advanced 1 2 3            # audio-advanced/Lesson01_1.mp3 -> audit/asr-advanced/L01_1_small.json
+  python3 tools/asr.py --course advanced 1 2 3            # audio/advanced/Lesson01_1.mp3 -> audit/asr-advanced/L01_1_small.json
   python3 tools/asr.py --section 2 --out /tmp/asr 7 8     # vocab track of lessons 7-8 (default course)
 """
 import argparse

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>第10課 暢談教育制度 — 粵語速成 中級</title>
+<style>
+:root{ --fs-xs:.8125rem; --fs-sm:.875rem; --fs-md:.9375rem; --fs-base:1rem; --fs-body:1.0625rem; --fs-lg:1.25rem; --fs-xl:1.5rem; --fs-2xl:2rem;
+  --ink:#2a2a2a; --ink-2:#5a5a5a; --ink-3:#8c8c8c; --paper:#fdfcfa; --panel:#f5f4f0; --line:#e4e2dc; --line-2:#c9c7c0;
+  --accent:#b23b2e; --accent-soft:#f8ebe8; --nav-h:2.85rem; }
+*{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 1rem); scroll-padding-bottom:calc(4.5rem + env(safe-area-inset-bottom,0px)); }
+body{ margin:0; padding-bottom:env(safe-area-inset-bottom,0px); font-family:"Noto Serif TC","Source Han Serif TC","PMingLiu","Songti TC",serif; font-size:var(--fs-body); line-height:1.7; color:var(--ink); background:var(--paper); overflow-wrap:break-word; }
+.container{ max-width:50rem; min-inline-size:0; margin:0 auto; padding:0 1.25rem 3rem; }
+h1{ font-size:var(--fs-2xl); font-weight:700; line-height:1.3; text-align:center; margin:2.5rem 0 .5rem; text-wrap:balance; }
+.subtitle{ margin:0 0 2rem; text-align:center; font-size:var(--fs-sm); color:var(--ink-3); }
+.nav{ position:sticky; top:0; z-index:100; display:flex; flex-wrap:wrap; gap:.25rem 1.5rem; margin:0 -1.25rem 1rem; padding:.65rem 1.25rem; background:rgba(253,252,250,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); font-size:var(--fs-sm); }
+.nav a{ color:var(--ink-2); text-decoration:none; }
+.nav a:hover{ color:var(--accent); }
+.section{ min-inline-size:0; margin:3rem 0; scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 1rem); }
+.section-title{ margin:0 0 .75rem; padding-bottom:.5rem; font-size:var(--fs-xl); font-weight:600; line-height:1.3; border-bottom:2px solid var(--line-2); text-wrap:balance; }
+h3{ margin:1.75rem 0 .5rem; font-size:var(--fs-base); font-weight:600; line-height:1.4; color:var(--ink-2); }
+
+audio[data-section]{ display:none; }
+
+.dialogue{ display:grid; grid-template-columns:minmax(0,1fr); gap:.875rem; min-inline-size:0; }
+.line-block{ min-inline-size:0; max-inline-size:100%; overflow-wrap:anywhere; margin:0; padding:.8rem 1rem .9rem 1.1rem; background:var(--panel); border-inline-start:3px solid transparent; border-radius:0 .5rem .5rem 0; transition:background-color .2s, border-color .2s; }
+.line-block.active{ background:var(--accent-soft); border-inline-start-color:var(--accent); }
+.text-heading{ margin:.75rem 0 -.25rem; }
+.line-head{ margin-bottom:.1rem; }
+.speaker{ font-size:var(--fs-base); font-weight:600; color:var(--accent); }
+.playable{ cursor:pointer; }
+.line-block:focus-visible, tr[data-audio]:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+.cn{ min-inline-size:0; overflow-wrap:anywhere; margin:0; font-size:var(--fs-lg); line-height:1.75; }
+.cn ruby{ ruby-position:over; ruby-align:center; margin-inline:.04em; }
+.cn rt{ overflow-wrap:anywhere; font-size:.58em; font-family:inherit; font-weight:400; line-height:1.3; letter-spacing:0; color:var(--ink-2); }
+.md{ margin:.2rem 0 0; font-size:var(--fs-md); line-height:1.65; color:var(--ink-2); text-wrap:pretty; }
+.notes p{ margin:.5rem 0; }
+
+.table-wrap{ min-inline-size:0; max-width:100%; margin:0 0 1.5rem; border:1px solid var(--line); border-radius:.375rem; container-type:inline-size; }
+table{ width:100%; min-inline-size:0; border-collapse:separate; border-spacing:0; font-size:var(--fs-md); }
+th, td{ overflow-wrap:anywhere; padding:.45rem .8rem; line-height:1.5rem; text-align:start; vertical-align:top; border-bottom:1px solid var(--line); }
+thead th{ position:sticky; top:var(--nav-h); z-index:1; background:var(--panel); color:var(--ink-2); font-size:var(--fs-sm); font-weight:600; white-space:nowrap; border-bottom:1px solid var(--line-2); }
+tbody th{ font-size:var(--fs-base); font-weight:600; color:var(--ink); white-space:nowrap; }
+tbody tr:last-child > *{ border-bottom:0; }
+tbody tr:nth-child(even){ background:rgba(0,0,0,.02); }
+tbody tr:hover{ background:var(--accent-soft); }
+tbody tr.active{ background:var(--accent-soft); box-shadow:inset 3px 0 0 var(--accent); }
+tbody th.active, tbody td.active{ background:var(--accent-soft); }
+.jyutping{ color:var(--ink-2); font-size:var(--fs-sm); }
+.meaning{ color:var(--ink-2); }
+.tbl-2 col:nth-child(1){ width:40%; } .tbl-2 col:nth-child(2){ width:60%; }
+.tbl-3 col:nth-child(1){ width:30%; } .tbl-3 col:nth-child(2){ width:32%; } .tbl-3 col:nth-child(3){ width:38%; }
+.tbl-4 col:nth-child(1){ width:14%; } .tbl-4 col:nth-child(2){ width:30%; } .tbl-4 col:nth-child(3){ width:26%; } .tbl-4 col:nth-child(4){ width:30%; }
+@container (width < 30rem){
+  thead{ display:none; }
+  table, tbody, tr, th, td{ display:block; }
+  tr{ padding:.5rem .8rem; border-bottom:1px solid var(--line); }
+  tbody tr:last-child{ border-bottom:0; }
+  th, td{ padding:.1rem 0; border:0; }
+  tbody th{ font-size:var(--fs-body); white-space:normal; }
+  td.jyutping, td.meaning{ display:flex; gap:.6rem; }
+  td.jyutping::before, td.meaning::before{ content:var(--label, ""); flex:none; min-width:2.6rem; padding-top:.25rem; font-size:var(--fs-xs); font-weight:600; color:var(--ink-3); }
+  td:empty{ display:none; }
+}
+
+#global-stop{ position:fixed; right:calc(1.25rem + env(safe-area-inset-right,0px)); bottom:calc(1.25rem + env(safe-area-inset-bottom,0px)); display:flex; align-items:center; justify-content:center; min-width:2.75rem; min-height:2.75rem; aspect-ratio:1; padding:0; border:0; border-radius:50%; background:var(--accent); color:#fff; font-size:0; line-height:1; cursor:pointer; z-index:9999; box-shadow:0 .25rem .75rem rgba(0,0,0,.25); }
+#global-stop:hover{ background:#9a3025; }
+#global-stop svg{ width:1.15rem; height:1.15rem; fill:currentColor; pointer-events:none; }
+#global-stop .icon-play{ display:none; }
+#global-stop[data-state="paused"] .icon-pause{ display:none; }
+#global-stop[data-state="paused"] .icon-play{ display:block; }
+#global-locate{ position:fixed; right:calc(1.25rem + env(safe-area-inset-right,0px)); bottom:calc(4.75rem + env(safe-area-inset-bottom,0px)); display:none; align-items:center; justify-content:center; width:2.75rem; min-width:2.75rem; height:2.75rem; min-height:2.75rem; padding:0; border:1px solid var(--line-2); border-radius:50%; background:rgba(255,255,255,.96); color:var(--accent); font:inherit; font-size:0; cursor:pointer; z-index:9998; box-shadow:0 .25rem .75rem rgba(0,0,0,.18); }
+#global-locate::before{ content:"◎"; font-size:1.2rem; }
+#global-locate:hover{ border-color:var(--accent); }
+footer{ margin-top:4rem; padding:1.25rem 0; text-align:center; font-size:var(--fs-xs); color:var(--ink-3); }
+@media (max-width:40rem){
+  :root{ --nav-h:4.85rem; }
+  .nav{ position:fixed; top:env(safe-area-inset-top,0px); left:0; right:0; margin:0; padding:.65rem 1rem; gap:.25rem 1rem; }
+  .container{ padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 1rem); }
+  #global-stop{ left:auto; right:calc(1rem + env(safe-area-inset-right,0px)); transform:none; bottom:calc(.75rem + env(safe-area-inset-bottom,0px)); width:2.75rem; min-width:2.75rem; height:2.75rem; min-height:2.75rem; border-radius:50%; font-size:0; }
+  .cn{ line-height:1.65; }
+  .cn ruby{ margin-inline:0; }
+  .cn rt{ font-size:.48em; letter-spacing:-.035em; }
+  #global-locate{ right:calc(1rem + env(safe-area-inset-right,0px)); bottom:calc(4.5rem + env(safe-area-inset-bottom,0px)); }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>第10課 暢談教育制度</h1>
+<p class="subtitle">粵語速成 中級教材</p>
+<nav class="nav" aria-label="課文章節">
+  <a href="../../index.html">目錄</a>
+  <a href="#lesson">課文</a>
+  <a href="#vocab">生詞</a>
+  <a href="#difficult">難讀字詞</a>
+  <a href="#extra">附加詞彙</a>
+  <a href="#phonetic">語音練習</a>
+</nav>
+<section class="section" id="lesson">
+  <h2 class="section-title" id="lesson-title">1 課文</h2>
+  <audio data-section="lesson" preload="none" src="../../audio/intermediate/Lesson10_1.mp3"></audio>
+<div class="dialogue">
+  <article class="line-block" data-audio="lesson" data-start="10.80" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>教育<rt>gaauyuhk</rt></ruby><ruby>系<rt>haih</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>張老師<rt>Jēung lóuhsī</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>一班<rt>yātbāan</rt></ruby><ruby>同學<rt>tùhnghohk</rt></ruby><ruby>討論緊<rt>tóuleuhngán</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>現時<rt>yihnsìh</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>教育<rt>gaauyuhk</rt></ruby><ruby>制度<rt>jaidouh</rt></ruby>。<ruby>大家<rt>daaihgā</rt></ruby><ruby>發表<rt>faatbíu</rt></ruby><ruby>意見<rt>yigin</rt></ruby><ruby>之前<rt>jīchìhn</rt></ruby>，<ruby>佢<rt>kéuih</rt></ruby><ruby>請<rt>chíng</rt></ruby><ruby>一<rt>yāt</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>同學<rt>tùhnghohk</rt></ruby><ruby>簡單<rt>gáandāan</rt></ruby><ruby>噉<rt>gám</rt></ruby><ruby>總結吓<rt>júnggithá</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>教育<rt>gaauyuhk</rt></ruby><ruby>制度<rt>jaidouh</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>點<rt>dím</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>先<rt>sīn</rt></ruby>。</p>
+    <p class="md" lang="zh">教育系的张老师和一班同学在讨论香港现在的教育制度。大家发表意见之前，他请一个同学简单地总结一下香港的教育制度是怎样的。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="23.53" tabindex="0">
+    <div class="line-head"><span class="speaker">羅文輝</span></div>
+    <p class="cn"><ruby>我嚟<rt>ngóhlàih</rt></ruby><ruby>講<rt>góng</rt></ruby><ruby>吓<rt>há</rt></ruby><ruby>啦<rt>lā</rt></ruby>。<ruby>香港<rt>hēunggóng</rt></ruby><ruby>而家<rt>yìhgā</rt></ruby><ruby>實<rt>saht</rt></ruby><ruby>行九年<rt>hohnggáunìhn</rt></ruby><ruby>免費<rt>míhnfai</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>強迫教育<rt>kéuhngbīkgaauyuhk</rt></ruby>，<ruby>所有<rt>sóyáuh</rt></ruby><ruby>六至<rt>luhkji</rt></ruby><ruby>十五<rt>sahpńgh</rt></ruby><ruby>歲<rt>seui</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>學童<rt>hohktùhng</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>必須入學<rt>bītsēuiyahphohk</rt></ruby><ruby>讀書<rt>duhksȳu</rt></ruby>。<ruby>強迫教育<rt>kéuhngbīkgaauyuhk</rt></ruby><ruby>階段<rt>gāaidyuhn</rt></ruby><ruby>包括<rt>bāaukut</rt></ruby><ruby>小學<rt>síuhohk</rt></ruby><ruby>同初中<rt>tùhngchōjūng</rt></ruby>。<ruby>所有<rt>sóyáuh</rt></ruby><ruby>公營<rt>gūngyìhng</rt></ruby><ruby>小學<rt>síuhohk</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>大部分<rt>daaihbouhfahn</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>資助<rt>jījoh</rt></ruby><ruby>小學<rt>síuhohk</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>完全<rt>yùhnchỳuhn</rt></ruby><ruby>免費<rt>míhnfai</rt></ruby>，<ruby>只有<rt>jíyáuh</rt></ruby><ruby>小部分私立<rt>síubouhfānsīlaahp</rt></ruby><ruby>小學<rt>síuhohk</rt></ruby><ruby>仍然<rt>yìhngyìhn</rt></ruby><ruby>收費<rt>sāufai</rt></ruby>。</p>
+    <p class="md" lang="zh">我来讲一下吧。香港现在实行九年免费的强迫教育，所有六至十五岁的学童都必须入学读书。强迫教育阶段包括小学和初中。所有公立小学和大部分的资助小学都完全免费，只有小部分私立小学仍然收费。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="49.87" tabindex="0">
+    <div class="line-head"><span class="speaker">羅文輝</span></div>
+    <p class="cn"><ruby>中學<rt>jūnghohk</rt></ruby><ruby>分為<rt>fānwaih</rt></ruby><ruby>初中同高中<rt>chōjūngtùhnggōujūng</rt></ruby>。<ruby>中一至中三係<rt>jūngyātjijūngsāamhaih</rt></ruby><ruby>初中<rt>chōjūng</rt></ruby>，<ruby>初中同<rt>chōjūngtùhng</rt></ruby><ruby>小學<rt>síuhohk</rt></ruby><ruby>一樣<rt>yātyeuhng</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>免費<rt>míhnfai</rt></ruby><ruby>嘅<rt>ge</rt></ruby>。<ruby>以前<rt>yíhchìhn</rt></ruby>，<ruby>高中係<rt>gōujūnghaih</rt></ruby><ruby>指<rt>jí</rt></ruby><ruby>中四至<rt>jūngseiji</rt></ruby><ruby>中五<rt>jūngńgh</rt></ruby>。<ruby>學生<rt>hohksāang</rt></ruby><ruby>讀<rt>duhk</rt></ruby><ruby>完<rt>yùhn</rt></ruby><ruby>中五<rt>jūngńgh</rt></ruby><ruby>會<rt>wuih</rt></ruby><ruby>參加<rt>chāamgā</rt></ruby><ruby>中學<rt>jūnghohk</rt></ruby><ruby>會考<rt>wuihháau</rt></ruby>。<ruby>成績<rt>sìhngjīk</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>繼續<rt>gaijuhk</rt></ruby><ruby>讀<rt>duhk</rt></ruby><ruby>兩年<rt>léuhngnìhn</rt></ruby><ruby>大學<rt>daaihhohk</rt></ruby><ruby>預科<rt>yuhfō</rt></ruby>，<ruby>即係<rt>jīkhaih</rt></ruby><ruby>中六<rt>jūngluhk</rt></ruby><ruby>同中七<rt>tùhngjūngchāt</rt></ruby>。<ruby>讀<rt>duhk</rt></ruby><ruby>完<rt>yùhn</rt></ruby><ruby>中七<rt>jūngchāt</rt></ruby>，<ruby>可以<rt>hóyíh</rt></ruby><ruby>參加<rt>chāamgā</rt></ruby><ruby>高級<rt>gōukāp</rt></ruby><ruby>程度<rt>chìhngdouh</rt></ruby><ruby>會考<rt>wuihháau</rt></ruby>。<ruby>如果<rt>yùhgwó</rt></ruby><ruby>成績<rt>sìhngjīk</rt></ruby><ruby>標青<rt>bīuchēng</rt></ruby>，<ruby>就<rt>jauh</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>入<rt>yahp</rt></ruby><ruby>大學<rt>daaihhohk</rt></ruby>。<ruby>二零零九年全面<rt>yihlìhnglìhnggáunìhnchỳuhnmihn</rt></ruby><ruby>推行<rt>tēuihàhng</rt></ruby><ruby>新學<rt>sānhohk</rt></ruby><ruby>制<rt>jai</rt></ruby>。<ruby>大學<rt>daaihhohk</rt></ruby><ruby>預科<rt>yuhfō</rt></ruby><ruby>取消<rt>chéuisīu</rt></ruby><ruby>咗<rt>jó</rt></ruby>，<ruby>原來<rt>yùhnlòih</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>兩<rt>léuhng</rt></ruby><ruby>次<rt>chi</rt></ruby><ruby>會考<rt>wuihháau</rt></ruby><ruby>變成<rt>binsìhng</rt></ruby><ruby>一<rt>yāt</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>公開<rt>gūnghōi</rt></ruby><ruby>試<rt>si</rt></ruby>。<ruby>香港<rt>hēunggóng</rt></ruby><ruby>而家<rt>yìhgā</rt></ruby><ruby>有<rt>yáuh</rt></ruby><ruby>香港大學<rt>hēunggóngdaaihhohk</rt></ruby>、<ruby>香港<rt>hēunggóng</rt></ruby><ruby>中文<rt>jūngmàhn</rt></ruby><ruby>大學<rt>daaihhohk</rt></ruby><ruby>等八間由<rt>dángbaathàahnyàuh</rt></ruby><ruby>大學<rt>daaihhohk</rt></ruby><ruby>教育<rt>gaauyuhk</rt></ruby><ruby>資助<rt>jījoh</rt></ruby><ruby>委員會<rt>wáiyùhnwuih</rt></ruby><ruby>資助<rt>jījoh</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>院校<rt>yúnhaauh</rt></ruby>，<ruby>三間<rt>sāamhàahn</rt></ruby><ruby>財政<rt>chòihjing</rt></ruby><ruby>自給<rt>jihkāp</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>院校<rt>yúnhaauh</rt></ruby>，<ruby>即係<rt>jīkhaih</rt></ruby><ruby>公開大學<rt>gūnghōidaaihhohk</rt></ruby>、<ruby>香港<rt>hēunggóng</rt></ruby><ruby>樹仁<rt>syuhyàhn</rt></ruby><ruby>大學<rt>daaihhohk</rt></ruby><ruby>同珠海<rt>tùhngjȳuhói</rt></ruby><ruby>學院<rt>hohkyún</rt></ruby>，<ruby>仲有<rt>juhngyáuh</rt></ruby><ruby>由<rt>yàuh</rt></ruby><ruby>公帑<rt>gūngtóng</rt></ruby><ruby>資助<rt>jījoh</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>演藝<rt>yínngaih</rt></ruby><ruby>學院<rt>hohkyún</rt></ruby>。</p>
+    <p class="md" lang="zh">中学分为初中和高中。中一至中三是初中，初中同小学一样是免费的。以前，高中是指中四至中五。学生读完中五会参加中学会考。成绩好的就可以继续读两年大学预科，也就是中六和中七。读完中七，可以参加高级程度会考。如果成绩标青，就可以入大学。二零零九年全面推行新学制。大学预科取消了，原来的两次会考变成一个公开试。香港现在有香港大学、香港中文大学等八间由大学教育资助委员会资助的院校，三间财政自给的院校，也就是公开大学、香港树仁大学和珠海学院，还有由公帑资助的香港演艺学院。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="119.44" tabindex="0">
+    <div class="line-head"><span class="speaker">羅文輝</span></div>
+    <p class="cn"><ruby>至於<rt>jiyū</rt></ruby><ruby>嗰<rt>gó</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>想<rt>séung</rt></ruby><ruby>繼續<rt>gaijuhk</rt></ruby><ruby>深造<rt>sāmchou</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>成人<rt>sìhngyàhn</rt></ruby>，<ruby>就<rt>jauh</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>選擇<rt>sýunjaahk</rt></ruby><ruby>讀<rt>duhk</rt></ruby><ruby>公開大學<rt>gūnghōidaaihhohk</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>課程<rt>fochìhng</rt></ruby>。<ruby>近年<rt>gahnnìhn</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>政府<rt>jingfú</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>有<rt>yáuh</rt></ruby><ruby>資助<rt>jījoh</rt></ruby><ruby>一啲<rt>yātdī</rt></ruby><ruby>機構<rt>gēikau</rt></ruby><ruby>開辦<rt>hōibaahn</rt></ruby><ruby>職業<rt>jīkyihp</rt></ruby><ruby>訓練<rt>fanlihn</rt></ruby><ruby>課程<rt>fochìhng</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>文憑<rt>màhnpàhng</rt></ruby><ruby>課程<rt>fochìhng</rt></ruby>，<ruby>等各類<rt>dánggokleuih</rt></ruby><ruby>人士<rt>yàhnsih</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>有持續<rt>yáuhchìhjuhk</rt></ruby><ruby>進修<rt>jeunsāu</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>機會<rt>gēiwuih</rt></ruby>。<ruby>香港<rt>hēunggóng</rt></ruby><ruby>教育<rt>gaauyuhk</rt></ruby><ruby>制度<rt>jaidouh</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>情況<rt>chìhngfong</rt></ruby><ruby>大致<rt>daaihji</rt></ruby><ruby>上<rt>seuhng</rt></ruby><ruby>就係<rt>jauhhaih</rt></ruby><ruby>噉<rt>gám</rt></ruby><ruby>樣<rt>yeuhng</rt></ruby>。</p>
+    <p class="md" lang="zh">至于那些想继续深造的成人，就可以选择读公开大学的课程。近年香港政府都有资助一些机构开办职业训练课程和文凭课程，让各类人士都有持续进修的机会。香港教育制度的情况大致上就是这样。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="144.63" tabindex="0">
+    <div class="line-head"><span class="speaker">張老師</span></div>
+    <p class="cn"><ruby>非常<rt>fēisèuhng</rt></ruby><ruby>好<rt>hóu</rt></ruby>！<ruby>噉<rt>gám</rt></ruby><ruby>你哋<rt>néihdeih</rt></ruby><ruby>話<rt>wah</rt></ruby><ruby>目前<rt>muhkchìhn</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>教育<rt>gaauyuhk</rt></ruby><ruby>制度<rt>jaidouh</rt></ruby><ruby>面對<rt>mihndeui</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>乜<rt>māt</rt></ruby><ruby>嘢<rt>yéh</rt></ruby><ruby>問題<rt>mahntàih</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>困難<rt>kwannàahn</rt></ruby><ruby>呢<rt>nē</rt></ruby>？</p>
+    <p class="md" lang="zh">非常好！那你们说，目前香港的教育制度面对些什么问题和困难呢？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="152.58" tabindex="0">
+    <div class="line-head"><span class="speaker">黃友中</span></div>
+    <p class="cn"><ruby>我<rt>ngóh</rt></ruby><ruby>覺得<rt>gokdāk</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>社會<rt>séhwúi</rt></ruby><ruby>太重視<rt>taaijuhngsih</rt></ruby><ruby>考試<rt>háausíh</rt></ruby><ruby>成績<rt>sìhngjīk</rt></ruby><ruby>同學<rt>tùhnghohk</rt></ruby><ruby>位<rt>waih</rt></ruby>。<ruby>學生<rt>hohksāang</rt></ruby><ruby>驚住<rt>gīngjyuh</rt></ruby><ruby>成績<rt>sìhngjīk</rt></ruby><ruby>差過<rt>chāgwo</rt></ruby><ruby>人<rt>yàhn</rt></ruby>，<ruby>就<rt>jauh</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>博命刨書<rt>bokmihngpàauhsȳu</rt></ruby>。<ruby>我<rt>ngóh</rt></ruby><ruby>記得<rt>geidāk</rt></ruby><ruby>中六<rt>jūngluhk</rt></ruby><ruby>會考<rt>wuihháau</rt></ruby><ruby>之前<rt>jīchìhn</rt></ruby>，<ruby>功課<rt>gūngfo</rt></ruby><ruby>多<rt>dō</rt></ruby><ruby>到<rt>dou</rt></ruby><ruby>做<rt>jouh</rt></ruby><ruby>極<rt>gihk</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>做<rt>jouh</rt></ruby><ruby>唔完<rt>myùhn</rt></ruby>，<ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>時時<rt>sìhsìh</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>捱更抵夜<rt>ngaaih gāang dái yeh</rt></ruby><ruby>做<rt>jouh</rt></ruby>。<ruby>如果<rt>yùhgwó</rt></ruby><ruby>張<rt>jēung</rt></ruby><ruby>沙紙<rt>sāají</rt></ruby><ruby>唔<rt>m</rt></ruby><ruby>夠硬<rt>gaungaahng</rt></ruby>，<ruby>畢業<rt>bātyihp</rt></ruby><ruby>出嚟<rt>chēutlàih</rt></ruby><ruby>邊度<rt>bīndouh</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>唔要<rt>myiu</rt></ruby><ruby>你<rt>néih</rt></ruby>。<ruby>乜<rt>māt</rt></ruby><ruby>嘢<rt>yéh</rt></ruby>“<ruby>全人<rt>chỳuhnyàhn</rt></ruby><ruby>教育<rt>gaauyuhk</rt></ruby>”，<ruby>都係<rt>dōuhaih</rt></ruby><ruby>得<rt>dāk</rt></ruby><ruby>個<rt>go</rt></ruby>“<ruby>講<rt>góng</rt></ruby>”<ruby>字<rt>jih</rt></ruby>。</p>
+    <p class="md" lang="zh">我觉得香港社会太重视考试成绩和学位。学生怕成绩差过人，就要拼命啃书。我记得中六会考之前，功课多到怎么做都做不完，我们时时都要熬夜做。如果那张文凭不够硬，毕业出来哪里都不要你。什么“全人教育”，都只是光说不做。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="182.36" tabindex="0">
+    <div class="line-head"><span class="speaker">區家明</span></div>
+    <p class="cn"><ruby>香港<rt>hēunggóng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>中<rt>jūng</rt></ruby><ruby>小學生<rt>síuhohksāang</rt></ruby><ruby>真係<rt>jānhaih</rt></ruby><ruby>好似<rt>hóuchíh</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>大人<rt>daaihyàhn</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>忙<rt>mòhng</rt></ruby>。<ruby>我<rt>ngóh</rt></ruby><ruby>小學<rt>síuhohk</rt></ruby><ruby>嗰<rt>gó</rt></ruby><ruby>陣時<rt>jahnsìh</rt></ruby><ruby>屋企<rt>ūkkéi</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>有<rt>yáuh</rt></ruby><ruby>幫<rt>bōng</rt></ruby><ruby>我<rt>ngóh</rt></ruby><ruby>請<rt>chíng</rt></ruby><ruby>補習先生<rt>bóujaahpsīnsāang</rt></ruby>。<ruby>除咗<rt>chèuihjó</rt></ruby><ruby>返學<rt>fāanhohk</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>做<rt>jouh</rt></ruby><ruby>功課<rt>gūngfo</rt></ruby>，<ruby>就係<rt>jauhhaih</rt></ruby><ruby>溫書<rt>wānsȳu</rt></ruby>、<ruby>補習<rt>bóujaahp</rt></ruby>、<ruby>學琴<rt>hohkkàhm</rt></ruby>，<ruby>根本<rt>gānbún</rt></ruby><ruby>冇<rt>móuh</rt></ruby><ruby>玩<rt>wáan</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>時間<rt>sìhgaan</rt></ruby>。<ruby>中學<rt>jūnghohk</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>去<rt>heui</rt></ruby><ruby>補習社<rt>bóujaahpséh</rt></ruby>。<ruby>不過<rt>bātgwo</rt></ruby><ruby>講返轉頭<rt>góngfāanjyuntàuh</rt></ruby>，<ruby>補習<rt>bóujaahp</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>有用<rt>yáuhyuhng</rt></ruby><ruby>嘅<rt>ge</rt></ruby>。<ruby>啲<rt>dī</rt></ruby><ruby>先生<rt>sīnsāang</rt></ruby><ruby>教啲<rt>gaaudī</rt></ruby><ruby>應試<rt>yingsíh</rt></ruby><ruby>技巧<rt>geihháau</rt></ruby><ruby>俾<rt>béi</rt></ruby><ruby>你<rt>néih</rt></ruby>，<ruby>幫<rt>bōng</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>揾埋<rt>wanmàaih</rt></ruby><ruby>資料<rt>jīliuh</rt></ruby>，<ruby>俾<rt>béi</rt></ruby><ruby>埋<rt>màaih</rt></ruby>“<ruby>貼士<rt>tīpsí</rt></ruby>”<ruby>你<rt>néih</rt></ruby>。<ruby>會考<rt>wuihháau</rt></ruby><ruby>競爭<rt>gihngjāng</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>激烈<rt>gīkliht</rt></ruby>，<ruby>如果<rt>yùhgwó</rt></ruby><ruby>唔<rt>m</rt></ruby><ruby>補習<rt>bóujaahp</rt></ruby>，<ruby>我<rt>ngóh</rt></ruby><ruby>唔知<rt>mjī</rt></ruby><ruby>讀<rt>duhk</rt></ruby><ruby>唔<rt>m</rt></ruby><ruby>讀倒<rt>duhkdóu</rt></ruby><ruby>大學<rt>daaihhohk</rt></ruby>。</p>
+    <p class="md" lang="zh">香港的中小学生真是好像大人们那么忙。我小学的时候家里就有帮我请补习先生。除了上学和做功课，就是温习、补习、学琴，根本没有玩的时间。中学就去补习社。不过话说回来，补习都有用的。那些先生教你应试技巧，帮你找资料，给你贴士。会考竞争那么激烈，如果不补习，我不知道能不能读到大学。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="221.41" tabindex="0">
+    <div class="line-head"><span class="speaker">周美英</span></div>
+    <p class="cn"><ruby>噉<rt>gám</rt></ruby><ruby>即係<rt>jīkhaih</rt></ruby><ruby>填鴨式<rt>tìhnaapsīk</rt></ruby><ruby>教育<rt>gaauyuhk</rt></ruby><ruby>啫<rt>jē</rt></ruby>！<ruby>唔<rt>m</rt></ruby><ruby>單止<rt>dāanjí</rt></ruby><ruby>補習社<rt>bóujaahpséh</rt></ruby>，<ruby>學校<rt>hohkhaauh</rt></ruby><ruby>都係<rt>dōuhaih</rt></ruby><ruby>噉<rt>gám</rt></ruby>。<ruby>先生<rt>sīnsāang</rt></ruby><ruby>派筆記<rt>paaibātgei</rt></ruby>，<ruby>學生<rt>hohksāang</rt></ruby><ruby>只要<rt>jíyiu</rt></ruby><ruby>背熟筆記<rt>buisuhkbātgei</rt></ruby>，<ruby>就<rt>jauh</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>考倒<rt>háaudóu</rt></ruby><ruby>高分<rt>gōufān</rt></ruby>，<ruby>都<rt>dōu</rt></ruby><ruby>唔使<rt>msái</rt></ruby><ruby>自己<rt>jihgéi</rt></ruby><ruby>諗<rt>nám</rt></ruby><ruby>嘢<rt>yéh</rt></ruby><ruby>嘅<rt>ge</rt></ruby>。<ruby>而家<rt>yìhgā</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>講<rt>góng</rt></ruby><ruby>培養<rt>pùihyéuhng</rt></ruby><ruby>本地<rt>búndeih</rt></ruby><ruby>人才<rt>yàhnchòih</rt></ruby>，<ruby>講<rt>góng</rt></ruby><ruby>發展<rt>faatjín</rt></ruby><ruby>創意<rt>chongyi</rt></ruby><ruby>產業<rt>cháanyihp</rt></ruby>，<ruby>噉<rt>gám</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>教育<rt>gaauyuhk</rt></ruby><ruby>方法<rt>fōngfaat</rt></ruby><ruby>睇怕<rt>táipa</rt></ruby><ruby>都幾<rt>dōugéi</rt></ruby><ruby>難<rt>nàahn</rt></ruby><ruby>滿足<rt>múhnjūk</rt></ruby><ruby>倒<rt>dóu</rt></ruby><ruby>呢啲<rt>nēdī</rt></ruby><ruby>需要<rt>sēuiyiu</rt></ruby>。<ruby>學校<rt>hohkhaauh</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>學生<rt>hohksāang</rt></ruby><ruby>真係<rt>jānhaih</rt></ruby><ruby>唔<rt>m</rt></ruby><ruby>應該<rt>yīnggōi</rt></ruby><ruby>下下<rt>háhháh</rt></ruby><ruby>睇<rt>tái</rt></ruby><ruby>成績<rt>sìhngjīk</rt></ruby>，“<ruby>求學不是<rt>kàuhhohkbātsih</rt></ruby><ruby>求分數<rt>kàuhfānsou</rt></ruby>”<ruby>吖<rt>ā</rt></ruby><ruby>嘛<rt>ma</rt></ruby>。</p>
+    <p class="md" lang="zh">那即是填鸭式教育而已！不单止补习社，学校都是这样。先生派笔记，学生只要背熟笔记，就可以考到高分，都不用自己想东西的。现在香港讲培养本地人才，讲发展创意产业，这样的教育方法恐怕都很难满足这些需要。学校和学生真的是不应该每次都看成绩，“求学不是求分数”嘛。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="257.03" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>幾個<rt>géigo</rt></ruby><ruby>同學<rt>tùhnghohk</rt></ruby><ruby>岌頭<rt>ngahptàuh</rt></ruby><ruby>贊成<rt>jaansìhng</rt></ruby>。</p>
+    <p class="md" lang="zh">几个同学点头赞成。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="259.14" tabindex="0">
+    <div class="line-head"><span class="speaker">劉巧雲</span></div>
+    <p class="cn"><ruby>其實<rt>kèihsaht</rt></ruby><ruby>近年<rt>gahnnìhn</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>政府<rt>jingfú</rt></ruby><ruby>為咗<rt>waihjó</rt></ruby><ruby>減低<rt>gáamdāi</rt></ruby><ruby>升學<rt>sīnghohk</rt></ruby><ruby>壓力<rt>aatlihk</rt></ruby>，<ruby>已經<rt>yíhgīng</rt></ruby><ruby>撥多<rt>buhtdō</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>經費<rt>gīngfai</rt></ruby><ruby>發展<rt>faatjín</rt></ruby><ruby>大學<rt>daaihhohk</rt></ruby><ruby>教育<rt>gaauyuhk</rt></ruby>，<ruby>逐年<rt>juhknìhn</rt></ruby><ruby>增加<rt>jānggā</rt></ruby><ruby>大學<rt>daaihhohk</rt></ruby><ruby>學位<rt>hohkwaih</rt></ruby>，<ruby>令多<rt>lihngdō</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>高中<rt>gōujūng</rt></ruby><ruby>畢業<rt>bātyihp</rt></ruby><ruby>生有<rt>sāngyáuh</rt></ruby><ruby>機會<rt>gēiwuih</rt></ruby><ruby>讀<rt>duhk</rt></ruby><ruby>大學<rt>daaihhohk</rt></ruby>。<ruby>香港<rt>hēunggóng</rt></ruby><ruby>學生<rt>hohksāang</rt></ruby><ruby>仲有<rt>juhngyáuh</rt></ruby><ruby>一<rt>yāt</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>選擇<rt>sýunjaahk</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>去<rt>heui</rt></ruby><ruby>海外<rt>hóingoih</rt></ruby><ruby>升學<rt>sīnghohk</rt></ruby>。</p>
+    <p class="md" lang="zh">其实近年香港政府为了减低升学压力，已经拨多了经费发展大学教育，逐年增加大学学位，让多些高中毕业生有机会读大学。香港学生还有一个选择是去海外升学。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="282.08" tabindex="0">
+    <div class="line-head"><span class="speaker">周美英</span></div>
+    <p class="cn"><ruby>唔係<rt>mhaih</rt></ruby><ruby>個個<rt>gogo</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>去<rt>heui</rt></ruby><ruby>倒<rt>dóu</rt></ruby><ruby>外國<rt>ngoihgwok</rt></ruby><ruby>升學<rt>sīnghohk</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>噃<rt>bo</rt></ruby>，<ruby>要<rt>yiu</rt></ruby><ruby>靠<rt>kaau</rt></ruby><ruby>屋企<rt>ūkkéi</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>經濟<rt>gīngjai</rt></ruby><ruby>支援<rt>jīwùhn</rt></ruby><ruby>先至<rt>sīnji</rt></ruby><ruby>有<rt>yáuh</rt></ruby><ruby>呢個<rt>nēgo</rt></ruby><ruby>條件<rt>tìuhgín</rt></ruby>。</p>
+    <p class="md" lang="zh">不是个个都能到外国升学的，要靠家里的经济支援才有这个条件。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="291.52" tabindex="0">
+    <div class="line-head"><span class="speaker">劉巧雲</span></div>
+    <p class="cn"><ruby>噉<rt>gám</rt></ruby><ruby>至<rt>ji</rt></ruby><ruby>少少<rt>síusíu</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>人爭<rt>yàhnjāng</rt></ruby><ruby>學位<rt>hohkwaih</rt></ruby><ruby>啦<rt>lā</rt></ruby>。<ruby>中學<rt>jūnghohk</rt></ruby><ruby>畢業<rt>bātyihp</rt></ruby><ruby>之後<rt>jīhauh</rt></ruby>，<ruby>除咗<rt>chèuihjó</rt></ruby><ruby>讀<rt>duhk</rt></ruby><ruby>大學<rt>daaihhohk</rt></ruby><ruby>之外<rt>jīngoih</rt></ruby>，<ruby>其實<rt>kèihsaht</rt></ruby><ruby>仲有<rt>juhngyáuh</rt></ruby><ruby>第二啲<rt>daihyihdī</rt></ruby><ruby>選擇<rt>sýunjaahk</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>自我<rt>jihngóh</rt></ruby><ruby>增值<rt>jāngjihk</rt></ruby><ruby>嘅<rt>ge</rt></ruby>。<ruby>譬如<rt>peiyùh</rt></ruby><ruby>話<rt>wah</rt></ruby><ruby>參加<rt>chāamgā</rt></ruby><ruby>職業<rt>jīkyihp</rt></ruby><ruby>訓練<rt>fanlihn</rt></ruby>，<ruby>或者<rt>waahkjé</rt></ruby><ruby>學院<rt>hohkyún</rt></ruby><ruby>開設<rt>hōichit</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>持續<rt>chìhjuhk</rt></ruby><ruby>進修<rt>jeunsāu</rt></ruby><ruby>課程<rt>fochìhng</rt></ruby>，<ruby>合資格<rt>hahpjīgaak</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>人<rt>yàhn</rt></ruby><ruby>仲<rt>juhng</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>享受<rt>héungsauh</rt></ruby><ruby>政府<rt>jingfú</rt></ruby><ruby>資助<rt>jījoh</rt></ruby>。<ruby>而家<rt>yìhgā</rt></ruby><ruby>只要<rt>jíyiu</rt></ruby><ruby>想<rt>séung</rt></ruby><ruby>讀書<rt>duhksȳu</rt></ruby>，<ruby>機會<rt>gēiwuih</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>唔少<rt>msíu</rt></ruby>，<ruby>最<rt>jeui</rt></ruby><ruby>緊要<rt>gányiu</rt></ruby><ruby>自己<rt>jihgéi</rt></ruby><ruby>有上進心<rt>yáuhseuhngjeunsām</rt></ruby>。</p>
+    <p class="md" lang="zh">那至少少了些人争学位啦。中学毕业之后，除了读大学之外，其实还有其他选择可以自我增值的。譬如说参加职业训练，或者学院开设的持续进修课程，合资格的人还可以享受政府资助。现在只要想读书，机会都不少，最重要自己有上进心。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="325.14" tabindex="0">
+    <div class="line-head"><span class="speaker">周美英</span></div>
+    <p class="cn"><ruby>我<rt>ngóh</rt></ruby><ruby>話<rt>wah</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>教育<rt>gaauyuhk</rt></ruby><ruby>仲有<rt>juhngyáuh</rt></ruby><ruby>一<rt>yāt</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>大<rt>daaih</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>障礙<rt>jeungngoih</rt></ruby>，<ruby>就係<rt>jauhhaih</rt></ruby><ruby>教學<rt>gaauhohk</rt></ruby><ruby>語言<rt>yúhyìhn</rt></ruby><ruby>唔<rt>m</rt></ruby><ruby>統一<rt>túngyāt</rt></ruby>。<ruby>多數<rt>dōsou</rt></ruby><ruby>中小<rt>jūngsíu</rt></ruby><ruby>學校<rt>hohkhaauh</rt></ruby><ruby>用<rt>yuhng</rt></ruby><ruby>廣東話<rt>gwóngdūngwá</rt></ruby><ruby>教<rt>gaau</rt></ruby>，<ruby>少數<rt>síusou</rt></ruby><ruby>全用<rt>chỳuhnyuhng</rt></ruby><ruby>英文<rt>yīngmàhn</rt></ruby><ruby>教學<rt>gaauhohk</rt></ruby>，<ruby>喺<rt>hái</rt></ruby><ruby>大學<rt>daaihhohk</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>只有<rt>jíyáuh</rt></ruby><ruby>中文<rt>jūngmàhn</rt></ruby>、<ruby>中史<rt>jūngsí</rt></ruby><ruby>呢啲<rt>nēdī</rt></ruby><ruby>科目<rt>fōmuhk</rt></ruby><ruby>用<rt>yuhng</rt></ruby><ruby>中文<rt>jūngmàhn</rt></ruby><ruby>教<rt>gaau</rt></ruby>，<ruby>其他<rt>kèihtā</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>科目<rt>fōmuhk</rt></ruby><ruby>都係<rt>dōuhaih</rt></ruby><ruby>用<rt>yuhng</rt></ruby><ruby>英文<rt>yīngmàhn</rt></ruby><ruby>教<rt>gaau</rt></ruby>。<ruby>轉嚟<rt>jyunlàih</rt></ruby><ruby>轉去<rt>jyunheui</rt></ruby><ruby>噉<rt>gám</rt></ruby>，<ruby>學生<rt>hohksāang</rt></ruby><ruby>或者<rt>waahkjé</rt></ruby><ruby>追唔倒<rt>jēuimdóu</rt></ruby>。</p>
+    <p class="md" lang="zh">我说香港的教育还有一个很大的障碍，就是教学语言不统一。多数中小学校用广东话教，少数全用英文教学，在大学就只有中文、中史这些科目用中文教，其他的科目都是用英文教。转来转去的，学生或许跟不上。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="353.40" tabindex="0">
+    <div class="line-head"><span class="speaker">羅文輝</span></div>
+    <p class="cn"><ruby>講起<rt>gónghéi</rt></ruby><ruby>母語教學<rt>móuhyúhgaauhohk</rt></ruby><ruby>呢個<rt>nēgo</rt></ruby><ruby>問題<rt>mahntàih</rt></ruby><ruby>真係<rt>jānhaih</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>矛盾<rt>màauhtéuhn</rt></ruby>。<ruby>雖然<rt>sēuiyìhn</rt></ruby><ruby>政府<rt>jingfú</rt></ruby><ruby>推行<rt>tēuihàhng</rt></ruby><ruby>母語教學<rt>móuhyúhgaauhohk</rt></ruby>，<ruby>不過<rt>bātgwo</rt></ruby><ruby>人人<rt>yàhnyàhn</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>知道<rt>jīdou</rt></ruby><ruby>英文<rt>yīngmàhn</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>幾<rt>géi</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>重要<rt>juhngyiu</rt></ruby>。<ruby>如果<rt>yùhgwó</rt></ruby><ruby>一<rt>yāt</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>人<rt>yàhn</rt></ruby><ruby>英文<rt>yīngmàhn</rt></ruby><ruby>好<rt>hóu</rt></ruby>，<ruby>好容易<rt>hóuyùhngyih</rt></ruby><ruby>揾<rt>wan</rt></ruby><ruby>倒<rt>dóu</rt></ruby><ruby>一份<rt>yātfahn</rt></ruby><ruby>人工<rt>yàhngūng</rt></ruby><ruby>又<rt>yauh</rt></ruby><ruby>好<rt>hóu</rt></ruby>、<ruby>職位<rt>jīkwaih</rt></ruby><ruby>又<rt>yauh</rt></ruby><ruby>高<rt>gōu</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>工<rt>gūng</rt></ruby>，<ruby>唔<rt>m</rt></ruby><ruby>怪得<rt>gwaaidāk</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>多<rt>dō</rt></ruby><ruby>家長<rt>gājéung</rt></ruby><ruby>幾大<rt>géidaaih</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>妥<rt>tóh</rt></ruby><ruby>送<rt>sung</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>仔<rt>jái</rt></ruby><ruby>女去<rt>néuihheui</rt></ruby><ruby>英文<rt>yīngmàhn</rt></ruby><ruby>學校<rt>hohkhaauh</rt></ruby><ruby>讀書<rt>duhksȳu</rt></ruby><ruby>啦<rt>lā</rt></ruby>。</p>
+    <p class="md" lang="zh">讲起母语教学这个问题真是很矛盾。虽然政府推行母语教学，不过人人都知道英文在香港多么重要。如果一个人英文好，很容易找到一份人工又好、职位又高的工作，难怪这么多家长无论如何都要送子女去英文学校读书了。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="382.27" tabindex="0">
+    <div class="line-head"><span class="speaker">羅文輝</span></div>
+    <p class="cn"><ruby>另一<rt>lihngyāt</rt></ruby><ruby>方面<rt>fōngmihn</rt></ruby>，<ruby>而家<rt>yìhgā</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>語言<rt>yúhyìhn</rt></ruby><ruby>環境<rt>wàahngíng</rt></ruby>，<ruby>兩文三語並存<rt>léuhngmàhnsāamyúhbihngchỳuhn</rt></ruby>，<ruby>學生<rt>hohksāang</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>識<rt>sīk</rt></ruby><ruby>中<rt>jūng</rt></ruby><ruby>英文<rt>yīngmàhn</rt></ruby>、<ruby>廣東話<rt>gwóngdūngwá</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>普通話<rt>póutūngwá</rt></ruby>，<ruby>本來<rt>búnlòih</rt></ruby><ruby>已經<rt>yíhgīng</rt></ruby><ruby>用<rt>yuhng</rt></ruby><ruby>好多<rt>hóudō</rt></ruby><ruby>時間<rt>sìhgaan</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>學習<rt>hohkjaahp</rt></ruby><ruby>語言<rt>yúhyìhn</rt></ruby><ruby>上便<rt>seuhngbihn</rt></ruby>。<ruby>太早<rt>taaijóu</rt></ruby><ruby>用<rt>yuhng</rt></ruby><ruby>英文<rt>yīngmàhn</rt></ruby><ruby>教<rt>gaau</rt></ruby><ruby>科目<rt>fōmuhk</rt></ruby>，<ruby>小朋友<rt>síupàhngyáuh</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>英文<rt>yīngmàhn</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>未學<rt>meihhohk</rt></ruby><ruby>好<rt>hóu</rt></ruby>，<ruby>先生<rt>sīnsāang</rt></ruby><ruby>講<rt>góng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>嘢<rt>yéh</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>聽<rt>ting</rt></ruby><ruby>唔明<rt>mmìhng</rt></ruby>。<ruby>所以<rt>sóyíh</rt></ruby><ruby>我<rt>ngóh</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>人<rt>yàhn</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>支持<rt>jīchìh</rt></ruby><ruby>母語教學<rt>móuhyúhgaauhohk</rt></ruby><ruby>嘅<rt>ge</rt></ruby>。</p>
+    <p class="md" lang="zh">另一方面，现在香港的语言环境，两文三语并存，学生要懂中英文、广东话和普通话，本来已经用很多时间在学习语言上。太早用英文教科目，小朋友的英文都还没学好，先生讲的东西他都听不明白。所以我个人是支持母语教学的。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="412.38" tabindex="0">
+    <div class="line-head"><span class="speaker">黃友中</span></div>
+    <p class="cn"><ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>將近<rt>jēunggahn</rt></ruby><ruby>畢業<rt>bātyihp</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>學生<rt>hohksāang</rt></ruby><ruby>而家<rt>yìhgā</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>覺得<rt>gokdāk</rt></ruby><ruby>好迷惘<rt>hóumàihmóhng</rt></ruby>，<ruby>因為<rt>yānwaih</rt></ruby><ruby>就算<rt>jauhsyun</rt></ruby><ruby>大學<rt>daaihhohk</rt></ruby><ruby>畢業<rt>bātyihp</rt></ruby><ruby>都好<rt>dōuhóu</rt></ruby><ruby>難<rt>nàahn</rt></ruby><ruby>揾<rt>wan</rt></ruby><ruby>倒嘢<rt>dóuyéh</rt></ruby><ruby>做<rt>jouh</rt></ruby>。<ruby>萬零<rt>maahnlìhng</rt></ruby><ruby>蚊<rt>mān</rt></ruby><ruby>寫字樓工<rt>séjihlàuhgūng</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>爭崩頭<rt>jaang bāng tàuh</rt></ruby>。<ruby>政府<rt>jingfú</rt></ruby><ruby>工<rt>gūng</rt></ruby><ruby>更加<rt>ganggā</rt></ruby><ruby>唔使<rt>msái</rt></ruby><ruby>諗<rt>nám</rt></ruby>，<ruby>連<rt>lìhn</rt></ruby><ruby>回流<rt>wùihlàuh</rt></ruby><ruby>返嚟<rt>fāanlàih</rt></ruby><ruby>嗰<rt>gó</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>人<rt>yàhn</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>睺住<rt>hāujyuh</rt></ruby><ruby>政府<rt>jingfú</rt></ruby><ruby>工<rt>gūng</rt></ruby>，<ruby>噉<rt>gám</rt></ruby><ruby>人哋<rt>yàhndeih</rt></ruby><ruby>梗係<rt>gánghaih</rt></ruby><ruby>請浸過鹹水<rt>chíngjamgwohàahmséui</rt></ruby><ruby>嗰<rt>gó</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>啦<rt>lā</rt></ruby>。</p>
+    <p class="md" lang="zh">我们快要毕业的学生现在就觉得很迷惘，因为就算大学毕业都很难找到工作。一万块的写字楼工作都挤破头。政府工作更加不用想，连回流回来的那些人都盯着政府工，那人家当然是请那些喝过咸水（留过学）的啦。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="437.59" tabindex="0">
+    <div class="line-head"><span class="speaker">羅文輝</span></div>
+    <p class="cn"><ruby>噉<rt>gám</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>係咪<rt>haihmī</rt></ruby><ruby>一定<rt>yātdihng</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>做<rt>jouh</rt></ruby><ruby>返<rt>fáan</rt></ruby><ruby>本行<rt>búnhòhng</rt></ruby>，<ruby>所以<rt>sóyíh</rt></ruby><ruby>先至<rt>sīnji</rt></ruby><ruby>揾<rt>wan</rt></ruby><ruby>唔倒<rt>mdóu</rt></ruby><ruby>呀<rt>ā</rt></ruby>？</p>
+    <p class="md" lang="zh">那你是不是一定要做回本行，所以才找不到呀？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="443.42" tabindex="0">
+    <div class="line-head"><span class="speaker">黃友中</span></div>
+    <p class="cn"><ruby>做<rt>jouh</rt></ruby><ruby>唔返<rt>mfáan</rt></ruby><ruby>本行<rt>búnhòhng</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>預咗<rt>yuhjó</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>嘞<rt>lāak</rt></ruby>。<ruby>而家<rt>yìhgā</rt></ruby><ruby>問題<rt>mahntàih</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>根本<rt>gānbún</rt></ruby><ruby>冇<rt>móuh</rt></ruby><ruby>工<rt>gūng</rt></ruby><ruby>俾<rt>béi</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>做<rt>jouh</rt></ruby>。<ruby>就算<rt>jauhsyun</rt></ruby><ruby>做<rt>jouh</rt></ruby><ruby>地盤<rt>deihpùhn</rt></ruby><ruby>工人<rt>gūngyàhn</rt></ruby>，<ruby>人哋<rt>yàhndeih</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>嫌<rt>yìhm</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>經驗<rt>gīngyihm</rt></ruby><ruby>唔夠<rt>mgau</rt></ruby>。<ruby>如果<rt>yùhgwó</rt></ruby><ruby>貸款<rt>taaifún</rt></ruby><ruby>讀書<rt>duhksȳu</rt></ruby><ruby>仲死<rt>juhngséi</rt></ruby>，<ruby>未<rt>meih</rt></ruby><ruby>揾錢<rt>wánchín</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>爭落成身債<rt>jaanglohk sèuhng sān jaai</rt></ruby>，<ruby>都<rt>dōu</rt></ruby><ruby>唔知<rt>mjī</rt></ruby><ruby>讀<rt>duhk</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>多書為<rt>dōsȳuwaih</rt></ruby><ruby>乜<rt>māt</rt></ruby>。</p>
+    <p class="md" lang="zh">做不回本行就预料到了。现在问题是根本没有工作给你做。就算做地盘工人，人家都嫌你经验不够。如果贷款读书更惨，还没赚钱就欠下一身债，都不知道读这么多书为了什么。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="463.22" tabindex="0">
+    <div class="line-head"><span class="speaker">周美英</span></div>
+    <p class="cn"><ruby>又<rt>yauh</rt></ruby><ruby>唔<rt>m</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>噉<rt>gám</rt></ruby><ruby>講<rt>góng</rt></ruby>。<ruby>讀書<rt>duhksȳu</rt></ruby><ruby>都係<rt>dōuhaih</rt></ruby><ruby>為咗<rt>waihjó</rt></ruby><ruby>提升<rt>tàihsīng</rt></ruby><ruby>自己<rt>jihgéi</rt></ruby><ruby>啫<rt>jē</rt></ruby>，<ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>長遠<rt>chèuhngyúhn</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>睇<rt>tái</rt></ruby><ruby>吖<rt>ā</rt></ruby><ruby>嘛<rt>ma</rt></ruby>。</p>
+    <p class="md" lang="zh">又不可以这样说。读书也都是为了提升自己而已，我们要长远一点看嘛。</p>
+  </article>
+</div>
+</section>
+<section class="section" id="vocab">
+  <h2 class="section-title" id="vocab-title">2.1 生詞</h2>
+  <audio data-section="vocab" preload="none" src="../../audio/intermediate/Lesson10_2.mp3"></audio>
+<div class="table-wrap" role="region" aria-labelledby="vocab">
+<table class="tbl-3">
+<colgroup><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th><th scope="col">釋義</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="vocab" data-start="8.87" tabindex="0"><th class="word" scope="row">學童</th><td class="jyutping" style='--label:"粵拼"'>hohktùhng</td><td class="meaning" style='--label:"釋義"'>學齡兒童</td></tr>
+    <tr data-audio="vocab" data-start="14.44" tabindex="0"><th class="word" scope="row">標青</th><td class="jyutping" style='--label:"粵拼"'>bīuchēng</td><td class="meaning" style='--label:"釋義"'>出色</td></tr>
+    <tr data-audio="vocab" data-start="17.92" tabindex="0"><th class="word" scope="row">公帑</th><td class="jyutping" style='--label:"粵拼"'>gūngtóng</td><td class="meaning" style='--label:"釋義"'>政府的資金</td></tr>
+    <tr data-audio="vocab" data-start="25.69" tabindex="0"><th class="word" scope="row">驚住</th><td class="jyutping" style='--label:"粵拼"'>gīngjyuh</td><td class="meaning" style='--label:"釋義"'>生怕</td></tr>
+    <tr data-audio="vocab" data-start="31.48" tabindex="0"><th class="word" scope="row">刨書</th><td class="jyutping" style='--label:"粵拼"'>pàauhsȳu</td><td class="meaning" style='--label:"釋義"'>啃書</td></tr>
+    <tr data-audio="vocab" data-start="37.40" tabindex="0"><th class="word" scope="row">拚命</th><td class="jyutping" style='--label:"粵拼"'>bokmehng</td><td class="meaning" style='--label:"釋義"'>不顧一切</td></tr>
+    <tr data-audio="vocab" data-start="43.04" tabindex="0"><th class="word" scope="row">捱更抵夜</th><td class="jyutping" style='--label:"粵拼"'>ngaaih gāang dái yeh</td><td class="meaning" style='--label:"釋義"'>開夜車，熬夜</td></tr>
+    <tr data-audio="vocab" data-start="47.36" tabindex="0"><th class="word" scope="row">抵</th><td class="jyutping" style='--label:"粵拼"'>dái</td><td class="meaning" style='--label:"釋義"'>忍受</td></tr>
+    <tr data-audio="vocab" data-start="55.75" tabindex="0"><th class="word" scope="row">沙紙</th><td class="jyutping" style='--label:"粵拼"'>sāají</td><td class="meaning" style='--label:"釋義"'>文憑，證書</td></tr>
+    <tr data-audio="vocab" data-start="61.49" tabindex="0"><th class="word" scope="row">得個“講”字</th><td class="jyutping" style='--label:"粵拼"'>dāk go “góng” jih</td><td class="meaning" style='--label:"釋義"'>光說不做</td></tr>
+    <tr data-audio="vocab" data-start="68.09" tabindex="0"><th class="word" scope="row">補習先生</th><td class="jyutping" style='--label:"粵拼"'>bóujaahpsīnsāang</td><td class="meaning" style='--label:"釋義"'>家教</td></tr>
+    <tr data-audio="vocab" data-start="74.47" tabindex="0"><th class="word" scope="row">講返轉頭</th><td class="jyutping" style='--label:"粵拼"'>góngfāanjyuntàuh</td><td class="meaning" style='--label:"釋義"'>話說回來</td></tr>
+    <tr data-audio="vocab" data-start="81.33" tabindex="0"><th class="word" scope="row">貼士</th><td class="jyutping" style='--label:"粵拼"'>tīpsí</td><td class="meaning" style='--label:"釋義"'>提示；小費</td></tr>
+    <tr data-audio="vocab" data-start="87.98" tabindex="0"><th class="word" scope="row">唔單止</th><td class="jyutping" style='--label:"粵拼"'>m dāanjí</td><td class="meaning" style='--label:"釋義"'>不但，不只</td></tr>
+    <tr data-audio="vocab" data-start="95.29" tabindex="0"><th class="word" scope="row">派</th><td class="jyutping" style='--label:"粵拼"'>paai</td><td class="meaning" style='--label:"釋義"'>分發</td></tr>
+    <tr data-audio="vocab" data-start="101.94" tabindex="0"><th class="word" scope="row">睇怕</th><td class="jyutping" style='--label:"粵拼"'>táipa</td><td class="meaning" style='--label:"釋義"'>恐怕</td></tr>
+    <tr data-audio="vocab" data-start="108.83" tabindex="0"><th class="word" scope="row">岌頭</th><td class="jyutping" style='--label:"粵拼"'>ngahptàuh</td><td class="meaning" style='--label:"釋義"'>點頭</td></tr>
+    <tr data-audio="vocab" data-start="118.14" tabindex="0"><th class="word" scope="row">減低</th><td class="jyutping" style='--label:"粵拼"'>gáamdāi</td><td class="meaning" style='--label:"釋義"'>減少，減小，減輕</td></tr>
+    <tr data-audio="vocab" data-start="123.93" tabindex="0"><th class="word" scope="row">追唔倒</th><td class="jyutping" style='--label:"粵拼"'>jēuimdóu</td><td class="meaning" style='--label:"釋義"'>跟不上</td></tr>
+    <tr data-audio="vocab" data-start="130.72" tabindex="0"><th class="word" scope="row">唔怪得</th><td class="jyutping" style='--label:"粵拼"'>m gwaaidāk</td><td class="meaning" style='--label:"釋義"'>怪不得</td></tr>
+    <tr data-audio="vocab" data-start="137.75" tabindex="0"><th class="word" scope="row">幾大</th><td class="jyutping" style='--label:"粵拼"'>géidaaih</td><td class="meaning" style='--label:"釋義"'>無論如何</td></tr>
+    <tr data-audio="vocab" data-start="144.14" tabindex="0"><th class="word" scope="row">寫字樓工</th><td class="jyutping" style='--label:"粵拼"'>séjihlàuhgūng</td><td class="meaning" style='--label:"釋義"'>文職工作</td></tr>
+    <tr data-audio="vocab" data-start="151.16" tabindex="0"><th class="word" scope="row">爭崩頭</th><td class="jyutping" style='--label:"粵拼"'>jaang bāng tàuh</td><td class="meaning" style='--label:"釋義"'>擠破頭</td></tr>
+    <tr data-audio="vocab" data-start="155.66" tabindex="0"><th class="word" scope="row">崩</th><td class="jyutping" style='--label:"粵拼"'>bāng</td><td class="meaning" style='--label:"釋義"'>缺，破</td></tr>
+    <tr data-audio="vocab" data-start="164.47" tabindex="0"><th class="word" scope="row">回流</th><td class="jyutping" style='--label:"粵拼"'>wùihlàuh</td><td class="meaning" style='--label:"釋義"'>外出求學或謀生的人回來定居</td></tr>
+    <tr data-audio="vocab" data-start="169.04" tabindex="0"><th class="word" scope="row">睺住</th><td class="jyutping" style='--label:"粵拼"'>hāujyuh</td><td class="meaning" style='--label:"釋義"'>盯着；虎視眈眈</td></tr>
+    <tr data-audio="vocab" data-start="177.00" tabindex="0"><th class="word" scope="row">浸鹹水</th><td class="jyutping" style='--label:"粵拼"'>jam hàahmséui</td><td class="meaning" style='--label:"釋義"'>去海外鍍金</td></tr>
+    <tr data-audio="vocab" data-start="184.08" tabindex="0"><th class="word" scope="row">預咗</th><td class="jyutping" style='--label:"粵拼"'>yuhjó</td><td class="meaning" style='--label:"釋義"'>有思想準備</td></tr>
+    <tr data-audio="vocab" data-start="191.03" tabindex="0"><th class="word" scope="row">地盤</th><td class="jyutping" style='--label:"粵拼"'>deihpùhn</td><td class="meaning" style='--label:"釋義"'>建築工地</td></tr>
+    <tr data-audio="vocab" data-start="195.17" tabindex="0"><th class="word" scope="row">死</th><td class="jyutping" style='--label:"粵拼"'>séi</td><td class="meaning" style='--label:"釋義"'>慘，糟</td></tr>
+    <tr data-audio="vocab" data-start="204.01" tabindex="0"><th class="word" scope="row">爭落成身債</th><td class="jyutping" style='--label:"粵拼"'>jaanglohk sèuhng sān jaai</td><td class="meaning" style='--label:"釋義"'>欠下一屁股債</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section class="section" id="difficult">
+  <h2 class="section-title" id="difficult-title">2.2 難讀字詞</h2>
+  <audio data-section="difficult" preload="none" src="../../audio/intermediate/Lesson10_3.mp3"></audio>
+<div class="table-wrap" role="region" aria-labelledby="difficult">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">字詞</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="difficult" data-start="4.39" tabindex="0"><th class="word" scope="row">強迫教育</th><td class="jyutping" style='--label:"粵拼"'>kéuhngbīkgaauyuhk</td></tr>
+    <tr data-audio="difficult" data-start="10.18" tabindex="0"><th class="word" scope="row">深造</th><td class="jyutping" style='--label:"粵拼"'>sāmchou</td></tr>
+    <tr data-audio="difficult" data-start="14.94" tabindex="0"><th class="word" scope="row">文憑</th><td class="jyutping" style='--label:"粵拼"'>màhnpàhng</td></tr>
+    <tr data-audio="difficult" data-start="21.79" tabindex="0"><th class="word" scope="row">撥款</th><td class="jyutping" style='--label:"粵拼"'>buhtfún</td></tr>
+    <tr data-audio="difficult" data-start="25.55" tabindex="0"><th class="word" scope="row">自給</th><td class="jyutping" style='--label:"粵拼"'>jihkāp</td></tr>
+    <tr data-audio="difficult" data-start="34.49" tabindex="0"><th class="word" scope="row">矛盾</th><td class="jyutping" style='--label:"粵拼"'>màauhtéuhn</td></tr>
+    <tr data-audio="difficult" data-start="39.91" tabindex="0"><th class="word" scope="row">競爭</th><td class="jyutping" style='--label:"粵拼"'>gihngjāng</td></tr>
+    <tr data-audio="difficult" data-start="46.93" tabindex="0"><th class="word" scope="row">填鴨式</th><td class="jyutping" style='--label:"粵拼"'>tìhnaapsīk</td></tr>
+    <tr data-audio="difficult" data-start="54.38" tabindex="0"><th class="word" scope="row">迷惘</th><td class="jyutping" style='--label:"粵拼"'>màihmóhng</td></tr>
+    <tr data-audio="difficult" data-start="61.63" tabindex="0"><th class="word" scope="row">貸款</th><td class="jyutping" style='--label:"粵拼"'>taaifún</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section class="section" id="extra">
+  <h2 class="section-title" id="extra-title">3 附加詞彙</h2>
+  <audio data-section="extra" preload="none" src="../../audio/intermediate/Lesson10_4.mp3"></audio>
+<h3 id="extra-1">3.1 香港知名大學及中學校名：a. 大學</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-1">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="extra" data-start="16.34" tabindex="0"><th class="word" scope="row">香港大學</th><td class="jyutping" style='--label:"粵拼"'>hēunggóngdaaihhohk</td></tr>
+    <tr data-audio="extra" data-start="19.40" tabindex="0"><th class="word" scope="row">香港中文大學</th><td class="jyutping" style='--label:"粵拼"'>hēunggóng jūngmàhn daaihhohk</td></tr>
+    <tr data-audio="extra" data-start="23.53" tabindex="0"><th class="word" scope="row">香港科技大學</th><td class="jyutping" style='--label:"粵拼"'>hēunggóng fōgeih daaihhohk</td></tr>
+    <tr data-audio="extra" data-start="27.59" tabindex="0"><th class="word" scope="row">香港理工大學</th><td class="jyutping" style='--label:"粵拼"'>hēunggóng léihgūng daaihhohk</td></tr>
+    <tr data-audio="extra" data-start="31.74" tabindex="0"><th class="word" scope="row">香港城市大學</th><td class="jyutping" style='--label:"粵拼"'>hēunggóng sìhngsíh daaihhohk</td></tr>
+    <tr data-audio="extra" data-start="36.00" tabindex="0"><th class="word" scope="row">浸會大學</th><td class="jyutping" style='--label:"粵拼"'>jamwuihdaaihhohk</td></tr>
+    <tr data-audio="extra" data-start="39.13" tabindex="0"><th class="word" scope="row">嶺南大學</th><td class="jyutping" style='--label:"粵拼"'>líhngnàahmdaaihhohk</td></tr>
+    <tr data-audio="extra" data-start="42.41" tabindex="0"><th class="word" scope="row">香港教育學院</th><td class="jyutping" style='--label:"粵拼"'>hēunggóng gaauyuhk hohkyún</td></tr>
+    <tr data-audio="extra" data-start="46.48" tabindex="0"><th class="word" scope="row">公開大學</th><td class="jyutping" style='--label:"粵拼"'>gūnghōidaaihhohk</td></tr>
+    <tr data-audio="extra" data-start="49.50" tabindex="0"><th class="word" scope="row">香港樹仁大學</th><td class="jyutping" style='--label:"粵拼"'>hēunggóng syuhyàhn daaihhohk</td></tr>
+    <tr data-audio="extra" data-start="53.32" tabindex="0"><th class="word" scope="row">珠海學院</th><td class="jyutping" style='--label:"粵拼"'>jȳuhóihohkyún</td></tr>
+    <tr data-audio="extra" data-start="56.40" tabindex="0"><th class="word" scope="row">香港演藝學院</th><td class="jyutping" style='--label:"粵拼"'>hēunggóng yínngaih hohkyún</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="extra-2">3.1 香港知名大學及中學校名：b. 中學</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-2">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="extra" data-start="63.51" tabindex="0"><th class="word" scope="row">喇沙書院</th><td class="jyutping" style='--label:"粵拼"'>LaaSā Syūyún</td></tr>
+    <tr data-audio="extra" data-start="66.91" tabindex="0"><th class="word" scope="row">拔萃男／女書院</th><td class="jyutping" style='--label:"粵拼"'>Bahtchuih Nàahm／Neuih Syūyún</td></tr>
+    <tr data-audio="extra" data-start="70.76" tabindex="0"><th class="word" scope="row">聖保祿學校</th><td class="jyutping" style='--label:"粵拼"'>Sing Bóuluhk Hohkhaauh</td></tr>
+    <tr data-audio="extra" data-start="74.32" tabindex="0"><th class="word" scope="row">聖若瑟英文書院</th><td class="jyutping" style='--label:"粵拼"'>Sing Yeuhksāt Yīngmáhn Syūyún</td></tr>
+    <tr data-audio="extra" data-start="78.22" tabindex="0"><th class="word" scope="row">屯門官立中學</th><td class="jyutping" style='--label:"粵拼"'>Tyùhnmùhn Gūnlahp Jūnghohk</td></tr>
+    <tr data-audio="extra" data-start="81.83" tabindex="0"><th class="word" scope="row">佛教善德英文中學</th><td class="jyutping" style='--label:"粵拼"'>Fahtgaau Sihndak Yīngmáhn Jūnghohk</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="extra-3">3.2 與學校生活相關的用語</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-3">
+<table class="tbl-3">
+<colgroup><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th><th scope="col">釋義</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="extra" data-start="89.84" tabindex="0"><th class="word" scope="row">升學</th><td class="jyutping" style='--label:"粵拼"'>sīnghohk</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="96.58" tabindex="0"><th class="word" scope="row">升中</th><td class="jyutping" style='--label:"粵拼"'>sīngjūng</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="99.21" tabindex="0"><th class="word" scope="row">報讀</th><td class="jyutping" style='--label:"粵拼"'>bouduhk</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="101.90" tabindex="0"><th class="word" scope="row">派位</th><td class="jyutping" style='--label:"粵拼"'>paaiwaih</td><td class="meaning" style='--label:"釋義"'>分配學位</td></tr>
+    <tr data-audio="extra" data-start="104.45" tabindex="0"><th class="word" scope="row">升班</th><td class="jyutping" style='--label:"粵拼"'>sīngbāan</td><td class="meaning" style='--label:"釋義"'>升級</td></tr>
+    <tr data-audio="extra" data-start="106.94" tabindex="0"><th class="word" scope="row">跳班</th><td class="jyutping" style='--label:"粵拼"'>tiubāan</td><td class="meaning" style='--label:"釋義"'>跳級</td></tr>
+    <tr data-audio="extra" data-start="109.20" tabindex="0"><th class="word" scope="row">留班</th><td class="jyutping" style='--label:"粵拼"'>làuhbāan</td><td class="meaning" style='--label:"釋義"'>留級</td></tr>
+    <tr data-audio="extra" data-start="111.64" tabindex="0"><th class="word" scope="row">冧班</th><td class="jyutping" style='--label:"粵拼"'>làhmbāan</td><td class="meaning" style='--label:"釋義"'>重讀</td></tr>
+    <tr data-audio="extra" data-start="112.63" tabindex="0"><th class="word" scope="row">上堂</th><td class="jyutping" style='--label:"粵拼"'>séuhngtòhng</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="117.24" tabindex="0"><th class="word" scope="row">小息</th><td class="jyutping" style='--label:"粵拼"'>síusīk</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="147.73" tabindex="0"><th class="word" scope="row">轉堂</th><td class="jyutping" style='--label:"粵拼"'>jyuntòhng</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="166.92" tabindex="0"><th class="word" scope="row">落堂</th><td class="jyutping" style='--label:"粵拼"'>lohktòhng</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="114.64" tabindex="0"><th class="word" scope="row">備課</th><td class="jyutping" style='--label:"粵拼"'>beihfo</td><td class="meaning" style='--label:"釋義"'>（教師）備課；（學生）預習</td></tr>
+    <tr data-audio="extra" data-start="127.46" tabindex="0"><th class="word" scope="row">聽書</th><td class="jyutping" style='--label:"粵拼"'>tēngsȳu</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="129.58" tabindex="0"><th class="word" scope="row">溫書</th><td class="jyutping" style='--label:"粵拼"'>wānsȳu</td><td class="meaning" style='--label:"釋義"'>溫習，複習</td></tr>
+    <tr data-audio="extra" data-start="132.03" tabindex="0"><th class="word" scope="row">講書</th><td class="jyutping" style='--label:"粵拼"'>góngsȳu</td><td class="meaning" style='--label:"釋義"'>講課</td></tr>
+    <tr data-audio="extra" data-start="134.67" tabindex="0"><th class="word" scope="row">改簿</th><td class="jyutping" style='--label:"粵拼"'>góibóu</td><td class="meaning" style='--label:"釋義"'>改作業</td></tr>
+    <tr data-audio="extra" data-start="137.43" tabindex="0"><th class="word" scope="row">改文</th><td class="jyutping" style='--label:"粵拼"'>góimàhn</td><td class="meaning" style='--label:"釋義"'>改作文</td></tr>
+    <tr data-audio="extra" data-start="140.00" tabindex="0"><th class="word" scope="row">抄筆記</th><td class="jyutping" style='--label:"粵拼"'>chāaubātgei</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="142.81" tabindex="0"><th class="word" scope="row">默書</th><td class="jyutping" style='--label:"粵拼"'>mahksȳu</td><td class="meaning" style='--label:"釋義"'>默寫；聽寫</td></tr>
+    <tr data-audio="extra" data-start="145.31" tabindex="0"><th class="word" scope="row">背書</th><td class="jyutping" style='--label:"粵拼"'>buihsȳu</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="146.25" tabindex="0"><th class="word" scope="row">貼堂</th><td class="jyutping" style='--label:"粵拼"'>tiptòhng</td><td class="meaning" style='--label:"釋義"'>優秀作業貼在課堂上展覽</td></tr>
+    <tr data-audio="extra" data-start="150.25" tabindex="0"><th class="word" scope="row">作弊</th><td class="jyutping" style='--label:"粵拼"'>jokbaih</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="152.93" tabindex="0"><th class="word" scope="row">通水</th><td class="jyutping" style='--label:"粵拼"'>tūngséui</td><td class="meaning" style='--label:"釋義"'>洩露考題或答案</td></tr>
+    <tr data-audio="extra" data-start="155.66" tabindex="0"><th class="word" scope="row">出貓</th><td class="jyutping" style='--label:"粵拼"'>chēutmāau</td><td class="meaning" style='--label:"釋義"'>作弊</td></tr>
+    <tr data-audio="extra" data-start="158.44" tabindex="0"><th class="word" scope="row">請槍</th><td class="jyutping" style='--label:"粵拼"'>chéngchēung</td><td class="meaning" style='--label:"釋義"'>請槍手</td></tr>
+    <tr data-audio="extra" data-start="161.20" tabindex="0"><th class="word" scope="row">訓導</th><td class="jyutping" style='--label:"粵拼"'>fandouh</td><td class="meaning" style='--label:"釋義"'>批評教育</td></tr>
+    <tr data-audio="extra" data-start="163.98" tabindex="0"><th class="word" scope="row">罰抄書</th><td class="jyutping" style='--label:"粵拼"'>fahtchāausȳu</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="165.35" tabindex="0"><th class="word" scope="row">留堂</th><td class="jyutping" style='--label:"粵拼"'>làuhtòhng</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="169.36" tabindex="0"><th class="word" scope="row">記過</th><td class="jyutping" style='--label:"粵拼"'>geigwo</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="171.65" tabindex="0"><th class="word" scope="row">開除</th><td class="jyutping" style='--label:"粵拼"'>hōichèuih</td><td class="meaning" style='--label:"釋義"'></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="extra-4">3.3 文具及辦公用品</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-4">
+<table class="tbl-3">
+<colgroup><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th><th scope="col">釋義</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="extra" data-start="182.36" tabindex="0"><th class="word" scope="row">墨水筆</th><td class="jyutping" style='--label:"粵拼"'>mahkséuibāt</td><td class="meaning" style='--label:"釋義"'>鋼筆</td></tr>
+    <tr data-audio="extra" data-start="184.88" tabindex="0"><th class="word" scope="row">原子筆</th><td class="jyutping" style='--label:"粵拼"'>yùhnjíbāt</td><td class="meaning" style='--label:"釋義"'>圓珠筆</td></tr>
+    <tr data-audio="extra" data-start="187.56" tabindex="0"><th class="word" scope="row">鉛筆</th><td class="jyutping" style='--label:"粵拼"'>yùhnbāt</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="190.05" tabindex="0"><th class="word" scope="row">擦紙膠</th><td class="jyutping" style='--label:"粵拼"'>chaatjígāau</td><td class="meaning" style='--label:"釋義"'>橡皮</td></tr>
+    <tr data-audio="extra" data-start="193.02" tabindex="0"><th class="word" scope="row">間尺</th><td class="jyutping" style='--label:"粵拼"'>gaanchék</td><td class="meaning" style='--label:"釋義"'>尺子</td></tr>
+    <tr data-audio="extra" data-start="195.73" tabindex="0"><th class="word" scope="row">筆刨</th><td class="jyutping" style='--label:"粵拼"'>bātpáau</td><td class="meaning" style='--label:"釋義"'>削筆刀，捲筆刀</td></tr>
+    <tr data-audio="extra" data-start="198.24" tabindex="0"><th class="word" scope="row">書籤</th><td class="jyutping" style='--label:"粵拼"'>sȳuchīm</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="201.13" tabindex="0"><th class="word" scope="row">文件袋</th><td class="jyutping" style='--label:"粵拼"'>màhngihndoih</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="204.06" tabindex="0"><th class="word" scope="row">快勞夾</th><td class="jyutping" style='--label:"粵拼"'>faailòuhgaap</td><td class="meaning" style='--label:"釋義"'>文件夾</td></tr>
+    <tr data-audio="extra" data-start="206.89" tabindex="0"><th class="word" scope="row">鎅紙刀</th><td class="jyutping" style='--label:"粵拼"'>gaaijídōu</td><td class="meaning" style='--label:"釋義"'>裁紙刀</td></tr>
+    <tr data-audio="extra" data-start="210.25" tabindex="0"><th class="word" scope="row">鉸剪</th><td class="jyutping" style='--label:"粵拼"'>gaaujín</td><td class="meaning" style='--label:"釋義"'>剪刀</td></tr>
+    <tr data-audio="extra" data-start="213.06" tabindex="0"><th class="word" scope="row">塗改液</th><td class="jyutping" style='--label:"粵拼"'>tòuhgóiyihk</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="215.65" tabindex="0"><th class="word" scope="row">改正帶</th><td class="jyutping" style='--label:"粵拼"'>góijingdaai</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="218.25" tabindex="0"><th class="word" scope="row">膠紙</th><td class="jyutping" style='--label:"粵拼"'>gāaují</td><td class="meaning" style='--label:"釋義"'>透明膠</td></tr>
+    <tr data-audio="extra" data-start="220.70" tabindex="0"><th class="word" scope="row">膠水</th><td class="jyutping" style='--label:"粵拼"'>gāauséui</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="223.55" tabindex="0"><th class="word" scope="row">萬字夾</th><td class="jyutping" style='--label:"粵拼"'>maahnjihgāap</td><td class="meaning" style='--label:"釋義"'>迴紋針</td></tr>
+    <tr data-audio="extra" data-start="226.25" tabindex="0"><th class="word" scope="row">釘書機</th><td class="jyutping" style='--label:"粵拼"'>dēngsȳugēi</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="228.75" tabindex="0"><th class="word" scope="row">計數機</th><td class="jyutping" style='--label:"粵拼"'>gaisóugei</td><td class="meaning" style='--label:"釋義"'>計算器</td></tr>
+    <tr data-audio="extra" data-start="231.79" tabindex="0"><th class="word" scope="row">影印機</th><td class="jyutping" style='--label:"粵拼"'>yíngyangēi</td><td class="meaning" style='--label:"釋義"'>複印機</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section class="section" id="phonetic">
+  <h2 class="section-title" id="phonetic-title">4 語音練習：粵普韻母相異字例（3）</h2>
+  <audio data-section="phonetic" preload="none" src="../../audio/intermediate/Lesson10_5.mp3"></audio>
+<h3 id="phon-1">4.1 i — it（普→粵）</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-1">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="6.80" tabindex="0">必</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="6.80">bīt</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="8.52" tabindex="0">未必</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="8.52">meihbīt</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="10.83" tabindex="0">秩</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="10.83">diht</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="11.03" tabindex="0">秩序</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="11.03">dihtjeuih</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phon-2">4.2 i — ik（普→粵）</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-2">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="23.02" tabindex="0">逼</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="23.02">bīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="23.02" tabindex="0">逼害</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="23.02">bīkhoih</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="19.39" tabindex="0">碧</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="19.39">bīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="19.83" tabindex="0">小家碧玉</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="19.83">síugābīkyuhk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="26.48" tabindex="0">壁</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="26.48">bīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="29.62" tabindex="0">牆壁</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="29.62">chèuhngbīk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="30.52" tabindex="0">的</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="30.52">dīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="31.50" tabindex="0">目的</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="31.50">muhkdīk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="34.76" tabindex="0">敵</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="34.76">dihk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="35.77" tabindex="0">無敵</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="35.77">mòuhdihk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="38.70" tabindex="0">滴</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="38.70">dihk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="38.90" tabindex="0">一點一滴</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="38.90">yātdímyātdihk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="43.16" tabindex="0">迪</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="43.16">dihk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="45.03" tabindex="0">迪士尼</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="45.03">dihksihnèih</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="47.82" tabindex="0">即</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="47.82">jīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="49.38" tabindex="0">即刻</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="49.38">jīkhāk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="51.90" tabindex="0">積</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="51.90">jīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="53.48" tabindex="0">積勞成疾</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="53.48">jīklòuhsìhngjaht</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="56.00" tabindex="0">職</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="56.00">jīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="58.51" tabindex="0">職員</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="58.51">jīkyùhn</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="59.58" tabindex="0">籍</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="59.58">jihk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="62.41" tabindex="0">國籍</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="62.41">gwokjihk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="65.18" tabindex="0">極</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="65.18">gihk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="66.75" tabindex="0">積極</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="66.75">jīkgihk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="69.38" tabindex="0">激</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="69.38">gīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="70.76" tabindex="0">刺激</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="70.76">chigīk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="73.56" tabindex="0">擊</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="73.56">gīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="75.39" tabindex="0">打擊</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="75.39">dágīk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="78.32" tabindex="0">癖</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="78.32">pīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="79.78" tabindex="0">怪癖</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="79.78">gwaaipīk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="82.32" tabindex="0">闢</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="82.32">pīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="84.24" tabindex="0">開闢</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="84.24">hōipīk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="86.22" tabindex="0">戚</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="86.22">chīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="87.71" tabindex="0">親戚</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="87.71">chānchīk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="91.58" tabindex="0">斥</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="91.58">chīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="91.58" tabindex="0">斥責</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="91.58">chīkjaak</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="93.90" tabindex="0">適</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="93.90">sīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="95.12" tabindex="0">適應</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="95.12">sīkying</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="97.30" tabindex="0">息</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="97.30">sīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="98.72" tabindex="0">休息</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="98.72">yāusīk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="101.12" tabindex="0">析</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="101.12">sīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="102.48" tabindex="0">分析</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="102.48">fānsīk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="104.85" tabindex="0">惜</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="104.85">sīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="105.99" tabindex="0">可惜</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="105.99">hósīk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="109.86" tabindex="0">飾</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="109.86">sīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="110.17" tabindex="0">金飾</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="110.17">gāmsīk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="113.86" tabindex="0">釋</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="113.86">sīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="113.86" tabindex="0">如釋重負</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="113.86">yùhsīkjuhngfuh</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="117.08" tabindex="0">力</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="117.08">lihk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="118.15" tabindex="0">自食其力</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="118.15">jihsihkkèihlihk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="121.62" tabindex="0">歷</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="121.62">lihk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="123.02" tabindex="0">履歷</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="123.02">léihlihk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="126.50" tabindex="0">礫</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="126.50">līk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="126.50" tabindex="0">瓦礫</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="126.50">ngáhlīk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="128.96" tabindex="0">憶</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="128.96">yīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="130.14" tabindex="0">記憶</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="130.14">geiyīk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="132.36" tabindex="0">疫</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="132.36">yihk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="133.68" tabindex="0">瘟疫</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="133.68">wānyihk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="137.09" tabindex="0">譯</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="137.09">yihk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="137.09" tabindex="0">翻譯</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="137.09">fāanyihk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="139.98" tabindex="0">逆</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="139.98">yihk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="141.22" tabindex="0">大逆不道</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="141.22">daaihyihkbātdouh</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="142.94" tabindex="0">役</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="142.94">yihk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="145.87" tabindex="0">兵役</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="145.87">bīngyihk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="147.93" tabindex="0">易</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="147.93">yih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="147.93" tabindex="0">易經</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="147.93">yihgīng</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="153.16" tabindex="0">剔</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="153.16">tīk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="153.72" tabindex="0">挑剔</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="153.72">tīutīk</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phon-3">4.3 i — ut（普→粵）</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-3">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="160.73" tabindex="0">荸</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="160.73">buht</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="161.10" tabindex="0">荸薺</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="161.10">chìhgū</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phon-4">4.4 er — i（普→粵）</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-4">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="168.17" tabindex="0">二</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="168.17">yih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="168.17" tabindex="0">二十一</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="168.17">yihsahpyāt</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="170.81" tabindex="0">耳</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="170.81">yíh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="171.06" tabindex="0">耳仔</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="171.06">yíhjái</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="176.75" tabindex="0">兒</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="176.75">yìh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="176.75" tabindex="0">兒童</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="176.75">yìhtùhng</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="179.72" tabindex="0">爾</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="179.72">yíh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="179.98" tabindex="0">出爾反爾</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="179.98">chēutyíhfáanyíh</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="184.58" tabindex="0">而</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="184.58">yìh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="184.81" tabindex="0">而家</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="184.81">yìhgā</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<footer>粵語速成 中級教材 · 第10課 · Generated by LeoneZhu</footer>
+</div>
+<button id="global-stop" type="button" title="繼續播放" aria-label="繼續播放" data-state="paused">
+  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg>
+  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+</button>
+<button id="global-locate" type="button" title="定位到當前播放" aria-label="定位到當前播放"></button>
+<script>(function(){
+try{var m=location.pathname.match(/lessons\/[^\/]+\/ch\d\d\.html/);if(m){localStorage.setItem('visited:'+m[0],'1');localStorage.setItem('last-lesson',m[0])}}catch(e){}
+var audios={},list=[];
+Array.prototype.forEach.call(document.querySelectorAll('audio[data-section]'),function(a){audios[a.getAttribute('data-section')]=a;list.push(a)});
+var btn=document.getElementById('global-stop'),locateBtn=document.getElementById('global-locate'),playingSection=null,lastAudio=null,lastTarget=null;
+function updateBtn(){var playing=list.filter(function(a){return !a.paused}),any=playing.length>0;if(any){lastAudio=playing[0]}playingSection=any?playing[0].getAttribute('data-section'):null;btn.setAttribute('data-state',any?'playing':'paused');btn.setAttribute('aria-label',any?'暫停':'繼續播放');btn.title=any?'暫停':'繼續播放';updateLocate()}
+document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='AUDIO'){list.forEach(function(a){if(a!==e.target){a.pause()}})}},true);
+list.forEach(function(a){a.addEventListener('play',updateBtn);a.addEventListener('pause',updateBtn);a.addEventListener('ended',function(){var next=list[list.indexOf(a)+1];if(next){lastAudio=next;next.currentTime=0;next.play().catch(function(){})}updateBtn()})});
+btn.addEventListener('click',function(){var playing=list.filter(function(a){return !a.paused});if(playing.length){playing.forEach(function(a){a.pause()})}else if(lastAudio){lastAudio.play().catch(function(){})}});
+function seek(a,t){
+  var go=function(){if(a.seekable.length&&a.seekable.end(a.seekable.length-1)>=t){a.currentTime=t;a.play();return}var p=a.play();if(p&&p.catch){p.catch(function(){})}setTimeout(go,150)};
+  if(a.readyState>=1){go()}else{a.addEventListener('loadedmetadata',go,{once:true});a.load()}}
+var targets=Array.prototype.slice.call(document.querySelectorAll('[data-start][data-audio]'));
+var nav=document.querySelector('.nav');
+if(nav){var syncNav=function(){document.documentElement.style.setProperty('--nav-h',nav.offsetHeight+'px')};if(window.ResizeObserver){new ResizeObserver(syncNav).observe(nav)}window.addEventListener('resize',syncNav);syncNav()}
+var lastUserScroll=0;
+['wheel','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){lastUserScroll=Date.now()},{passive:true})});
+function reveal(el,force){if(!el||(!force&&Date.now()-lastUserScroll<2000)){return}var r=el.getBoundingClientRect(),top=Math.max(80,innerHeight*0.18),bottom=innerHeight*0.82;if(force||r.top<top||r.bottom>bottom){el.scrollIntoView({behavior:(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'center'})}}
+function updateLocate(){var el=currents[playingSection]||item;if(!playingSection||!el){locateBtn.style.display='none';return}var r=el.getBoundingClientRect(),top=(nav?nav.getBoundingClientRect().bottom:0)+8,bottom=innerHeight-88;locateBtn.style.display=(r.bottom>top&&r.top<bottom)?'none':'flex'}
+window.addEventListener('scroll',updateLocate,{passive:true});window.addEventListener('resize',updateLocate);
+targets.forEach(function(el){var a=audios[el.getAttribute('data-audio')],t=parseFloat(el.getAttribute('data-start'));if(!a||isNaN(t)){return}
+  el.classList.add('playable');
+  el.addEventListener('click',function(){lastTarget=el;lastAudio=a;seek(a,t)});
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();lastTarget=el;lastAudio=a;seek(a,t)}else if(e.key===' '){e.preventDefault();el._spaceDown=true}});
+  el.addEventListener('keyup',function(e){if(e.key===' '){e.preventDefault();if(!el._spaceDown){return}el._spaceDown=false;if(!a.paused){a.pause()}else if(lastTarget===el&&lastAudio===a&&a.currentTime>0){a.play().catch(function(){})}else{lastTarget=el;lastAudio=a;seek(a,t)}}});
+});
+var currents={};
+Object.keys(audios).filter(function(k){return k.indexOf('lesson')===0}).forEach(function(key){var lesson=audios[key];
+  var blocks=targets.filter(function(el){return el.getAttribute('data-audio')===key}),current=null;
+  function highlight(){var t=lesson.currentTime,act=null;if(!lesson.paused&&!lesson.ended){for(var i=blocks.length-1;i>=0;i--){if(t>=parseFloat(blocks[i].getAttribute('data-start'))-0.05){act=blocks[i];break}}}
+    if(act!==current&&(act||lesson.ended)){if(current){current.classList.remove('active')}current=act;currents[key]=current;if(current){current.classList.add('active');reveal(current)}updateLocate()}}
+  lesson.addEventListener('timeupdate',highlight);lesson.addEventListener('seeked',highlight);lesson.addEventListener('pause',highlight);lesson.addEventListener('ended',highlight);
+});
+var items=targets.filter(function(el){return el.tagName!=='ARTICLE'}),item=null;
+function highlightItem(){var act=null,tt=-Infinity;list.forEach(function(a){if(!a.paused){var t=a.currentTime;items.forEach(function(el){var s=parseFloat(el.getAttribute('data-start'));if(el.getAttribute('data-audio')===a.getAttribute('data-section')&&t>=s-0.05&&s>tt){act=el;tt=s}})}});
+  if(act&&act!==item){if(item){item.classList.remove('active')}item=act;item.classList.add('active');reveal(item);updateLocate()}}
+list.forEach(function(a){a.addEventListener('timeupdate',highlightItem);a.addEventListener('seeked',highlightItem);a.addEventListener('pause',highlightItem);a.addEventListener('ended',highlightItem)});
+locateBtn.addEventListener('click',function(){var el=currents[playingSection]||item;if(el){reveal(el,true)}else if(playingSection){var sec=document.getElementById(playingSection);if(sec){sec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}});
+updateBtn()})();</script>
+</body>
+</html>

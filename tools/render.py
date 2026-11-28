@@ -6,10 +6,10 @@ behaviour (one clip at a time, click a line to seek the lesson recording). Cours
 data dir, output dir, audio dir) are declared once in data/courses.json.
 
 Usage:
-  python3 tools/render.py data data/lessons/ch01.json [...]   # write <course out_dir>/chNN.html
+  python3 tools/render.py data data/intermediate/ch01.json [...]   # write <course out_dir>/chNN.html
   python3 tools/render.py index                               # write index.html from courses.json + lesson data
   python3 tools/render.py all                                 # every course + index
-  python3 tools/render.py extract lessons/ch01.html [...]      # legacy page -> data/lessons/chNN.json
+  python3 tools/render.py extract lessons/intermediate/ch01.html [...]      # legacy page -> data/intermediate/chNN.json
 """
 import glob
 import html
@@ -136,11 +136,12 @@ DEFAULT_NAV = {"lesson": "課文", "vocab": "生詞", "difficult": "難讀字詞
 def nav(course, present):
     """Sticky section nav: 目錄 + one link per rendered section (labels may be overridden per course)."""
     labels = {**DEFAULT_NAV, **course.get("nav_labels", {})}
-    return ('<nav class="nav" aria-label="課文章節">\n  <a href="../index.html">目錄</a>\n'
+    root = "../" * (course["out_dir"].count("/") + 1)
+    return (f'<nav class="nav" aria-label="課文章節">\n  <a href="{root}index.html">目錄</a>\n'
             + "".join(f'  <a href="#{k}">{labels[k]}</a>\n' for k in present) + "</nav>")
 
 JS = """<script>(function(){
-try{var m=location.pathname.match(/[^\\/]+\\/ch\\d\\d\\.html/);if(m){localStorage.setItem('visited:'+m[0],'1');localStorage.setItem('last-lesson',m[0])}}catch(e){}
+try{var m=location.pathname.match(/lessons\\/[^\\/]+\\/ch\\d\\d\\.html/);if(m){localStorage.setItem('visited:'+m[0],'1');localStorage.setItem('last-lesson',m[0])}}catch(e){}
 var audios={},list=[];
 Array.prototype.forEach.call(document.querySelectorAll('audio[data-section]'),function(a){audios[a.getAttribute('data-section')]=a;list.push(a)});
 var btn=document.getElementById('global-stop'),locateBtn=document.getElementById('global-locate'),playingSection=null,lastAudio=null,lastTarget=null;
@@ -197,7 +198,8 @@ def audio_el(course, n, key):
     k = course.get("audio_index", DEFAULT_AUDIO).get(key)
     if not k:
         return ""
-    return f'<audio data-section="{key}" preload="none" src="../{course["audio_dir"]}/Lesson{n:02d}_{k}.mp3"></audio>'
+    root = "../" * (course["out_dir"].count("/") + 1)
+    return f'<audio data-section="{key}" preload="none" src="{root}{course["audio_dir"]}/Lesson{n:02d}_{k}.mp3"></audio>'
 
 
 def page(course, n, title, body, nav_html):
@@ -620,7 +622,7 @@ def main(argv):
     elif mode == "extract":
         for p in argv[2:]:
             data = parse_legacy(p)
-            out = os.path.join(DATA, "lessons", f"ch{data['lesson']:02d}.json")
+            out = os.path.join(DATA, "intermediate", f"ch{data['lesson']:02d}.json")
             json.dump(data, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             print("extracted", out, f"blocks={len(data['blocks'])} vocab={len(data['vocab'])} extra={sum(len(s[1]) for s in data['extra'])} phonetic={sum(len(s[1]) for s in data['phonetic'])}")
 

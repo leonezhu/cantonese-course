@@ -1,6 +1,6 @@
 # 高級教材（《粵語速成 高級教材》）處理說明
 
-來源：`sources/cantonese_course_book_3.pdf`（210 頁掃描件，不入庫）+ `audio-advanced/LessonNN_1|2.mp3`（每課兩軌：課文一／課文二）。
+來源：`sources/cantonese_course_book_3.pdf`（210 頁掃描件，不入庫）+ `audio/advanced/LessonNN_1|2.mp3`（每課兩軌：課文一／課文二）。
 詞語、附加詞彙、語音練習沒有錄音，只有課文可點讀。
 
 ## 流程

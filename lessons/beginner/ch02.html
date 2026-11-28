@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>第2課 談校園活動 — 粵語速成 初級</title>
+<style>
+:root{ --fs-xs:.8125rem; --fs-sm:.875rem; --fs-md:.9375rem; --fs-base:1rem; --fs-body:1.0625rem; --fs-lg:1.25rem; --fs-xl:1.5rem; --fs-2xl:2rem;
+  --ink:#2a2a2a; --ink-2:#5a5a5a; --ink-3:#8c8c8c; --paper:#fdfcfa; --panel:#f5f4f0; --line:#e4e2dc; --line-2:#c9c7c0;
+  --accent:#b23b2e; --accent-soft:#f8ebe8; --nav-h:2.85rem; }
+*{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 1rem); scroll-padding-bottom:calc(4.5rem + env(safe-area-inset-bottom,0px)); }
+body{ margin:0; padding-bottom:env(safe-area-inset-bottom,0px); font-family:"Noto Serif TC","Source Han Serif TC","PMingLiu","Songti TC",serif; font-size:var(--fs-body); line-height:1.7; color:var(--ink); background:var(--paper); overflow-wrap:break-word; }
+.container{ max-width:50rem; min-inline-size:0; margin:0 auto; padding:0 1.25rem 3rem; }
+h1{ font-size:var(--fs-2xl); font-weight:700; line-height:1.3; text-align:center; margin:2.5rem 0 .5rem; text-wrap:balance; }
+.subtitle{ margin:0 0 2rem; text-align:center; font-size:var(--fs-sm); color:var(--ink-3); }
+.nav{ position:sticky; top:0; z-index:100; display:flex; flex-wrap:wrap; gap:.25rem 1.5rem; margin:0 -1.25rem 1rem; padding:.65rem 1.25rem; background:rgba(253,252,250,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); font-size:var(--fs-sm); }
+.nav a{ color:var(--ink-2); text-decoration:none; }
+.nav a:hover{ color:var(--accent); }
+.section{ min-inline-size:0; margin:3rem 0; scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 1rem); }
+.section-title{ margin:0 0 .75rem; padding-bottom:.5rem; font-size:var(--fs-xl); font-weight:600; line-height:1.3; border-bottom:2px solid var(--line-2); text-wrap:balance; }
+h3{ margin:1.75rem 0 .5rem; font-size:var(--fs-base); font-weight:600; line-height:1.4; color:var(--ink-2); }
+
+audio[data-section]{ display:none; }
+
+.dialogue{ display:grid; grid-template-columns:minmax(0,1fr); gap:.875rem; min-inline-size:0; }
+.line-block{ min-inline-size:0; max-inline-size:100%; overflow-wrap:anywhere; margin:0; padding:.8rem 1rem .9rem 1.1rem; background:var(--panel); border-inline-start:3px solid transparent; border-radius:0 .5rem .5rem 0; transition:background-color .2s, border-color .2s; }
+.line-block.active{ background:var(--accent-soft); border-inline-start-color:var(--accent); }
+.text-heading{ margin:.75rem 0 -.25rem; }
+.line-head{ margin-bottom:.1rem; }
+.speaker{ font-size:var(--fs-base); font-weight:600; color:var(--accent); }
+.playable{ cursor:pointer; }
+.line-block:focus-visible, tr[data-audio]:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+.cn{ min-inline-size:0; overflow-wrap:anywhere; margin:0; font-size:var(--fs-lg); line-height:1.75; }
+.cn ruby{ ruby-position:over; ruby-align:center; margin-inline:.04em; }
+.cn rt{ overflow-wrap:anywhere; font-size:.58em; font-family:inherit; font-weight:400; line-height:1.3; letter-spacing:0; color:var(--ink-2); }
+.md{ margin:.2rem 0 0; font-size:var(--fs-md); line-height:1.65; color:var(--ink-2); text-wrap:pretty; }
+.notes p{ margin:.5rem 0; }
+
+.table-wrap{ min-inline-size:0; max-width:100%; margin:0 0 1.5rem; border:1px solid var(--line); border-radius:.375rem; container-type:inline-size; }
+table{ width:100%; min-inline-size:0; border-collapse:separate; border-spacing:0; font-size:var(--fs-md); }
+th, td{ overflow-wrap:anywhere; padding:.45rem .8rem; line-height:1.5rem; text-align:start; vertical-align:top; border-bottom:1px solid var(--line); }
+thead th{ position:sticky; top:var(--nav-h); z-index:1; background:var(--panel); color:var(--ink-2); font-size:var(--fs-sm); font-weight:600; white-space:nowrap; border-bottom:1px solid var(--line-2); }
+tbody th{ font-size:var(--fs-base); font-weight:600; color:var(--ink); white-space:nowrap; }
+tbody tr:last-child > *{ border-bottom:0; }
+tbody tr:nth-child(even){ background:rgba(0,0,0,.02); }
+tbody tr:hover{ background:var(--accent-soft); }
+tbody tr.active{ background:var(--accent-soft); box-shadow:inset 3px 0 0 var(--accent); }
+tbody th.active, tbody td.active{ background:var(--accent-soft); }
+.jyutping{ color:var(--ink-2); font-size:var(--fs-sm); }
+.meaning{ color:var(--ink-2); }
+.tbl-2 col:nth-child(1){ width:40%; } .tbl-2 col:nth-child(2){ width:60%; }
+.tbl-3 col:nth-child(1){ width:30%; } .tbl-3 col:nth-child(2){ width:32%; } .tbl-3 col:nth-child(3){ width:38%; }
+.tbl-4 col:nth-child(1){ width:14%; } .tbl-4 col:nth-child(2){ width:30%; } .tbl-4 col:nth-child(3){ width:26%; } .tbl-4 col:nth-child(4){ width:30%; }
+@container (width < 30rem){
+  thead{ display:none; }
+  table, tbody, tr, th, td{ display:block; }
+  tr{ padding:.5rem .8rem; border-bottom:1px solid var(--line); }
+  tbody tr:last-child{ border-bottom:0; }
+  th, td{ padding:.1rem 0; border:0; }
+  tbody th{ font-size:var(--fs-body); white-space:normal; }
+  td.jyutping, td.meaning{ display:flex; gap:.6rem; }
+  td.jyutping::before, td.meaning::before{ content:var(--label, ""); flex:none; min-width:2.6rem; padding-top:.25rem; font-size:var(--fs-xs); font-weight:600; color:var(--ink-3); }
+  td:empty{ display:none; }
+}
+
+#global-stop{ position:fixed; right:calc(1.25rem + env(safe-area-inset-right,0px)); bottom:calc(1.25rem + env(safe-area-inset-bottom,0px)); display:flex; align-items:center; justify-content:center; min-width:2.75rem; min-height:2.75rem; aspect-ratio:1; padding:0; border:0; border-radius:50%; background:var(--accent); color:#fff; font-size:0; line-height:1; cursor:pointer; z-index:9999; box-shadow:0 .25rem .75rem rgba(0,0,0,.25); }
+#global-stop:hover{ background:#9a3025; }
+#global-stop svg{ width:1.15rem; height:1.15rem; fill:currentColor; pointer-events:none; }
+#global-stop .icon-play{ display:none; }
+#global-stop[data-state="paused"] .icon-pause{ display:none; }
+#global-stop[data-state="paused"] .icon-play{ display:block; }
+#global-locate{ position:fixed; right:calc(1.25rem + env(safe-area-inset-right,0px)); bottom:calc(4.75rem + env(safe-area-inset-bottom,0px)); display:none; align-items:center; justify-content:center; width:2.75rem; min-width:2.75rem; height:2.75rem; min-height:2.75rem; padding:0; border:1px solid var(--line-2); border-radius:50%; background:rgba(255,255,255,.96); color:var(--accent); font:inherit; font-size:0; cursor:pointer; z-index:9998; box-shadow:0 .25rem .75rem rgba(0,0,0,.18); }
+#global-locate::before{ content:"◎"; font-size:1.2rem; }
+#global-locate:hover{ border-color:var(--accent); }
+footer{ margin-top:4rem; padding:1.25rem 0; text-align:center; font-size:var(--fs-xs); color:var(--ink-3); }
+@media (max-width:40rem){
+  :root{ --nav-h:4.85rem; }
+  .nav{ position:fixed; top:env(safe-area-inset-top,0px); left:0; right:0; margin:0; padding:.65rem 1rem; gap:.25rem 1rem; }
+  .container{ padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 1rem); }
+  #global-stop{ left:auto; right:calc(1rem + env(safe-area-inset-right,0px)); transform:none; bottom:calc(.75rem + env(safe-area-inset-bottom,0px)); width:2.75rem; min-width:2.75rem; height:2.75rem; min-height:2.75rem; border-radius:50%; font-size:0; }
+  .cn{ line-height:1.65; }
+  .cn ruby{ margin-inline:0; }
+  .cn rt{ font-size:.48em; letter-spacing:-.035em; }
+  #global-locate{ right:calc(1rem + env(safe-area-inset-right,0px)); bottom:calc(4.5rem + env(safe-area-inset-bottom,0px)); }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>第2課 談校園活動</h1>
+<p class="subtitle">粵語速成 初級教材</p>
+<nav class="nav" aria-label="課文章節">
+  <a href="../../index.html">目錄</a>
+  <a href="#lesson">課文</a>
+  <a href="#vocab">詞語</a>
+  <a href="#extra">附加詞彙</a>
+  <a href="#phonetic">語音練習</a>
+  <a href="#phrases">短語練習</a>
+</nav>
+<section class="section" id="lesson">
+  <h2 class="section-title" id="lesson-title">1 課文</h2>
+  <audio data-section="lesson" preload="none" src="../../audio/beginner/Lesson02_1.mp3"></audio>
+<div class="dialogue">
+  <article class="line-block" data-audio="lesson" data-start="5.27" tabindex="0">
+    
+    <p class="cn"><ruby>上完<rt>seuhngyùhn</rt></ruby><ruby>廣東話<rt>gwóngdūngwá</rt></ruby><ruby>堂<rt>tòhng</rt></ruby>，<ruby>美美<rt>méihméih</rt></ruby><ruby>有啲<rt>yáuhdī</rt></ruby><ruby>癐癐哋<rt>guihguihdeih</rt></ruby>，<ruby>唔想<rt>mséung</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>快<rt>faai</rt></ruby><ruby>去<rt>heui</rt></ruby><ruby>温書<rt>wānsȳu</rt></ruby>，<ruby>就<rt>jauh</rt></ruby><ruby>約寶珍同<rt>yeukbóujāntùhng</rt></ruby><ruby>小燕去<rt>síuyinheui</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>宿舍<rt>sūkséh</rt></ruby><ruby>傾<rt>kīng</rt></ruby><ruby>嚇偈<rt>haakgái</rt></ruby>。</p>
+    <p class="md" lang="zh">上完了廣東話課，美美有點累，不想這麼快就去複習，就約了寶珍和小燕到她的宿舍聊天。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="16.20" tabindex="0">
+    
+    <p class="cn"><ruby>美美<rt>méihméih</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>同房<rt>tùhngfóng</rt></ruby><ruby>周麗<rt>jāulaih</rt></ruby><ruby>英都<rt>yīngdōu</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>度<rt>douh</rt></ruby>，<ruby>美美<rt>méihméih</rt></ruby>、<ruby>寶珍同<rt>bóujāntùhng</rt></ruby><ruby>小燕有<rt>síuyinyáuh</rt></ruby><ruby>好多<rt>hóudō</rt></ruby><ruby>多<rt>dō</rt></ruby><ruby>關於<rt>gwāanyū</rt></ruby><ruby>校園<rt>haauhyùhn</rt></ruby><ruby>生活<rt>sāngwuht</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>問題<rt>mahntàih</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>問麗英<rt>mahnlaihyīng</rt></ruby>。</p>
+    <p class="md" lang="zh">美美的同房周麗英也在，美美、寶珍和小燕有很多關於校園生活的問題要問麗英。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="26.20" tabindex="0">
+    <div class="line-head"><span class="speaker">寶珍</span></div>
+    <p class="cn"><ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>三個<rt>sāamgo</rt></ruby><ruby>都係<rt>dōuhaih</rt></ruby><ruby>嚟<rt>làih</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>呢<rt>nē</rt></ruby><ruby>間<rt>hàahn</rt></ruby><ruby>學校<rt>hohkhaauh</rt></ruby><ruby>唔係<rt>mhaih</rt></ruby><ruby>幾耐<rt>géinoih</rt></ruby>，<ruby>有<rt>yáuh</rt></ruby><ruby>好多<rt>hóudō</rt></ruby><ruby>嘢<rt>yéh</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>唔知<rt>mjī</rt></ruby>，<ruby>請<rt>chíng</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>多多<rt>dōdō</rt></ruby><ruby>指教<rt>jígaau</rt></ruby><ruby>喎<rt>wo</rt></ruby>。</p>
+    <p class="md" lang="zh">我倜𡈼倜𨚲是來這倜學校沒多久，有很多東西都不知道，請你多多指教啊。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="39.03" tabindex="0">
+    <div class="line-head"><span class="speaker">麗英</span></div>
+    <p class="cn"><ruby>唔好<rt>mhóu</rt></ruby><ruby>客氣啦<rt>haakheilā</rt></ruby>。</p>
+    <p class="md" lang="zh">不用客氣。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="40.63" tabindex="0">
+    
+    <p class="cn"><ruby>我<rt>ngóh</rt></ruby><ruby>而家<rt>yìhgā</rt></ruby><ruby>讀<rt>duhk</rt></ruby><ruby>緊三<rt>gánsāam</rt></ruby><ruby>年班<rt>nìhnbāan</rt></ruby>，<ruby>仲有<rt>juhngyáuh</rt></ruby><ruby>一年<rt>yātnìhn</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>畢業<rt>bātyihp</rt></ruby><ruby>喇<rt>la</rt></ruby>。</p>
+    <p class="md" lang="zh">我現在唸三業了。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="46.66" tabindex="0">
+    
+    <p class="cn"><ruby>校園<rt>haauhyùhn</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>生活<rt>sāngwuht</rt></ruby><ruby>真係<rt>jānhaih</rt></ruby><ruby>好多<rt>hóudō</rt></ruby><ruby>姿多彩<rt>jīdōchói</rt></ruby>。</p>
+    <p class="md" lang="zh">校園的生活真是多姿多彩。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="51.08" tabindex="0">
+    <div class="line-head"><span class="speaker">美美</span></div>
+    <p class="cn"><ruby>係<rt>haih</rt></ruby><ruby>嘞<rt>lāak</rt></ruby>，<ruby>麗英<rt>laihyīng</rt></ruby>，<ruby>你<rt>néih</rt></ruby><ruby>平時<rt>pìhngsìh</rt></ruby><ruby>上堂<rt>séuhngtòhng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>時閒<rt>sìhhàahn</rt></ruby><ruby>點<rt>dím</rt></ruby><ruby>呀<rt>ā</rt></ruby>？</p>
+    <p class="md" lang="zh">對了，麗英，你平常上課的時間是怎麼樣的？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="55.58" tabindex="0">
+    <div class="line-head"><span class="speaker">麗英</span></div>
+    <p class="cn"><ruby>最早<rt>jeuijóu</rt></ruby><ruby>一堂<rt>yāttòhng</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>上畫<rt>séuhngwá</rt></ruby><ruby>八點<rt>baatdím</rt></ruby><ruby>半<rt>bun</rt></ruby>，<ruby>最晏<rt>jeuiaan</rt></ruby><ruby>嗰<rt>gó</rt></ruby><ruby>堂<rt>tòhng</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>下畫<rt>hahwaahk</rt></ruby><ruby>六點半<rt>luhkdímbun</rt></ruby>。</p>
+    <p class="md" lang="zh">最早一節課是上午八點半，最晚那節課在下午</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="64.02" tabindex="0">
+    
+    <p class="cn"><ruby>唔<rt>m</rt></ruby><ruby>淨止<rt>jihngjí</rt></ruby><ruby>星期一<rt>sīngkèihyāt</rt></ruby><ruby>至五<rt>jińgh</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>上堂<rt>séuhngtòhng</rt></ruby>，<ruby>有時<rt>yáuhsìh</rt></ruby><ruby>禮拜六<rt>láihbaailuhk</rt></ruby><ruby>上晝<rt>seuhngjau</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>會<rt>wuih</rt></ruby><ruby>有堂<rt>yáuhtòhng</rt></ruby>，<ruby>不過<rt>bātgwo</rt></ruby><ruby>下書<rt>hahsȳu</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>多數<rt>dōsou</rt></ruby><ruby>冇<rt>móuh</rt></ruby>。</p>
+    <p class="md" lang="zh">六點半。不光是星期一到五都要上課，有的時候禮拜六上午也有課，不過下午很多時候沒課。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="78.47" tabindex="0">
+    <div class="line-head"><span class="speaker">小燕</span></div>
+    <p class="cn"><ruby>噉<rt>gám</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>邊度<rt>bīndouh</rt></ruby><ruby>上堂<rt>séuhngtòhng</rt></ruby><ruby>呀<rt>ā</rt></ruby>？</p>
+    <p class="md" lang="zh">那麼你在哪裏上課？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="81.47" tabindex="0">
+    <div class="line-head"><span class="speaker">麗英</span></div>
+    <p class="cn"><ruby>唔同<rt>mtùhng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>科目<rt>fōmuhk</rt></ruby>，<ruby>會<rt>wuih</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>唔同<rt>mtùhng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>地方<rt>deihfōng</rt></ruby><ruby>上堂<rt>séuhngtòhng</rt></ruby>。</p>
+    <p class="md" lang="zh">不同的科目，會在不同的地方上課。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="86.47" tabindex="0">
+    
+    <p class="cn"><ruby>學校<rt>hohkhaauh</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>地方<rt>deihfōng</rt></ruby><ruby>好大<rt>hóudaaih</rt></ruby>，<ruby>轉堂<rt>jyuntòhng</rt></ruby><ruby>嗰<rt>gó</rt></ruby><ruby>陣時<rt>jahnsìh</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>搭<rt>daap</rt></ruby><ruby>校巴<rt>haauhbā</rt></ruby>，<ruby>有時<rt>yáuhsìh</rt></ruby><ruby>落<rt>lohk</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>車<rt>chē</rt></ruby><ruby>仲要<rt>juhngyiu</rt></ruby><ruby>行路<rt>hàahnglouh</rt></ruby>，<ruby>真係<rt>jānhaih</rt></ruby><ruby>幾癐<rt>géiguih</rt></ruby><ruby>㗎<rt>ga</rt></ruby>。</p>
+    <p class="md" lang="zh">學校的地方很大，換課室的時候要坐校巴，有時候下車之後還要走路，真是挺累的。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="100.02" tabindex="0">
+    <div class="line-head"><span class="speaker">寶珍</span></div>
+    <p class="cn"><ruby>除咗<rt>chèuihjó</rt></ruby><ruby>讀書<rt>duhksȳu</rt></ruby><ruby>之外<rt>jīngoih</rt></ruby>，<ruby>學校<rt>hohkhaauh</rt></ruby><ruby>仲有<rt>juhngyáuh</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>乜<rt>māt</rt></ruby><ruby>嘢<rt>yéh</rt></ruby><ruby>活動<rt>wuhtduhng</rt></ruby><ruby>㗎<rt>ga</rt></ruby>？</p>
+    <p class="md" lang="zh">除了讀書以外，學校還有些甚塺活動呢？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="106.66" tabindex="0">
+    <div class="line-head"><span class="speaker">麗莢</span></div>
+    <p class="cn"><ruby>校園<rt>haauhyùhn</rt></ruby><ruby>裏面<rt>léuihmihn</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>活動<rt>wuhtduhng</rt></ruby><ruby>有<rt>yáuh</rt></ruby><ruby>好多<rt>hóudō</rt></ruby><ruby>噃<rt>bo</rt></ruby>，<ruby>好似<rt>hóuchíh</rt></ruby><ruby>校慶<rt>haauhhing</rt></ruby>、<ruby>歌唱<rt>gōcheung</rt></ruby><ruby>比賽<rt>béichoi</rt></ruby>、<ruby>陸運會<rt>luhkwahnwuih</rt></ruby>、<ruby>水運會<rt>séuiwahnwuih</rt></ruby>、<ruby>辯論<rt>bihnleuhn</rt></ruby><ruby>比賽<rt>béichoi</rt></ruby>、<ruby>文化<rt>màhnfa</rt></ruby><ruby>晩會<rt>máahnwuih</rt></ruby><ruby>等等<rt>dángdáng</rt></ruby>，<ruby>仲有<rt>juhngyáuh</rt></ruby><ruby>好多<rt>hóudō</rt></ruby><ruby>唔同<rt>mtùhng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>學會<rt>hohkwúih</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>參加<rt>chāamgā</rt></ruby>，<ruby>而且<rt>yìhché</rt></ruby><ruby>宿舍<rt>sūkséh</rt></ruby><ruby>同同<rt>tùhngtùhng</rt></ruby><ruby>學生<rt>hohksāang</rt></ruby><ruby>會<rt>wuih</rt></ruby><ruby>每年<rt>múihnìhn</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>會<rt>wuih</rt></ruby><ruby>辦<rt>baahn</rt></ruby><ruby>唔少<rt>msíu</rt></ruby><ruby>活動<rt>wuhtduhng</rt></ruby>，<ruby>真係<rt>jānhaih</rt></ruby><ruby>要數<rt>yiusou</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>數<rt>sou</rt></ruby><ruby>唔曬<rt>msaai</rt></ruby><ruby>呀<rt>ā</rt></ruby>！</p>
+    <p class="md" lang="zh">校園裏面的活動有很多，好像校慶、歌唱比賽、陸運會、水運會、辯論比賽、文化晚會等等，還有很多不同的學會可以參加，而且宿舍和學活動，真是要數也數不清啊！</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="135.84" tabindex="0">
+    <div class="line-head"><span class="speaker">美美</span></div>
+    <p class="cn"><ruby>有<rt>yáuh</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>多<rt>dō</rt></ruby><ruby>啊<rt>a</rt></ruby>，<ruby>唔知<rt>mjī</rt></ruby><ruby>參加<rt>chāamgā</rt></ruby><ruby>乜<rt>māt</rt></ruby><ruby>嘢<rt>yéh</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>喎<rt>wo</rt></ruby>。</p>
+    <p class="md" lang="zh">有那麼多啊？不知道參加甚麼才好。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="140.00" tabindex="0">
+    <div class="line-head"><span class="speaker">麗英</span></div>
+    <p class="cn"><ruby>其實<rt>kèihsaht</rt></ruby>，<ruby>平時<rt>pìhngsìh</rt></ruby><ruby>讀書<rt>duhksȳu</rt></ruby><ruby>都好<rt>dōuhóu</rt></ruby><ruby>唔<rt>m</rt></ruby><ruby>得閒<rt>dākhàahn</rt></ruby>，<ruby>其他<rt>kèihtā</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>時間<rt>sìhgaan</rt></ruby><ruby>唔係<rt>mhaih</rt></ruby><ruby>好多<rt>hóudō</rt></ruby>，<ruby>通常<rt>tūngsèuhng</rt></ruby><ruby>唔係<rt>mhaih</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>圖書館<rt>tóuhsȳugún</rt></ruby><ruby>就係<rt>jauhhaih</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>電腦<rt>dihnnóuh</rt></ruby><ruby>中心<rt>jūngsām</rt></ruby><ruby>做嘢<rt>jouhyéh</rt></ruby>。</p>
+    <p class="md" lang="zh">其實，平常唸書也挺忙的，剩下的時間不是很多，通常不是在圖書館就是在電腦中心幹活。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="154.16" tabindex="0">
+    <div class="line-head"><span class="speaker">小燕</span></div>
+    <p class="cn"><ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>有<rt>yáuh</rt></ruby><ruby>好多<rt>hóudō</rt></ruby><ruby>學校<rt>hohkhaauh</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>地方<rt>deihfōng</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>未<rt>meih</rt></ruby><ruby>去<rt>heui</rt></ruby><ruby>過<rt>gwo</rt></ruby>，<ruby>你<rt>néih</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>帶<rt>daai</rt></ruby><ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>行<rt>hohng</rt></ruby><ruby>嚇<rt>haak</rt></ruby><ruby>至得<rt>jidāk</rt></ruby><ruby>噃<rt>bo</rt></ruby>。</p>
+    <p class="md" lang="zh">學校裏有很多地方我們還沒去過，你要帶我們去走走才行。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="164.92" tabindex="0">
+    <div class="line-head"><span class="speaker">麗英</span></div>
+    <p class="cn"><ruby>冇<rt>móuh</rt></ruby><ruby>問題<rt>mahntàih</rt></ruby>。</p>
+    <p class="md" lang="zh">沒問題。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="166.42" tabindex="0">
+    
+    <p class="cn"><ruby>我<rt>ngóh</rt></ruby><ruby>有啲<rt>yáuhdī</rt></ruby><ruby>餓餓哋<rt>ngohngohdeih</rt></ruby>，</p>
+    <p class="md" lang="zh">我有點餓，不如我們一起去喝下午茶</p>
+  </article>
+</div>
+</section>
+<section class="section" id="vocab">
+  <h2 class="section-title" id="vocab-title">2 詞語</h2>
+  <audio data-section="vocab" preload="none" src="../../audio/beginner/Lesson02_2.mp3"></audio>
+<div class="table-wrap" role="region" aria-labelledby="vocab">
+<table class="tbl-3">
+<colgroup><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th><th scope="col">釋義</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="vocab" data-start="12.42" tabindex="0"><th class="word" scope="row">啲</th><td class="jyutping" style='--label:"粵拼"'>dī</td><td class="meaning" style='--label:"釋義"'>（一）點八一）些</td></tr>
+    <tr data-audio="vocab" data-start="17.12" tabindex="0"><th class="word" scope="row">癐</th><td class="jyutping" style='--label:"粵拼"'>guih</td><td class="meaning" style='--label:"釋義"'>累</td></tr>
+    <tr><th class="word" scope="row">癐癐哋</th><td class="jyutping" style='--label:"粵拼"'>guihguihdeih</td><td class="meaning" style='--label:"釋義"'>有一點累</td></tr>
+    <tr><th class="word" scope="row">咁</th><td class="jyutping" style='--label:"粵拼"'>gam</td><td class="meaning" style='--label:"釋義"'>那糜</td></tr>
+    <tr><th class="word" scope="row">嚇</th><td class="jyutping" style='--label:"粵拼"'>haak</td><td class="meaning" style='--label:"釋義"'>一下</td></tr>
+    <tr><th class="word" scope="row">傾偈</th><td class="jyutping" style='--label:"粵拼"'>kīnggái</td><td class="meaning" style='--label:"釋義"'>聊天</td></tr>
+    <tr data-audio="vocab" data-start="40.12" tabindex="0"><th class="word" scope="row">同房</th><td class="jyutping" style='--label:"粵拼"'>tùhngfóng</td><td class="meaning" style='--label:"釋義"'>同屋</td></tr>
+    <tr data-audio="vocab" data-start="45.20" tabindex="0"><th class="word" scope="row">度</th><td class="jyutping" style='--label:"粵拼"'>douh</td><td class="meaning" style='--label:"釋義"'>地方：這（那）裏，這（那）兒</td></tr>
+    <tr data-audio="vocab" data-start="48.68" tabindex="0"><th class="word" scope="row">邊度</th><td class="jyutping" style='--label:"粵拼"'>bīndouh</td><td class="meaning" style='--label:"釋義"'>哪裏</td></tr>
+    <tr data-audio="vocab" data-start="178.76" tabindex="0"><th class="word" scope="row">咗</th><td class="jyutping" style='--label:"粵拼"'>jó</td><td class="meaning" style='--label:"釋義"'>了</td></tr>
+    <tr><th class="word" scope="row">幾</th><td class="jyutping" style='--label:"粵拼"'>géi</td><td class="meaning" style='--label:"釋義"'>頗</td></tr>
+    <tr><th class="word" scope="row">唔係幾</th><td class="jyutping" style='--label:"粵拼"'>mhaih géi</td><td class="meaning" style='--label:"釋義"'>不（是）那麼</td></tr>
+    <tr data-audio="vocab" data-start="189.02" tabindex="0"><th class="word" scope="row">好</th><td class="jyutping" style='--label:"粵拼"'>hóu</td><td class="meaning" style='--label:"釋義"'>很，十分</td></tr>
+    <tr><th class="word" scope="row">唔好</th><td class="jyutping" style='--label:"粵拼"'>mhóu</td><td class="meaning" style='--label:"釋義"'>不要</td></tr>
+    <tr><th class="word" scope="row">喎</th><td class="jyutping" style='--label:"粵拼"'>wo</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr><th class="word" scope="row">啦</th><td class="jyutping" style='--label:"粵拼"'>lā</td><td class="meaning" style='--label:"釋義"'>吧</td></tr>
+    <tr><th class="word" scope="row">～緊</th><td class="jyutping" style='--label:"粵拼"'>gán</td><td class="meaning" style='--label:"釋義"'>正在</td></tr>
+    <tr><th class="word" scope="row">仲有</th><td class="jyutping" style='--label:"粵拼"'>juhngyáuh</td><td class="meaning" style='--label:"釋義"'>還有</td></tr>
+    <tr><th class="word" scope="row">真係</th><td class="jyutping" style='--label:"粵拼"'>jānhaih</td><td class="meaning" style='--label:"釋義"'>真是</td></tr>
+    <tr><th class="word" scope="row">㗎？</th><td class="jyutping" style='--label:"粵拼"'>ga</td><td class="meaning" style='--label:"釋義"'>的？</td></tr>
+    <tr><th class="word" scope="row">玊時</th><td class="jyutping" style='--label:"粵拼"'>sūksìh</td><td class="meaning" style='--label:"釋義"'>平常</td></tr>
+    <tr><th class="word" scope="row">晏</th><td class="jyutping" style='--label:"粵拼"'>aan</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr><th class="word" scope="row">上書</th><td class="jyutping" style='--label:"粵拼"'>seuhngsȳu</td><td class="meaning" style='--label:"釋義"'>上午</td></tr>
+    <tr><th class="word" scope="row">下畫</th><td class="jyutping" style='--label:"粵拼"'>hahwaahk</td><td class="meaning" style='--label:"釋義"'>下午</td></tr>
+    <tr><th class="word" scope="row">多數</th><td class="jyutping" style='--label:"粵拼"'>dōsou</td><td class="meaning" style='--label:"釋義"'>多是</td></tr>
+    <tr><th class="word" scope="row">轉堂</th><td class="jyutping" style='--label:"粵拼"'>jyuntòhng</td><td class="meaning" style='--label:"釋義"'>換課室</td></tr>
+    <tr><th class="word" scope="row">搭</th><td class="jyutping" style='--label:"粵拼"'>daap</td><td class="meaning" style='--label:"釋義"'>乘</td></tr>
+    <tr><th class="word" scope="row">坐</th><td class="jyutping" style='--label:"粵拼"'>chóh</td><td class="meaning" style='--label:"釋義"'>坐</td></tr>
+    <tr><th class="word" scope="row">校巴</th><td class="jyutping" style='--label:"粵拼"'>haauhbā</td><td class="meaning" style='--label:"釋義"'>校車</td></tr>
+    <tr><th class="word" scope="row">落車</th><td class="jyutping" style='--label:"粵拼"'>lohkchē</td><td class="meaning" style='--label:"釋義"'>下車</td></tr>
+    <tr><th class="word" scope="row">行</th><td class="jyutping" style='--label:"粵拼"'>hohng</td><td class="meaning" style='--label:"釋義"'>走</td></tr>
+    <tr><th class="word" scope="row">行街</th><td class="jyutping" style='--label:"粵拼"'>hàahnggāai</td><td class="meaning" style='--label:"釋義"'>逛街</td></tr>
+    <tr><th class="word" scope="row">行路</th><td class="jyutping" style='--label:"粵拼"'>hàahnglouh</td><td class="meaning" style='--label:"釋義"'>走路</td></tr>
+    <tr><th class="word" scope="row">行山</th><td class="jyutping" style='--label:"粵拼"'>hàahngsāan</td><td class="meaning" style='--label:"釋義"'>爬山</td></tr>
+    <tr><th class="word" scope="row">噃</th><td class="jyutping" style='--label:"粵拼"'>bo</td><td class="meaning" style='--label:"釋義"'>吧</td></tr>
+    <tr><th class="word" scope="row">好似</th><td class="jyutping" style='--label:"粵拼"'>hóuchíh</td><td class="meaning" style='--label:"釋義"'>好像</td></tr>
+    <tr data-audio="vocab" data-start="193.90" tabindex="0"><th class="word" scope="row">數</th><td class="jyutping" style='--label:"粵拼"'>sou</td><td class="meaning" style='--label:"釋義"'>數</td></tr>
+    <tr data-audio="vocab" data-start="197.82" tabindex="0"><th class="word" scope="row">曬</th><td class="jyutping" style='--label:"粵拼"'>saai</td><td class="meaning" style='--label:"釋義"'>完，光</td></tr>
+    <tr data-audio="vocab" data-start="203.98" tabindex="0"><th class="word" scope="row">唔得閍</th><td class="jyutping" style='--label:"粵拼"'>mdāk pāang</td><td class="meaning" style='--label:"釋義"'>沒時間</td></tr>
+    <tr><th class="word" scope="row">唔係⋯⋯</th><td class="jyutping" style='--label:"粵拼"'>mhaih</td><td class="meaning" style='--label:"釋義"'>不是…就是………•</td></tr>
+    <tr data-audio="vocab" data-start="210.66" tabindex="0"><th class="word" scope="row">就係⋯</th><td class="jyutping" style='--label:"粵拼"'>jauhhaih</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr><th class="word" scope="row">末</th><td class="jyutping" style='--label:"粵拼"'>muht</td><td class="meaning" style='--label:"釋義"'>還沒有</td></tr>
+    <tr data-audio="vocab" data-start="220.02" tabindex="0"><th class="word" scope="row">至得</th><td class="jyutping" style='--label:"粵拼"'>jidāk</td><td class="meaning" style='--label:"釋義"'>那樣才可以</td></tr>
+    <tr data-audio="vocab" data-start="224.00" tabindex="0"><th class="word" scope="row">冇</th><td class="jyutping" style='--label:"粵拼"'>móuh</td><td class="meaning" style='--label:"釋義"'>沒有</td></tr>
+    <tr data-audio="vocab" data-start="229.38" tabindex="0"><th class="word" scope="row">餓餓哋</th><td class="jyutping" style='--label:"粵拼"'>ngohngohdeih</td><td class="meaning" style='--label:"釋義"'>有（一）點餓</td></tr>
+    <tr data-audio="vocab" data-start="237.48" tabindex="0"><th class="word" scope="row">肚餓</th><td class="jyutping" style='--label:"粵拼"'>tóuhngoh</td><td class="meaning" style='--label:"釋義"'>肚子餓</td></tr>
+    <tr data-audio="vocab" data-start="242.48" tabindex="0"><th class="word" scope="row">肚</th><td class="jyutping" style='--label:"粵拼"'>tóuh</td><td class="meaning" style='--label:"釋義"'>肚子</td></tr>
+    <tr data-audio="vocab" data-start="245.44" tabindex="0"><th class="word" scope="row">一齊</th><td class="jyutping" style='--label:"粵拼"'>yātchàih</td><td class="meaning" style='--label:"釋義"'>一起</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section class="section" id="extra">
+  <h2 class="section-title" id="extra-title">3 附加詞彙</h2>
+<h3 id="extra-1">程度狀語</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-1">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row">程度狀語説明性質狀態達到了某種程度，它常由副詞充當</th><td class="jyutping" style='--label:"粵拼"'>chìhngdouh johngyúhsutmìhngsingjāt johngtaai daahtdou líuhmáuhjung chìhngdouh tāsèuhng yàuh fuchìh chūngdōng</td></tr>
+    <tr><th class="word" scope="row">血唔、mhaibgei</th><td class="jyutping" style='--label:"粵拼"'>hut m</td></tr>
+    <tr><th class="word" scope="row">唔係幾、mhaibhou</th><td class="jyutping" style='--label:"粵拼"'>mhaih géi</td></tr>
+    <tr><th class="word" scope="row">唔係好、mahmadei嘛嘛哋、stusiu</th><td class="jyutping" style='--label:"粵拼"'>mhaih hóu mamadeih</td></tr>
+    <tr><th class="word" scope="row">少少、dei哋、gei幾及hou好</th><td class="jyutping" style='--label:"粵拼"'>síusíu deih géikahp hóu</td></tr>
+    <tr><th class="word" scope="row">（動詞）</th><td class="jyutping" style='--label:"粵拼"'>(duhngchìh)</td></tr>
+    <tr><th class="word" scope="row">(形容詞）</th><td class="jyutping" style='--label:"粵拼"'>(yìhngyùhngchìh)</td></tr>
+    <tr><th class="word" scope="row">唔識</th><td class="jyutping" style='--label:"粵拼"'>msīk</td></tr>
+    <tr><th class="word" scope="row">不懂/不會</th><td class="jyutping" style='--label:"粵拼"'>bātdúng / bātwuih</td></tr>
+    <tr><th class="word" scope="row">唔大</th><td class="jyutping" style='--label:"粵拼"'>mdaaih</td></tr>
+    <tr><th class="word" scope="row">不大</th><td class="jyutping" style='--label:"粵拼"'>bātdaaih</td></tr>
+    <tr><th class="word" scope="row">唔係幾</th><td class="jyutping" style='--label:"粵拼"'>mhaih géi</td></tr>
+    <tr><th class="word" scope="row">不太懂</th><td class="jyutping" style='--label:"粵拼"'>bāttaaidúng</td></tr>
+    <tr><th class="word" scope="row">唔係幾</th><td class="jyutping" style='--label:"粵拼"'>mhaih géi</td></tr>
+    <tr><th class="word" scope="row">不太大</th><td class="jyutping" style='--label:"粵拼"'>bāttaaidaaih</td></tr>
+    <tr><th class="word" scope="row">（識）</th><td class="jyutping" style='--label:"粵拼"'>(sīk)</td></tr>
+    <tr><th class="word" scope="row">不太會</th><td class="jyutping" style='--label:"粵拼"'>bāttaaiwuih</td></tr>
+    <tr><th class="word" scope="row">(大）</th><td class="jyutping" style='--label:"粵拼"'>(daaih)</td></tr>
+    <tr><th class="word" scope="row">唔係好</th><td class="jyutping" style='--label:"粵拼"'>mhaih hóu</td></tr>
+    <tr><th class="word" scope="row">唔係好</th><td class="jyutping" style='--label:"粵拼"'>mhaih hóu</td></tr>
+    <tr><th class="word" scope="row">（識）</th><td class="jyutping" style='--label:"粵拼"'>(sīk)</td></tr>
+    <tr><th class="word" scope="row">（大）</th><td class="jyutping" style='--label:"粵拼"'>(daaih)</td></tr>
+    <tr><th class="word" scope="row">嘛嘛吔</th><td class="jyutping" style='--label:"粵拼"'>mamayā</td></tr>
+    <tr><th class="word" scope="row">懂一點兒/</th><td class="jyutping" style='--label:"粵拼"'>dúngyātdímyìh /</td></tr>
+    <tr><th class="word" scope="row">嘛嘛哋不太𠂇</th><td class="jyutping" style='--label:"粵拼"'>mamadeih bāttaai</td></tr>
+    <tr><th class="word" scope="row">(識）</th><td class="jyutping" style='--label:"粵拼"'>(sīk)</td></tr>
+    <tr><th class="word" scope="row">馬馬虎虎</th><td class="jyutping" style='--label:"粵拼"'>māmāfūfū</td></tr>
+    <tr><th class="word" scope="row">(大）</th><td class="jyutping" style='--label:"粵拼"'>(daaih)</td></tr>
+    <tr><th class="word" scope="row">識少少</th><td class="jyutping" style='--label:"粵拼"'>sīksíusíu</td></tr>
+    <tr><th class="word" scope="row">大大哋</th><td class="jyutping" style='--label:"粵拼"'>daaihdaaihdeih</td></tr>
+    <tr><th class="word" scope="row">識識吔</th><td class="jyutping" style='--label:"粵拼"'>sīksīkyā</td></tr>
+    <tr><th class="word" scope="row">幾識</th><td class="jyutping" style='--label:"粵拼"'>géisīk</td></tr>
+    <tr><th class="word" scope="row">蠻會</th><td class="jyutping" style='--label:"粵拼"'>màahnwuih</td></tr>
+    <tr><th class="word" scope="row">幾大</th><td class="jyutping" style='--label:"粵拼"'>géidáai</td></tr>
+    <tr><th class="word" scope="row">蠻大</th><td class="jyutping" style='--label:"粵拼"'>màahndaaih</td></tr>
+    <tr><th class="word" scope="row">識</th><td class="jyutping" style='--label:"粵拼"'>sīk</td></tr>
+    <tr><th class="word" scope="row">懂會</th><td class="jyutping" style='--label:"粵拼"'>dúngwuih</td></tr>
+    <tr><th class="word" scope="row">大</th><td class="jyutping" style='--label:"粵拼"'>daaih</td></tr>
+    <tr><th class="word" scope="row">大</th><td class="jyutping" style='--label:"粵拼"'>daaih</td></tr>
+    <tr><th class="word" scope="row">好識</th><td class="jyutping" style='--label:"粵拼"'>hóusīk</td></tr>
+    <tr><th class="word" scope="row">很會</th><td class="jyutping" style='--label:"粵拼"'>hánwuih</td></tr>
+    <tr><th class="word" scope="row">好大</th><td class="jyutping" style='--label:"粵拼"'>hóudaaih</td></tr>
+    <tr><th class="word" scope="row">很大</th><td class="jyutping" style='--label:"粵拼"'>hándaaih</td></tr>
+    <tr><th class="word" scope="row">t啲、yatdi</th><td class="jyutping" style='--label:"粵拼"'>dī</td></tr>
+    <tr><th class="word" scope="row">一啲、didi</th><td class="jyutping" style='--label:"粵拼"'>yātdī</td></tr>
+    <tr><th class="word" scope="row">啲啲及dikgamdcu</th><td class="jyutping" style='--label:"粵拼"'>dī dī kahp</td></tr>
+    <tr><th class="word" scope="row">啲咁哚</th><td class="jyutping" style='--label:"粵拼"'>dī gam déu</td></tr>
+    <tr><th class="word" scope="row">〝啲〞亦可表示複數</th><td class="jyutping" style='--label:"粵拼"'>dī yihkhóbíusih fūksóu</td></tr>
+    <tr><th class="word" scope="row">啲人嚟咗末呀？（那些人來了沒有？）</th><td class="jyutping" style='--label:"粵拼"'>dī yàhnlàih jó muhtàh (náhsēyàhnlòih líuhmuhtyáuh)</td></tr>
+    <tr><th class="word" scope="row">你啲朋友呢？（你的朋友在哪兒？）</th><td class="jyutping" style='--label:"粵拼"'>néih dī pàhngyáuh nē (néih dīk pàhngyáuh joih náhyìh)</td></tr>
+    <tr><th class="word" scope="row">〝啲〞也可用在泛指的情況</th><td class="jyutping" style='--label:"粵拼"'>dī yáh hóyuhngjoihfaahnjídīk chìhngfong</td></tr>
+    <tr><th class="word" scope="row">nidi呢啲（這些）</th><td class="jyutping" style='--label:"粵拼"'>nēdī (jéhsē)</td></tr>
+    <tr><th class="word" scope="row">god嗰啲（那些）</th><td class="jyutping" style='--label:"粵拼"'>gó dī (náhsē)</td></tr>
+    <tr><th class="word" scope="row">bindi邊啲（哪些）</th><td class="jyutping" style='--label:"粵拼"'>bīndī (náhsē)</td></tr>
+    <tr><th class="word" scope="row">〝啲〞和“一啲”的意思一樣，可放在形容詞後面，表示相比之下程度較高。“啲</th><td class="jyutping" style='--label:"粵拼"'>dī wòh yātdī dīk yisi yātyeuhng hófongjoih yìhngyùhngchìh hauhmihn bíusih sēungbéi jīhah chìhngdouh gaau gōu dī</td></tr>
+    <tr><th class="word" scope="row">啲”和“啲咁哚”的用法類似，但幅度較小</th><td class="jyutping" style='--label:"粵拼"'>dī wòh dī gam déu dīkyuhngfaat leuihchíh daahnfūkdouh gaausíu</td></tr>
+    <tr><th class="word" scope="row">大啲</th><td class="jyutping" style='--label:"粵拼"'>daaihdī</td></tr>
+    <tr><th class="word" scope="row">（大一點兒）</th><td class="jyutping" style='--label:"粵拼"'>(daaihyātdímyìh)</td></tr>
+    <tr><th class="word" scope="row">多一啲</th><td class="jyutping" style='--label:"粵拼"'>dōyātdī</td></tr>
+    <tr><th class="word" scope="row">（多一點兒）</th><td class="jyutping" style='--label:"粵拼"'>(dōyātdímyìh)</td></tr>
+    <tr><th class="word" scope="row">好啲啪</th><td class="jyutping" style='--label:"粵拼"'>hóudīpāak</td></tr>
+    <tr><th class="word" scope="row">（好一點點）</th><td class="jyutping" style='--label:"粵拼"'>(hóuyātdímdím)</td></tr>
+    <tr><th class="word" scope="row">平啲咁多（便宜一丁點兒）</th><td class="jyutping" style='--label:"粵拼"'>pìhngdī gam dō (bihnyìhyātdīng dímyìh)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="extra-2">時間用語</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-2">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row">時刻表達</th><td class="jyutping" style='--label:"粵拼"'>sìhhākbíudaaht</td></tr>
+    <tr><th class="word" scope="row">一個鐘（頭）</th><td class="jyutping" style='--label:"粵拼"'>yāt go jūng (tàuh)</td></tr>
+    <tr><th class="word" scope="row">一小時</th><td class="jyutping" style='--label:"粵拼"'>yātsíusìh</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="extra-3">半小時</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-3">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row">半個鐘（頭）</th><td class="jyutping" style='--label:"粵拼"'>bun go jūng (tàuh)</td></tr>
+    <tr><th class="word" scope="row">一個宇</th><td class="jyutping" style='--label:"粵拼"'>yātgoyúh</td></tr>
+    <tr><th class="word" scope="row">五分鐘</th><td class="jyutping" style='--label:"粵拼"'>ńghfānjūng</td></tr>
+    <tr><th class="word" scope="row">一個骨</th><td class="jyutping" style='--label:"粵拼"'>yātgogwāt</td></tr>
+    <tr><th class="word" scope="row">十五分鐘/一刻鐘</th><td class="jyutping" style='--label:"粵拼"'>sahpńgh fānjūng / yāthākjūng</td></tr>
+    <tr><th class="word" scope="row">⋯⋯點踏正</th><td class="jyutping" style='--label:"粵拼"'>dímdaahpjing</td></tr>
+    <tr><th class="word" scope="row">整……點/……•點（整/正）</th><td class="jyutping" style='--label:"粵拼"'>jíng dím / dím (jíng / jing)</td></tr>
+    <tr><th class="word" scope="row">……點鬆啲</th><td class="jyutping" style='--label:"粵拼"'>dím sūngdī</td></tr>
+    <tr><th class="word" scope="row">⋯點過一點兒</th><td class="jyutping" style='--label:"粵拼"'>dímgwo yāt dímyìh</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="extra-4">每日時段</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-4">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row">朝（頭）早</th><td class="jyutping" style='--label:"粵拼"'>jīu (tàuh) jóu</td></tr>
+    <tr><th class="word" scope="row">早上</th><td class="jyutping" style='--label:"粵拼"'>jóuseuhng</td></tr>
+    <tr><th class="word" scope="row">上晝</th><td class="jyutping" style='--label:"粵拼"'>seuhngjau</td></tr>
+    <tr><th class="word" scope="row">上午</th><td class="jyutping" style='--label:"粵拼"'>seuhngńgh</td></tr>
+    <tr><th class="word" scope="row">下晝/晏晝</th><td class="jyutping" style='--label:"粵拼"'>hahjau / aanjau</td></tr>
+    <tr><th class="word" scope="row">下午</th><td class="jyutping" style='--label:"粵拼"'>hahńgh</td></tr>
+    <tr><th class="word" scope="row">挨晚</th><td class="jyutping" style='--label:"粵拼"'>āaimāan</td></tr>
+    <tr><th class="word" scope="row">傍晚丿黃昏</th><td class="jyutping" style='--label:"粵拼"'>pòhngmáahn pitwòhngfān</td></tr>
+    <tr><th class="word" scope="row">夜晚（黑）</th><td class="jyutping" style='--label:"粵拼"'>yehmáahn (hāk)</td></tr>
+    <tr><th class="word" scope="row">晚上/夜裏</th><td class="jyutping" style='--label:"粵拼"'>máahnseuhng / yehléuih</td></tr>
+    <tr><th class="word" scope="row">晚（頭）黑</th><td class="jyutping" style='--label:"粵拼"'>máahn (tàuh) hāk</td></tr>
+    <tr><th class="word" scope="row">晚上/夜裏</th><td class="jyutping" style='--label:"粵拼"'>máahnseuhng / yehléuih</td></tr>
+    <tr><th class="word" scope="row">半夜</th><td class="jyutping" style='--label:"粵拼"'>bunyeh</td></tr>
+    <tr><th class="word" scope="row">夜半</th><td class="jyutping" style='--label:"粵拼"'>yehbun</td></tr>
+    <tr><th class="word" scope="row">淩晨</th><td class="jyutping" style='--label:"粵拼"'>lìhngsàhn</td></tr>
+    <tr><th class="word" scope="row">凌晨</th><td class="jyutping" style='--label:"粵拼"'>lìhngsàhn</td></tr>
+    <tr><th class="word" scope="row">夭曚光</th><td class="jyutping" style='--label:"粵拼"'>yīumùhnggwōng</td></tr>
+    <tr><th class="word" scope="row">黎明</th><td class="jyutping" style='--label:"粵拼"'>làihmìhng</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="extra-5">其他時閒用語</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-5">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row">日頭</th><td class="jyutping" style='--label:"粵拼"'>yahttáu</td></tr>
+    <tr><th class="word" scope="row">白天</th><td class="jyutping" style='--label:"粵拼"'>baahktīn</td></tr>
+    <tr><th class="word" scope="row">成日</th><td class="jyutping" style='--label:"粵拼"'>sìhngyaht</td></tr>
+    <tr><th class="word" scope="row">整夭</th><td class="jyutping" style='--label:"粵拼"'>jíngyīu</td></tr>
+    <tr><th class="word" scope="row">半書/半日</th><td class="jyutping" style='--label:"粵拼"'>bunsȳu / bunyaht</td></tr>
+    <tr><th class="word" scope="row">半天</th><td class="jyutping" style='--label:"粵拼"'>buntīn</td></tr>
+    <tr><th class="word" scope="row">晏</th><td class="jyutping" style='--label:"粵拼"'>aan</td></tr>
+    <tr><th class="word" scope="row">晚（白天）</th><td class="jyutping" style='--label:"粵拼"'>máahn (baahktīn)</td></tr>
+    <tr><th class="word" scope="row">夜</th><td class="jyutping" style='--label:"粵拼"'>yeh</td></tr>
+    <tr><th class="word" scope="row">晚（晚間）</th><td class="jyutping" style='--label:"粵拼"'>máahn (máahngāan)</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section class="section" id="phonetic">
+  <h2 class="section-title" id="phonetic-title">4 語音練習</h2>
+<h3 id="phon-1">e</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-1">
+<table class="tbl-6">
+<colgroup><col><col><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">粵拼</th><th scope="col">字詞</th><th scope="col">粵拼</th><th scope="col">字詞</th><th scope="col">粵拼</th><th scope="col">字詞</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row">be</th><td class="" style='--label:"字詞"'>啤</td><td class="" style='--label:"粵拼"'>me</td><td class="" style='--label:"字詞"'></td><td class="" style='--label:"粵拼"'></td><td class="" style='--label:"字詞"'></td></tr>
+    <tr><th class="word" scope="row">de</th><td class="" style='--label:"字詞"'>sE</td><td class="" style='--label:"粵拼"'>世照到密艦</td><td class="" style='--label:"字詞"'>愛蘭蘭要亞</td><td class="" style='--label:"粵拼"'></td><td class="" style='--label:"字詞"'></td></tr>
+    <tr><th class="word" scope="row">cheuhngcheuk</th><td class="" style='--label:"字詞"'>長桌</td><td class="" style='--label:"粵拼"'>jeunchuhng</td><td class="" style='--label:"字詞"'>遵從</td><td class="" style='--label:"粵拼"'>leuihieuih</td><td class="" style='--label:"字詞"'>累贅</td></tr>
+    <tr><th class="word" scope="row">cheutdeul</th><td class="" style='--label:"字詞"'>出隊</td><td class="" style='--label:"粵拼"'>Jeungyeuhng</td><td class="" style='--label:"字詞"'>張揚</td><td class="" style='--label:"粵拼"'>scungcheuhng</td><td class="" style='--label:"字詞"'>商場</td></tr>
+    <tr><th class="word" scope="row">cheuiyeuhk</th><td class="" style='--label:"字詞"'>取藥</td><td class="" style='--label:"粵拼"'>leuhndeun</td><td class="" style='--label:"字詞"'>倫敦</td><td class="" style='--label:"粵拼"'>seungseun</td><td class="" style='--label:"字詞"'>相信</td></tr>
+    <tr><th class="word" scope="row">jeukyeuhk</th><td class="" style='--label:"字詞"'>雀躍</td><td class="" style='--label:"粵拼"'>leuhnieuhn</td><td class="" style='--label:"字詞"'>論盡</td><td class="" style='--label:"粵拼"'>yeuhngyeuhng</td><td class="" style='--label:"字詞"'>養羊</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phon-2">oi、eui</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-2">
+<table class="tbl-6">
+<colgroup><col><col><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">粵拼</th><th scope="col">字詞</th><th scope="col">粵拼</th><th scope="col">粵拼</th><th scope="col">粵拼</th><th scope="col">欄6</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row">loih</th><td class="" style='--label:"字詞"'>來</td><td class="" style='--label:"粵拼"'>leuih</td><td class="" style='--label:"粵拼"'>hoi</td><td class="" style='--label:"粵拼"'>heui</td><td class="" style='--label:"欄6"'></td></tr>
+    <tr><th class="word" scope="row">choi</th><td class="" style='--label:"字詞"'>採</td><td class="" style='--label:"粵拼"'>cheui</td><td class="" style='--label:"粵拼"'>再</td><td class="" style='--label:"粵拼"'></td><td class="" style='--label:"欄6"'></td></tr>
+    <tr><th class="word" scope="row">toi</th><td class="" style='--label:"字詞"'>㭘</td><td class="" style='--label:"粵拼"'>teui</td><td class="" style='--label:"粵拼"'>忸監器山道</td><td class="" style='--label:"粵拼"'>概</td><td class="" style='--label:"欄6"'>keuih</td></tr>
+    <tr><th class="word" scope="row">goi</th><td class="" style='--label:"字詞"'>妀</td><td class="" style='--label:"粵拼"'>geuih</td><td class="" style='--label:"粵拼"'>noih</td><td class="" style='--label:"粵拼"'>neuih</td><td class="" style='--label:"欄6"'></td></tr>
+    <tr><th class="word" scope="row">doi</th><td class="" style='--label:"字詞"'>袋</td><td class="" style='--label:"粵拼"'>deui</td><td class="" style='--label:"粵拼"'>soi</td><td class="" style='--label:"粵拼"'>腮</td><td class="" style='--label:"欄6"'>seui</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phon-3">eng、eung</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-3">
+<table class="tbl-8">
+<colgroup><col><col><col><col><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">粵拼</th><th scope="col">字詞</th><th scope="col">粵拼</th><th scope="col">字詞</th><th scope="col">粵拼</th><th scope="col">字詞</th><th scope="col">粵拼</th><th scope="col">字詞</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row">heng</th><td class="" style='--label:"字詞"'>輕</td><td class="" style='--label:"粵拼"'>heung</td><td class="" style='--label:"字詞"'>香</td><td class="" style='--label:"粵拼"'>leng</td><td class="" style='--label:"字詞"'>靚</td><td class="" style='--label:"粵拼"'>Ieuhng</td><td class="" style='--label:"字詞"'>梁</td></tr>
+    <tr><th class="word" scope="row">gEng</th><td class="" style='--label:"字詞"'>驚</td><td class="" style='--label:"粵拼"'>gEung</td><td class="" style='--label:"字詞"'>薑</td><td class="" style='--label:"粵拼"'>yehng</td><td class="" style='--label:"字詞"'>yeung</td><td class="" style='--label:"粵拼"'>様</td><td class="" style='--label:"字詞"'></td></tr>
+    <tr><th class="word" scope="row">Jchng</th><td class="" style='--label:"字詞"'>鄭</td><td class="" style='--label:"粵拼"'>JEung</td><td class="" style='--label:"字詞"'>張</td><td class="" style='--label:"粵拼"'></td><td class="" style='--label:"字詞"'></td><td class="" style='--label:"粵拼"'></td><td class="" style='--label:"字詞"'></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phon-4">ek、euk</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-4">
+<table class="tbl-7">
+<colgroup><col><col><col><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">粵拼</th><th scope="col">字詞</th><th scope="col">粵拼</th><th scope="col">粵拼</th><th scope="col">字詞</th><th scope="col">粵拼</th><th scope="col">字詞</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row">jek</th><td class="" style='--label:"字詞"'>隻</td><td class="" style='--label:"粵拼"'>jeuk</td><td class="" style='--label:"粵拼"'>chek</td><td class="" style='--label:"字詞"'>尺</td><td class="" style='--label:"粵拼"'>cheuk</td><td class="" style='--label:"字詞"'>桌</td></tr>
+    <tr><th class="word" scope="row">sehk</th><td class="" style='--label:"字詞"'>石</td><td class="" style='--label:"粵拼"'>seuk</td><td class="" style='--label:"粵拼"'>Iek</td><td class="" style='--label:"字詞"'>叻</td><td class="" style='--label:"粵拼"'>leuhk</td><td class="" style='--label:"字詞"'>略</td></tr>
+    <tr><th class="word" scope="row">dehk</th><td class="" style='--label:"字詞"'>糴</td><td class="" style='--label:"粵拼"'>deuk</td><td class="" style='--label:"粵拼"'></td><td class="" style='--label:"字詞"'></td><td class="" style='--label:"粵拼"'></td><td class="" style='--label:"字詞"'></td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section class="section" id="phrases">
+  <h2 class="section-title" id="phrases-title">5 短語及句子練習</h2>
+<h3 id="phrases-1">“末”與普通話的</h3>
+<div class="notes"><p>還顯示這動作或狀態可能會在往後發生或產生變化。一般放在句末，倘若句末有語氣詞，則放在語氣詞之前。放在動詞或形容詞前，用來否定動作或狀態已經發生或改變。</p></div>
+<div class="table-wrap" role="region" aria-labelledby="phrases-1">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">粵語</th><th scope="col">普通話</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row">食咗飯末呀？</th><td class="" style='--label:"普通話"'>（吃過飯沒有？）</td></tr>
+    <tr><th class="word" scope="row">十張紙夠未呀？</th><td class="" style='--label:"普通話"'>十張紙夠了沒有？</td></tr>
+    <tr><th class="word" scope="row">未煑飯</th><td class="" style='--label:"普通話"'>（還沒有弄飯）</td></tr>
+    <tr><th class="word" scope="row">未去美國</th><td class="" style='--label:"普通話"'>還沒有到美國去</td></tr>
+    <tr><th class="word" scope="row">十張紙未夠</th><td class="" style='--label:"普通話"'>（十張紙還不夠）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phrases-2">助詞hsh嚇</h3>
+<div class="notes"><p>〝嚇〞用在動詞後面，表示管試或隨意的動作，或動作短暫。廣東話的“咗、嚇〞，也可加在動詞中間。</p></div>
+<div class="table-wrap" role="region" aria-labelledby="phrases-2">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">粵語</th><th scope="col">普通話</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row">我想睇嚇</th><td class="" style='--label:"普通話"'>（我想看一下。）</td></tr>
+    <tr><th class="word" scope="row">我要休息嚇</th><td class="" style='--label:"普通話"'>我要休息一下。</td></tr>
+    <tr><th class="word" scope="row">我想同你傾嚇</th><td class="" style='--label:"普通話"'>我想跟你談談。</td></tr>
+    <tr><th class="word" scope="row">結咗婚</th><td class="" style='--label:"普通話"'>（結婚了）</td></tr>
+    <tr><th class="word" scope="row">聊嚇覺</th><td class="" style='--label:"普通話"'>（睡一下）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phrases-3">yauh有</h3>
+<div class="notes"><p>在廣東話中，“有”有一些獨特的用法，與普通話不同。〝有〞用在動詞前邊，詢問動作行為或狀態是否真的曾經發生過。（有）多幾個就好喇。（多有幾個就好了。）</p></div>
+<div class="table-wrap" role="region" aria-labelledby="phrases-3">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">粵語</th><th scope="col">普通話</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row">佢有嚟過嘛？</th><td class="" style='--label:"普通話"'>他來過了嗎？</td></tr>
+    <tr><th class="word" scope="row">你有買嘶？</th><td class="" style='--label:"普通話"'>你有買嗎？</td></tr>
+    <tr><th class="word" scope="row">西</th><td class="" style='--label:"普通話"'>普通話一般只用“沒有十動詞”否定行為或狀態不曾發生，例如“沒有去”、“沒有</td></tr>
+    <tr><th class="word" scope="row">西</th><td class="" style='--label:"普通話"'>在一些例子中，“有”是多餘的，可以省略。</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phrases-4">hou好</h3>
+<div class="notes"><p>“好〞除可用作程度狀語，表示程度較高外，亦可放在動詞前面，表達叮嚀的語</p></div>
+
+
+<h3 id="phrases-5">氣，有“應該”的意思。</h3>
+<div class="table-wrap" role="region" aria-labelledby="phrases-5">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">粵語</th><th scope="col">普通話</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row">你好去喇</th><td class="" style='--label:"普通話"'>（你該去了。）</td></tr>
+    <tr><th class="word" scope="row">你好做功課喇</th><td class="" style='--label:"普通話"'>（你該做功課了。）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phrases-6">句型“好V唔</h3>
+<div class="notes"><p>“噃〞用於陳述句，以加強語氣，提醒對方注意，或用於表達醒悟、讚歎的語氣。“喎〞用於陳述句，表示提醒、商量或醒悟，興“噃”相通，但語氣較輕。“啦〞用於表達請求或命令的語氣。</p></div>
+<div class="table-wrap" role="region" aria-labelledby="phrases-6">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">粵語</th><th scope="col">普通話</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row">語氣助詞：bo噃/WO喎、瓦啦、la喇/</th><td class="" style='--label:"普通話"'>laak嘞/1ok咯/10囉</td></tr>
+    <tr><th class="word" scope="row">你唔使客氣噃</th><td class="" style='--label:"普通話"'>你不用客氣。</td></tr>
+    <tr><th class="word" scope="row">呢度好靚噃</th><td class="" style='--label:"普通話"'>這裏挺漂亮的嘛。</td></tr>
+    <tr><th class="word" scope="row">嗷樣好啲喎！</th><td class="" style='--label:"普通話"'>這樣好一點！</td></tr>
+    <tr><th class="word" scope="row">唔好唔記得喎！</th><td class="" style='--label:"普通話"'>不要忘記啊！</td></tr>
+    <tr><th class="word" scope="row">對唔住，我唔知，你問嚇但啦</th><td class="" style='--label:"普通話"'>對不起，我不知道，你問一下他吧！</td></tr>
+    <tr><th class="word" scope="row">你唔好去嗰度啦</th><td class="" style='--label:"普通話"'>你不要到那兒去吧。</td></tr>
+    <tr><th class="word" scope="row">a喇</th><td class="" style='--label:"普通話"'>嘞/lok咯/10囉</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phrases-7">“喇“、“嘞”、“咯〝及“囉”可</h3>
+<div class="notes"><p>“囉〝除了表示情況改變或出現新情況外，還可表示其他語氣。</p></div>
+<div class="table-wrap" role="region" aria-labelledby="phrases-7">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">粵語</th><th scope="col">普通話</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row">今日係三十一號喇</th><td class="" style='--label:"普通話"'>今天是三十一號了。</td></tr>
+    <tr><th class="word" scope="row">我唔要喇</th><td class="" style='--label:"普通話"'>我不要了。</td></tr>
+    <tr><th class="word" scope="row">幾點鐘喇？</th><td class="" style='--label:"普通話"'>幾點鐘了？</td></tr>
+    <tr><th class="word" scope="row">識講嘞</th><td class="" style='--label:"普通話"'>會説了。</td></tr>
+    <tr><th class="word" scope="row">冇事咯</th><td class="" style='--label:"普通話"'>沒事了。</td></tr>
+    <tr><th class="word" scope="row">冇囉</th><td class="" style='--label:"普通話"'>沒有了。</td></tr>
+    <tr><th class="word" scope="row">而家冇人囉</th><td class="" style='--label:"普通話"'>現在沒有人了。</td></tr>
+    <tr><th class="word" scope="row">我哋一齊去囉</th><td class="" style='--label:"普通話"'>我們一起去吧。</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<footer>粵語速成 初級教材 · 第2課 · Generated by LeoneZhu</footer>
+</div>
+<button id="global-stop" type="button" title="繼續播放" aria-label="繼續播放" data-state="paused">
+  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg>
+  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+</button>
+<button id="global-locate" type="button" title="定位到當前播放" aria-label="定位到當前播放"></button>
+<script>(function(){
+try{var m=location.pathname.match(/lessons\/[^\/]+\/ch\d\d\.html/);if(m){localStorage.setItem('visited:'+m[0],'1');localStorage.setItem('last-lesson',m[0])}}catch(e){}
+var audios={},list=[];
+Array.prototype.forEach.call(document.querySelectorAll('audio[data-section]'),function(a){audios[a.getAttribute('data-section')]=a;list.push(a)});
+var btn=document.getElementById('global-stop'),locateBtn=document.getElementById('global-locate'),playingSection=null,lastAudio=null,lastTarget=null;
+function updateBtn(){var playing=list.filter(function(a){return !a.paused}),any=playing.length>0;if(any){lastAudio=playing[0]}playingSection=any?playing[0].getAttribute('data-section'):null;btn.setAttribute('data-state',any?'playing':'paused');btn.setAttribute('aria-label',any?'暫停':'繼續播放');btn.title=any?'暫停':'繼續播放';updateLocate()}
+document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='AUDIO'){list.forEach(function(a){if(a!==e.target){a.pause()}})}},true);
+list.forEach(function(a){a.addEventListener('play',updateBtn);a.addEventListener('pause',updateBtn);a.addEventListener('ended',function(){var next=list[list.indexOf(a)+1];if(next){lastAudio=next;next.currentTime=0;next.play().catch(function(){})}updateBtn()})});
+btn.addEventListener('click',function(){var playing=list.filter(function(a){return !a.paused});if(playing.length){playing.forEach(function(a){a.pause()})}else if(lastAudio){lastAudio.play().catch(function(){})}});
+function seek(a,t){
+  var go=function(){if(a.seekable.length&&a.seekable.end(a.seekable.length-1)>=t){a.currentTime=t;a.play();return}var p=a.play();if(p&&p.catch){p.catch(function(){})}setTimeout(go,150)};
+  if(a.readyState>=1){go()}else{a.addEventListener('loadedmetadata',go,{once:true});a.load()}}
+var targets=Array.prototype.slice.call(document.querySelectorAll('[data-start][data-audio]'));
+var nav=document.querySelector('.nav');
+if(nav){var syncNav=function(){document.documentElement.style.setProperty('--nav-h',nav.offsetHeight+'px')};if(window.ResizeObserver){new ResizeObserver(syncNav).observe(nav)}window.addEventListener('resize',syncNav);syncNav()}
+var lastUserScroll=0;
+['wheel','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){lastUserScroll=Date.now()},{passive:true})});
+function reveal(el,force){if(!el||(!force&&Date.now()-lastUserScroll<2000)){return}var r=el.getBoundingClientRect(),top=Math.max(80,innerHeight*0.18),bottom=innerHeight*0.82;if(force||r.top<top||r.bottom>bottom){el.scrollIntoView({behavior:(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'center'})}}
+function updateLocate(){var el=currents[playingSection]||item;if(!playingSection||!el){locateBtn.style.display='none';return}var r=el.getBoundingClientRect(),top=(nav?nav.getBoundingClientRect().bottom:0)+8,bottom=innerHeight-88;locateBtn.style.display=(r.bottom>top&&r.top<bottom)?'none':'flex'}
+window.addEventListener('scroll',updateLocate,{passive:true});window.addEventListener('resize',updateLocate);
+targets.forEach(function(el){var a=audios[el.getAttribute('data-audio')],t=parseFloat(el.getAttribute('data-start'));if(!a||isNaN(t)){return}
+  el.classList.add('playable');
+  el.addEventListener('click',function(){lastTarget=el;lastAudio=a;seek(a,t)});
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();lastTarget=el;lastAudio=a;seek(a,t)}else if(e.key===' '){e.preventDefault();el._spaceDown=true}});
+  el.addEventListener('keyup',function(e){if(e.key===' '){e.preventDefault();if(!el._spaceDown){return}el._spaceDown=false;if(!a.paused){a.pause()}else if(lastTarget===el&&lastAudio===a&&a.currentTime>0){a.play().catch(function(){})}else{lastTarget=el;lastAudio=a;seek(a,t)}}});
+});
+var currents={};
+Object.keys(audios).filter(function(k){return k.indexOf('lesson')===0}).forEach(function(key){var lesson=audios[key];
+  var blocks=targets.filter(function(el){return el.getAttribute('data-audio')===key}),current=null;
+  function highlight(){var t=lesson.currentTime,act=null;if(!lesson.paused&&!lesson.ended){for(var i=blocks.length-1;i>=0;i--){if(t>=parseFloat(blocks[i].getAttribute('data-start'))-0.05){act=blocks[i];break}}}
+    if(act!==current&&(act||lesson.ended)){if(current){current.classList.remove('active')}current=act;currents[key]=current;if(current){current.classList.add('active');reveal(current)}updateLocate()}}
+  lesson.addEventListener('timeupdate',highlight);lesson.addEventListener('seeked',highlight);lesson.addEventListener('pause',highlight);lesson.addEventListener('ended',highlight);
+});
+var items=targets.filter(function(el){return el.tagName!=='ARTICLE'}),item=null;
+function highlightItem(){var act=null,tt=-Infinity;list.forEach(function(a){if(!a.paused){var t=a.currentTime;items.forEach(function(el){var s=parseFloat(el.getAttribute('data-start'));if(el.getAttribute('data-audio')===a.getAttribute('data-section')&&t>=s-0.05&&s>tt){act=el;tt=s}})}});
+  if(act&&act!==item){if(item){item.classList.remove('active')}item=act;item.classList.add('active');reveal(item);updateLocate()}}
+list.forEach(function(a){a.addEventListener('timeupdate',highlightItem);a.addEventListener('seeked',highlightItem);a.addEventListener('pause',highlightItem);a.addEventListener('ended',highlightItem)});
+locateBtn.addEventListener('click',function(){var el=currents[playingSection]||item;if(el){reveal(el,true)}else if(playingSection){var sec=document.getElementById(playingSection);if(sec){sec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}});
+updateBtn()})();</script>
+</body>
+</html>

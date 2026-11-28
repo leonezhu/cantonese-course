@@ -62,8 +62,8 @@ class WordAlignmentTests(unittest.TestCase):
 
 
 class RenderedAnchorTests(unittest.TestCase):
-    COURSES = [("beginner", "data/beginner", "beginner", "audio-beginner"),
-               ("intermediate", "data/lessons", "lessons", "audio")]
+    COURSES = [("beginner", "data/beginner", "lessons/beginner", "audio/beginner"),
+               ("intermediate", "data/intermediate", "lessons/intermediate", "audio/intermediate")]
 
     def test_html_json_and_audio_are_consistent(self):
         for course, data_dir, out_dir, audio_dir in self.COURSES:
@@ -109,7 +109,7 @@ class RenderedAnchorTests(unittest.TestCase):
             self.skipTest("word-level beginner vocab ASR not available yet")
         with open(asr_path, encoding="utf-8") as f:
             asr = json.load(f)
-        with open(os.path.join(ROOT, "beginner", "ch01.html"), encoding="utf-8") as f:
+        with open(os.path.join(ROOT, "lessons", "beginner", "ch01.html"), encoding="utf-8") as f:
             html = f.read()
         actual = float(re.search(r'<tr data-audio="vocab" data-start="([\d.]+)"', html).group(1))
         # the first entry is 日; find its first spoken occurrence (not 今日 or the header)
@@ -124,7 +124,7 @@ class ClickPathTests(unittest.TestCase):
     def test_first_vocab_row_click_seeks_to_its_anchor(self):
         if not os.path.exists(self.CHROME):
             self.skipTest("Chrome not installed")
-        for course, n in [("beginner", i) for i in range(1, 11)] + [("lessons", 1), ("lessons", 4)]:
+        for course, n in [("lessons/beginner", i) for i in range(1, 11)] + [("lessons/intermediate", 1), ("lessons/intermediate", 4)]:
             with self.subTest(course=course, lesson=n):
                 self._check_click(course, n)
 

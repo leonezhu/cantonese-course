@@ -25,7 +25,7 @@ CJK = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
 
 
 def load(n):
-    return normalize_data(json.load(open(f"{ROOT}/data/lessons/ch{n:02d}.json", encoding="utf-8")))
+    return normalize_data(json.load(open(f"{ROOT}/data/intermediate/ch{n:02d}.json", encoding="utf-8")))
 
 
 def prompt_for(data, key):

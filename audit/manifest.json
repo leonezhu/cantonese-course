@@ -41,7 +41,7 @@
   },
   "patches": {
     "path": "patches/",
-    "content": "Content correction patches applied to data/lessons/ch01-05.json, plus apply.py.",
+    "content": "Content correction patches applied to data/intermediate/ch01-05.json, plus apply.py.",
     "note": "Patch keys are 1-based block indexes; _append and top-level _keys are supported by apply.py."
   },
   "logs": {
@@ -59,22 +59,29 @@
   },
   "current_source_of_truth": {
     "courses": "data/courses.json (series, level labels, data/out/audio dirs per course)",
-    "content": "data/beginner/ch01-10.json, data/lessons/ch01-10.json, data/advanced/ch01-10.json",
+    "content": "data/beginner/ch01-10.json, data/intermediate/ch01-10.json, data/advanced/ch01-10.json",
     "renderer": "tools/render.py (data | index | all)",
     "romanizer": "tools/yale.py",
     "aligner": "tools/align.py (--course; default course reproduces the intermediate JSON byte-for-byte)",
     "validator": "tools/audit.py (course-aware)",
-    "output": "beginner/ch01-10.html, lessons/ch01-10.html, advanced/ch01-10.html, index.html",
+    "output": "lessons/beginner/ch01-10.html, lessons/intermediate/ch01-10.html, lessons/advanced/ch01-10.html, index.html",
     "ocr": "tools/ocr.py (macOS Vision via tools/ocr_vision.swift; raw page JSON + all.txt under each course's data dir)",
     "asr": "tools/asr.py (faster-whisper small, --course/--section; archived run scripts in audit/scripts/)"
   },
+  "intermediate_course": {
+    "status": "built (10 lessons rendered to intermediate/; original intermediate course)",
+    "source_pdf": "sources/cantonese_course_book_2.pdf",
+    "audio": "audio/intermediate/LessonNN_K.mp3 (K=1..5)",
+    "data": "data/intermediate/chNN.json",
+    "output": "lessons/intermediate/chNN.html"
+  },
   "advanced_course": {
     "book": "粵語速成 高級教材 · 香港中文大學雅禮中國語文研習所 · 商務印書館(香港) 2013 · ISBN 9789620719837 · 十課附 MP3",
-    "status": "built (10 lessons rendered to advanced/, audit ALL OK)",
+    "status": "built (10 lessons rendered to lessons/advanced/, audit ALL OK)",
     "source_pdf": "sources/cantonese_course_book_3.pdf",
-    "audio": "audio-advanced/LessonNN_K.mp3 (K=1 課文一, K=2 課文二)",
+    "audio": "audio/advanced/LessonNN_K.mp3 (K=1 課文一, K=2 課文二)",
     "data": "data/advanced/chNN.raw.json (extraction) -> chNN.json (OpenCC + fixes.json)",
-    "output": "advanced/chNN.html",
+    "output": "lessons/advanced/chNN.html",
     "note": "Intermediate PDF/MP3 were obtained from twirpx (cantonese_course_book_2); the same site gates automated access behind a captcha.",
     "pipeline": "tools/ocr.py -> chNN.json (manual OCR cleanup vs audio) -> tools/asr.py -> tools/align.py --course advanced -> tools/render.py all -> tools/audit.py",
     "source_files": "PDF+MP3 obtained from twirpx (cantonese_course_book_3) on 2026-11-28; PDF kept in gitignored sources/",
@@ -85,13 +92,13 @@
   },
   "beginner_course": {
     "book": "粵語速成 初級教材 · 吳偉平 總主編 · 李兆麟 編審 · 商務印書館(香港) 2010/2019 · ISBN 9789620719141 · 十課附 MP3（每課四軌）",
-    "status": "built (10 lessons rendered to beginner/; lesson + vocab point-reading)",
+    "status": "built (10 lessons rendered to lessons/beginner/; lesson + vocab point-reading)",
     "source_pdf": "sources/cantonese_course_book_1.pdf (gitignored; Google Books scan, 186 pages)",
-    "audio": "audio-beginner/LessonNN_K.mp3 (K=1 課文, K=2 詞語, K=3/4 待定)",
+    "audio": "audio/beginner/LessonNN_K.mp3 (K=1 課文, K=2 詞語, K=3/4 待定)",
     "ocr": "data/beginner/ocr/ (Vision with per-character x positions, zoom 3.0)",
     "asr": "audit/asr-beginner/ (faster-whisper small, 22 archived files)",
     "data": "data/beginner/chNN.raw.json -> chNN.json (OpenCC + fixes.json); extractor: tools/extract_advanced.py --book beginner",
-    "output": "beginner/chNN.html",
+    "output": "lessons/beginner/chNN.html",
     "vocab_asr": "audit/asr-vocab-beginner/LNN_2_small.json (chunked faster-whisper small, word timestamps); align.py uses whole-word monotonic matching"
   },
   "tests": {

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Align each lesson block to the start of its utterance in audio/LessonNN_1.mp3.
 
-  python3 tools/align.py 7 /tmp/asr/L07_1_small.json [...]     # writes "start" into data/lessons/chNN.json
+  python3 tools/align.py 7 /tmp/asr/L07_1_small.json [...]     # writes "start" into data/intermediate/chNN.json
   python3 tools/align.py --course advanced 1 /tmp/asr/A01_1.json # another course from data/courses.json
   python3 tools/align.py lists /tmp/asr 7 8                      # list sections (vocab/difficult/extra/phonetic)
 

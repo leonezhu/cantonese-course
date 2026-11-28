@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Apply block patches {index(1-based): {"cn":..., "md":..., "speaker":...}} to data/lessons/chNN.json."""
+"""Apply block patches {index(1-based): {"cn":..., "md":..., "speaker":...}} to data/intermediate/chNN.json."""
 import json, os, sys
-ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "lessons")
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data", "intermediate")
 n, patch_path = int(sys.argv[1]), sys.argv[2]
 p = f"{ROOT}/ch{n:02d}.json"
 d = json.load(open(p, encoding="utf-8"))

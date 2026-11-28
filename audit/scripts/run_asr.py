@@ -14,7 +14,7 @@ t0 = time.time()
 model = WhisperModel(model_path, device="cpu", compute_type="int8", cpu_threads=8, local_files_only=True)
 print(f"model {model_name} loaded in {time.time()-t0:.1f}s", flush=True)
 for n in lessons:
-    wav = f"{ROOT}/audio/Lesson{n:02d}_1.mp3"
+    wav = f"{ROOT}/audio/intermediate/Lesson{n:02d}_1.mp3"
     out = f"{OUT}/L{n:02d}_1_{model_name}.json"
     t1 = time.time()
     segments, info = model.transcribe(

@@ -9,8 +9,8 @@
       "label": "初級教材",
       "blurb": "十課 · 粵語拼音入門 · 課文 / 詞語（點讀）· 附加詞彙 · 語音練習 · 短語及句子練習",
       "data_dir": "data/beginner",
-      "out_dir": "beginner",
-      "audio_dir": "audio-beginner",
+      "out_dir": "lessons/beginner",
+      "audio_dir": "audio/beginner",
       "sections": [
         "lesson",
         "vocab",
@@ -42,9 +42,9 @@
       "level": "中級",
       "label": "中級教材",
       "blurb": "十課 · 生活場景對話 · 課文 / 生詞 / 難讀字詞 / 附加詞彙 / 語音練習",
-      "data_dir": "data/lessons",
-      "out_dir": "lessons",
-      "audio_dir": "audio"
+      "data_dir": "data/intermediate",
+      "out_dir": "lessons/intermediate",
+      "audio_dir": "audio/intermediate"
     },
     {
       "id": "advanced",
@@ -52,8 +52,8 @@
       "label": "高級教材",
       "blurb": "十課 · 每課兩篇課文（各一軌錄音）· 語義文化註釋 · 詞語 / 難讀字詞 · 附加詞彙 · 語音練習",
       "data_dir": "data/advanced",
-      "out_dir": "advanced",
-      "audio_dir": "audio-advanced",
+      "out_dir": "lessons/advanced",
+      "audio_dir": "audio/advanced",
       "sections": [
         "lesson",
         "vocab",

@@ -1,6 +1,6 @@
 # 初級教材（《粵語速成 初級教材》）處理說明
 
-來源：`sources/cantonese_course_book_1.pdf`（186 頁 Google Books 掃描件，不入庫）+ `audio-beginner/LessonNN_K.mp3`（每課四軌）。
+來源：`sources/cantonese_course_book_1.pdf`（186 頁 Google Books 掃描件，不入庫）+ `audio/beginner/LessonNN_K.mp3`（每課四軌）。
 錄音內容（由 ASR 判定）：第 1 軌 課文、第 2 軌 詞語；第 3／4 軌推測為語音練習與短語及句子練習，尚未接入點讀。
 
 每課結構：1 課文（耶魯 | 粵語 | 普通話 三欄，說話人標籤獨立成行）→ 2 詞語（編號 | 耶魯 | 廣東話 | 普通話 | English）→ 3 附加詞彙（3.x 詞語網格）→ 4 語音練習（4.x 表）→ 5 短語及句子練習（普通話說明 + 粵語例句（普通話））→ 6 情景說話練習（未收錄）。

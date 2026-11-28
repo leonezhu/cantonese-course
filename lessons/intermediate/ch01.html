@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>第1課 改善居住環境 — 粵語速成 中級</title>
+<style>
+:root{ --fs-xs:.8125rem; --fs-sm:.875rem; --fs-md:.9375rem; --fs-base:1rem; --fs-body:1.0625rem; --fs-lg:1.25rem; --fs-xl:1.5rem; --fs-2xl:2rem;
+  --ink:#2a2a2a; --ink-2:#5a5a5a; --ink-3:#8c8c8c; --paper:#fdfcfa; --panel:#f5f4f0; --line:#e4e2dc; --line-2:#c9c7c0;
+  --accent:#b23b2e; --accent-soft:#f8ebe8; --nav-h:2.85rem; }
+*{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 1rem); scroll-padding-bottom:calc(4.5rem + env(safe-area-inset-bottom,0px)); }
+body{ margin:0; padding-bottom:env(safe-area-inset-bottom,0px); font-family:"Noto Serif TC","Source Han Serif TC","PMingLiu","Songti TC",serif; font-size:var(--fs-body); line-height:1.7; color:var(--ink); background:var(--paper); overflow-wrap:break-word; }
+.container{ max-width:50rem; min-inline-size:0; margin:0 auto; padding:0 1.25rem 3rem; }
+h1{ font-size:var(--fs-2xl); font-weight:700; line-height:1.3; text-align:center; margin:2.5rem 0 .5rem; text-wrap:balance; }
+.subtitle{ margin:0 0 2rem; text-align:center; font-size:var(--fs-sm); color:var(--ink-3); }
+.nav{ position:sticky; top:0; z-index:100; display:flex; flex-wrap:wrap; gap:.25rem 1.5rem; margin:0 -1.25rem 1rem; padding:.65rem 1.25rem; background:rgba(253,252,250,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); font-size:var(--fs-sm); }
+.nav a{ color:var(--ink-2); text-decoration:none; }
+.nav a:hover{ color:var(--accent); }
+.section{ min-inline-size:0; margin:3rem 0; scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 1rem); }
+.section-title{ margin:0 0 .75rem; padding-bottom:.5rem; font-size:var(--fs-xl); font-weight:600; line-height:1.3; border-bottom:2px solid var(--line-2); text-wrap:balance; }
+h3{ margin:1.75rem 0 .5rem; font-size:var(--fs-base); font-weight:600; line-height:1.4; color:var(--ink-2); }
+
+audio[data-section]{ display:none; }
+
+.dialogue{ display:grid; grid-template-columns:minmax(0,1fr); gap:.875rem; min-inline-size:0; }
+.line-block{ min-inline-size:0; max-inline-size:100%; overflow-wrap:anywhere; margin:0; padding:.8rem 1rem .9rem 1.1rem; background:var(--panel); border-inline-start:3px solid transparent; border-radius:0 .5rem .5rem 0; transition:background-color .2s, border-color .2s; }
+.line-block.active{ background:var(--accent-soft); border-inline-start-color:var(--accent); }
+.text-heading{ margin:.75rem 0 -.25rem; }
+.line-head{ margin-bottom:.1rem; }
+.speaker{ font-size:var(--fs-base); font-weight:600; color:var(--accent); }
+.playable{ cursor:pointer; }
+.line-block:focus-visible, tr[data-audio]:focus-visible{ outline:2px solid var(--accent); outline-offset:-2px; }
+.cn{ min-inline-size:0; overflow-wrap:anywhere; margin:0; font-size:var(--fs-lg); line-height:1.75; }
+.cn ruby{ ruby-position:over; ruby-align:center; margin-inline:.04em; }
+.cn rt{ overflow-wrap:anywhere; font-size:.58em; font-family:inherit; font-weight:400; line-height:1.3; letter-spacing:0; color:var(--ink-2); }
+.md{ margin:.2rem 0 0; font-size:var(--fs-md); line-height:1.65; color:var(--ink-2); text-wrap:pretty; }
+.notes p{ margin:.5rem 0; }
+
+.table-wrap{ min-inline-size:0; max-width:100%; margin:0 0 1.5rem; border:1px solid var(--line); border-radius:.375rem; container-type:inline-size; }
+table{ width:100%; min-inline-size:0; border-collapse:separate; border-spacing:0; font-size:var(--fs-md); }
+th, td{ overflow-wrap:anywhere; padding:.45rem .8rem; line-height:1.5rem; text-align:start; vertical-align:top; border-bottom:1px solid var(--line); }
+thead th{ position:sticky; top:var(--nav-h); z-index:1; background:var(--panel); color:var(--ink-2); font-size:var(--fs-sm); font-weight:600; white-space:nowrap; border-bottom:1px solid var(--line-2); }
+tbody th{ font-size:var(--fs-base); font-weight:600; color:var(--ink); white-space:nowrap; }
+tbody tr:last-child > *{ border-bottom:0; }
+tbody tr:nth-child(even){ background:rgba(0,0,0,.02); }
+tbody tr:hover{ background:var(--accent-soft); }
+tbody tr.active{ background:var(--accent-soft); box-shadow:inset 3px 0 0 var(--accent); }
+tbody th.active, tbody td.active{ background:var(--accent-soft); }
+.jyutping{ color:var(--ink-2); font-size:var(--fs-sm); }
+.meaning{ color:var(--ink-2); }
+.tbl-2 col:nth-child(1){ width:40%; } .tbl-2 col:nth-child(2){ width:60%; }
+.tbl-3 col:nth-child(1){ width:30%; } .tbl-3 col:nth-child(2){ width:32%; } .tbl-3 col:nth-child(3){ width:38%; }
+.tbl-4 col:nth-child(1){ width:14%; } .tbl-4 col:nth-child(2){ width:30%; } .tbl-4 col:nth-child(3){ width:26%; } .tbl-4 col:nth-child(4){ width:30%; }
+@container (width < 30rem){
+  thead{ display:none; }
+  table, tbody, tr, th, td{ display:block; }
+  tr{ padding:.5rem .8rem; border-bottom:1px solid var(--line); }
+  tbody tr:last-child{ border-bottom:0; }
+  th, td{ padding:.1rem 0; border:0; }
+  tbody th{ font-size:var(--fs-body); white-space:normal; }
+  td.jyutping, td.meaning{ display:flex; gap:.6rem; }
+  td.jyutping::before, td.meaning::before{ content:var(--label, ""); flex:none; min-width:2.6rem; padding-top:.25rem; font-size:var(--fs-xs); font-weight:600; color:var(--ink-3); }
+  td:empty{ display:none; }
+}
+
+#global-stop{ position:fixed; right:calc(1.25rem + env(safe-area-inset-right,0px)); bottom:calc(1.25rem + env(safe-area-inset-bottom,0px)); display:flex; align-items:center; justify-content:center; min-width:2.75rem; min-height:2.75rem; aspect-ratio:1; padding:0; border:0; border-radius:50%; background:var(--accent); color:#fff; font-size:0; line-height:1; cursor:pointer; z-index:9999; box-shadow:0 .25rem .75rem rgba(0,0,0,.25); }
+#global-stop:hover{ background:#9a3025; }
+#global-stop svg{ width:1.15rem; height:1.15rem; fill:currentColor; pointer-events:none; }
+#global-stop .icon-play{ display:none; }
+#global-stop[data-state="paused"] .icon-pause{ display:none; }
+#global-stop[data-state="paused"] .icon-play{ display:block; }
+#global-locate{ position:fixed; right:calc(1.25rem + env(safe-area-inset-right,0px)); bottom:calc(4.75rem + env(safe-area-inset-bottom,0px)); display:none; align-items:center; justify-content:center; width:2.75rem; min-width:2.75rem; height:2.75rem; min-height:2.75rem; padding:0; border:1px solid var(--line-2); border-radius:50%; background:rgba(255,255,255,.96); color:var(--accent); font:inherit; font-size:0; cursor:pointer; z-index:9998; box-shadow:0 .25rem .75rem rgba(0,0,0,.18); }
+#global-locate::before{ content:"◎"; font-size:1.2rem; }
+#global-locate:hover{ border-color:var(--accent); }
+footer{ margin-top:4rem; padding:1.25rem 0; text-align:center; font-size:var(--fs-xs); color:var(--ink-3); }
+@media (max-width:40rem){
+  :root{ --nav-h:4.85rem; }
+  .nav{ position:fixed; top:env(safe-area-inset-top,0px); left:0; right:0; margin:0; padding:.65rem 1rem; gap:.25rem 1rem; }
+  .container{ padding-top:calc(var(--nav-h) + env(safe-area-inset-top,0px) + 1rem); }
+  #global-stop{ left:auto; right:calc(1rem + env(safe-area-inset-right,0px)); transform:none; bottom:calc(.75rem + env(safe-area-inset-bottom,0px)); width:2.75rem; min-width:2.75rem; height:2.75rem; min-height:2.75rem; border-radius:50%; font-size:0; }
+  .cn{ line-height:1.65; }
+  .cn ruby{ margin-inline:0; }
+  .cn rt{ font-size:.48em; letter-spacing:-.035em; }
+  #global-locate{ right:calc(1rem + env(safe-area-inset-right,0px)); bottom:calc(4.5rem + env(safe-area-inset-bottom,0px)); }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>第1課 改善居住環境</h1>
+<p class="subtitle">粵語速成 中級教材</p>
+<nav class="nav" aria-label="課文章節">
+  <a href="../../index.html">目錄</a>
+  <a href="#lesson">課文</a>
+  <a href="#vocab">生詞</a>
+  <a href="#difficult">難讀字詞</a>
+  <a href="#extra">附加詞彙</a>
+  <a href="#phonetic">語音練習</a>
+</nav>
+<section class="section" id="lesson">
+  <h2 class="section-title" id="lesson-title">1 課文</h2>
+  <audio data-section="lesson" preload="none" src="../../audio/intermediate/Lesson01_1.mp3"></audio>
+<div class="dialogue">
+  <article class="line-block" data-audio="lesson" data-start="11.55" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>陳志良兩夫婦<rt>chàhnjilèuhngléuhngfūfúh</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>大陸<rt>daaihluhk</rt></ruby><ruby>做<rt>jouh</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>幾年<rt>géinìhn</rt></ruby><ruby>嘢<rt>yéh</rt></ruby>，<ruby>今年<rt>gāmnìhn</rt></ruby><ruby>志良<rt>jilèuhng</rt></ruby><ruby>公司<rt>gūngsī</rt></ruby><ruby>調咗<rt>tìuhjó</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>返<rt>fáan</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby>，<ruby>佢<rt>kéuih</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>帶埋<rt>daaimàaih</rt></ruby><ruby>太太<rt>taaitáai</rt></ruby><ruby>美玲<rt>méihlìhng</rt></ruby><ruby>一齊<rt>yātchàih</rt></ruby><ruby>返嚟<rt>fāanlàih</rt></ruby><ruby>㗎<rt>ga</rt></ruby>。</p>
+    <p class="md" lang="zh">陈志良夫妇俩在大陆干了几年活，今年志良的公司把他调回香港，他就带着太太美玲一起回来了。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="26.12" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>返嚟<rt>fāanlàih</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>住<rt>jyuh</rt></ruby><ruby>邊度<rt>bīndouh</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>呢<rt>nē</rt></ruby>？<ruby>志良<rt>jilèuhng</rt></ruby><ruby>一家<rt>yātgā</rt></ruby><ruby>本來<rt>búnlòih</rt></ruby><ruby>住<rt>jyuh</rt></ruby><ruby>開<rt>hōi</rt></ruby><ruby>公共<rt>gūngguhng</rt></ruby><ruby>屋邨<rt>ūkchȳun</rt></ruby><ruby>嘅<rt>ge</rt></ruby>，<ruby>之後<rt>jīhauh</rt></ruby><ruby>搬<rt>būn</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>入居<rt>yahpgēui</rt></ruby><ruby>屋<rt>ūk</rt></ruby>。<ruby>佢<rt>kéuih</rt></ruby><ruby>哋<rt>deih</rt></ruby><ruby>而家<rt>yìhgā</rt></ruby><ruby>住<rt>jyuh</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>單位<rt>dāanwaih</rt></ruby><ruby>有<rt>yáuh</rt></ruby><ruby>六百<rt>luhkbaak</rt></ruby><ruby>幾尺<rt>géichek</rt></ruby>，<ruby>三房一廳<rt>sāamfòhngyāttēng</rt></ruby>，<ruby>喺<rt>hái</rt></ruby><ruby>香港<rt>hēunggóng</rt></ruby><ruby>嚟<rt>làih</rt></ruby><ruby>講<rt>góng</rt></ruby>，<ruby>都算<rt>dōusyun</rt></ruby><ruby>幾寬落<rt>géifūnlohk</rt></ruby><ruby>㗎<rt>ga</rt></ruby><ruby>嘅<rt>ge</rt></ruby>。</p>
+    <p class="md" lang="zh">回香港住哪儿好呢？志良一家本来一直住公屋，后来搬进了居屋。他们现在住的房子有六百多尺，三室一厅，在香港来说，也算相当宽敞了。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="43.00" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>但係<rt>daahnhaih</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>哋<rt>deih</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>想<rt>séung</rt></ruby><ruby>搬<rt>būn</rt></ruby><ruby>出去<rt>chēutheui</rt></ruby><ruby>另外<rt>lihngngoih</rt></ruby><ruby>自己<rt>jihgéi</rt></ruby><ruby>租<rt>jōu</rt></ruby><ruby>地方<rt>deihfōng</rt></ruby><ruby>住<rt>jyuh</rt></ruby>，<ruby>爸爸<rt>bàhbā</rt></ruby><ruby>有<rt>yáuh</rt></ruby><ruby>反對<rt>fáandeui</rt></ruby>，<ruby>但係<rt>daahnhaih</rt></ruby><ruby>媽媽<rt>màhmā</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>唔係<rt>mhaih</rt></ruby><ruby>幾<rt>géi</rt></ruby><ruby>捨得<rt>sédāk</rt></ruby>。</p>
+    <p class="md" lang="zh">不过他们很想搬出去另外租房住，爸爸没反对，只是妈妈有点舍不得。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="51.84" tabindex="0">
+    <div class="line-head"><span class="speaker">媽媽</span></div>
+    <p class="cn"><ruby>你哋<rt>néihdeih</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>多<rt>dō</rt></ruby><ruby>年<rt>nìhn</rt></ruby><ruby>冇<rt>móuh</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>屋企<rt>ūkkéi</rt></ruby>，<ruby>返<rt>fáan</rt></ruby><ruby>到<rt>dou</rt></ruby><ruby>嚟<rt>làih</rt></ruby><ruby>梗係<rt>gánghaih</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>爹哋<rt>dēdeih</rt></ruby><ruby>媽媽<rt>màhmā</rt></ruby><ruby>一齊<rt>yātchàih</rt></ruby><ruby>住<rt>jyuh</rt></ruby><ruby>㗎<rt>ga</rt></ruby><ruby>啦<rt>lā</rt></ruby>，<ruby>做乜<rt>jouhmāt</rt></ruby><ruby>自己<rt>jihgéi</rt></ruby><ruby>搬開<rt>būnhōi</rt></ruby><ruby>㗎<rt>ga</rt></ruby>？</p>
+    <p class="md" lang="zh">你们这么多年不在家，回来了当然要跟爸爸妈妈一起住啦，为什么要自己搬出去呢？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="62.42" tabindex="0">
+    <div class="line-head"><span class="speaker">志良</span></div>
+    <p class="cn"><ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>大陸<rt>daaihluhk</rt></ruby><ruby>住<rt>jyuh</rt></ruby><ruby>慣<rt>gwaan</rt></ruby><ruby>大<rt>daaih</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>地方<rt>deihfōng</rt></ruby>，<ruby>唔慣<rt>mgwaan</rt></ruby><ruby>住<rt>jyuh</rt></ruby><ruby>得<rt>dāk</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>逼狹<rt>bīkgihp</rt></ruby>。<ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>附近<rt>fuhgahn</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>私人<rt>sīyàhn</rt></ruby><ruby>屋苑<rt>ūkyún</rt></ruby><ruby>租層樓<rt>jōuchàhnglàuh</rt></ruby>，<ruby>噉<rt>gám</rt></ruby><ruby>媽咪<rt>māmìh</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>時時<rt>sìhsìh</rt></ruby><ruby>返嚟<rt>fāanlàih</rt></ruby><ruby>探<rt>taam</rt></ruby><ruby>你哋<rt>néihdeih</rt></ruby><ruby>同飲湯㗎<rt>tùhngyámtōngga</rt></ruby>！</p>
+    <p class="md" lang="zh">我们在大陆住惯了大房子，不习惯住得这么挤。我们在附近的私人屋苑租一层楼，妈妈可以随时回来看你们、一起喝汤啊！</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="75.17" tabindex="0">
+    <div class="line-head"><span class="speaker">老陳</span></div>
+    <p class="cn"><ruby>睇<rt>tái</rt></ruby><ruby>而家<rt>yìhgā</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>樓市<rt>làuhsíh</rt></ruby>，<ruby>仲有<rt>juhngyáuh</rt></ruby><ruby>得<rt>dāk</rt></ruby><ruby>升<rt>sīng</rt></ruby><ruby>呀<rt>ā</rt></ruby>，<ruby>不如<rt>bātyùh</rt></ruby><ruby>趁早供<rt>chanjóugūng</rt></ruby><ruby>返層啦<rt>fáanchàhnglā</rt></ruby>！</p>
+    <p class="md" lang="zh">看现在的楼市，还有上涨的空间，不如趁早点供一层楼吧！</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="80.68" tabindex="0">
+    <div class="line-head"><span class="speaker">志良</span></div>
+    <p class="cn"><ruby>你<rt>néih</rt></ruby><ruby>估<rt>gú</rt></ruby><ruby>話<rt>wah</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>易<rt>yih</rt></ruby><ruby>呀<rt>ā</rt></ruby>！<ruby>又<rt>yauh</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>一筆<rt>yātbāt</rt></ruby><ruby>首期<rt>sáukèih</rt></ruby>，<ruby>又<rt>yauh</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>俾<rt>béi</rt></ruby><ruby>律師<rt>leuhtsī</rt></ruby><ruby>費<rt>fai</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>經紀<rt>gīnggéi</rt></ruby><ruby>佣金<rt>yúnggām</rt></ruby>，<ruby>又<rt>yauh</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>裝修<rt>jōngsāu</rt></ruby>。<ruby>再<rt>joi</rt></ruby><ruby>講啦<rt>gónglā</rt></ruby>，<ruby>以後<rt>yíhhauh</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>唔知<rt>mjī</rt></ruby><ruby>會<rt>wuih</rt></ruby><ruby>唔會<rt>mwuih</rt></ruby><ruby>再<rt>joi</rt></ruby><ruby>返上<rt>fáanseuhng</rt></ruby><ruby>大陸<rt>daaihluhk</rt></ruby><ruby>做嘢<rt>jouhyéh</rt></ruby>，<ruby>都係<rt>dōuhaih</rt></ruby><ruby>租樓<rt>jōuláu</rt></ruby><ruby>住<rt>jyuh</rt></ruby><ruby>住<rt>jyuh</rt></ruby><ruby>先啦<rt>sīnlā</rt></ruby>。</p>
+    <p class="md" lang="zh">你以为有那么容易吗！先要一笔首期，又要付律师费和中介佣金，还要装修。再说，以后还不知道会不会再回大陆工作，还是先租房子住吧。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="96.77" tabindex="0">
+    <div class="line-head"><span class="speaker">老陳</span></div>
+    <p class="cn"><ruby>租樓<rt>jōuláu</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>俾<rt>béi</rt></ruby><ruby>經紀<rt>gīnggéi</rt></ruby><ruby>佣金<rt>yúnggām</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>嘛<rt>ma</rt></ruby>。<ruby>你哋<rt>néihdeih</rt></ruby><ruby>去<rt>heui</rt></ruby><ruby>地產<rt>deihcháan</rt></ruby><ruby>公司<rt>gūngsī</rt></ruby><ruby>問<rt>mahn</rt></ruby><ruby>吓<rt>há</rt></ruby><ruby>先<rt>sīn</rt></ruby>，<ruby>如果<rt>yùhgwó</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>裝修<rt>jōngsāu</rt></ruby>，<ruby>我<rt>ngóh</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>幫<rt>bōng</rt></ruby><ruby>你哋<rt>néihdeih</rt></ruby><ruby>嘅<rt>ge</rt></ruby>。</p>
+    <p class="md" lang="zh">租房也要付中介佣金的嘛。你们先去地产公司问问，如果要装修，我可以帮你们。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="106.74" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>第二<rt>daihyih</rt></ruby><ruby>日<rt>yaht</rt></ruby>，<ruby>志良<rt>jilèuhng</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>美玲<rt>méihlìhng</rt></ruby><ruby>入<rt>yahp</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>一間<rt>yāthàahn</rt></ruby><ruby>信譽<rt>seunyuh</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>地產<rt>deihcháan</rt></ruby><ruby>公司<rt>gūngsī</rt></ruby>，<ruby>有<rt>yáuh</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>經紀<rt>gīnggéi</rt></ruby><ruby>黃<rt>wòhng</rt></ruby><ruby>先生<rt>sīnsāang</rt></ruby><ruby>出嚟<rt>chēutlàih</rt></ruby><ruby>招呼<rt>jīufū</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>哋<rt>deih</rt></ruby>。</p>
+    <p class="md" lang="zh">第二天，志良和美玲走进一家信誉好的地产公司，有位经纪黄先生出来招呼他们。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="116.97" tabindex="0">
+    <div class="line-head"><span class="speaker">黃先生</span></div>
+    <p class="cn"><ruby>有<rt>yáuh</rt></ruby><ruby>乜<rt>māt</rt></ruby><ruby>嘢<rt>yéh</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>幫倒兩位<rt>bōngdóuléuhngwaih</rt></ruby><ruby>呢<rt>nē</rt></ruby>？<ruby>呢<rt>nē</rt></ruby><ruby>張<rt>jēung</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>咭片<rt>kāatpín</rt></ruby>。</p>
+    <p class="md" lang="zh">有什么可以帮到两位的呢？这是我们的名片。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="120.70" tabindex="0">
+    <div class="line-head"><span class="speaker">志良</span></div>
+    <p class="cn"><ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>想<rt>séung</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>呢個<rt>nēgo</rt></ruby><ruby>屋苑<rt>ūkyún</rt></ruby><ruby>租層樓<rt>jōuchàhnglàuh</rt></ruby>。</p>
+    <p class="md" lang="zh">我们想在这个屋苑租一套房。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="123.96" tabindex="0">
+    <div class="line-head"><span class="speaker">黃先生</span></div>
+    <p class="cn"><ruby>點稱呼<rt>dímchingfū</rt></ruby><ruby>先生<rt>sīnsāang</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>呢<rt>nē</rt></ruby>？</p>
+    <p class="md" lang="zh">先生怎么称呼？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="126.69" tabindex="0">
+    <div class="line-head"><span class="speaker">志良</span></div>
+    <p class="cn"><ruby>我姓陳<rt>ngóhsingchàhn</rt></ruby>。</p>
+    <p class="md" lang="zh">我姓陈。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="126.69" tabindex="0">
+    <div class="line-head"><span class="speaker">黃先生</span></div>
+    <p class="cn"><ruby>陳生<rt>chàhnsāang</rt></ruby><ruby>想<rt>séung</rt></ruby><ruby>租層<rt>jōuchàhng</rt></ruby><ruby>點樣<rt>dímyéung</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>樓<rt>làuh</rt></ruby><ruby>呢<rt>nē</rt></ruby>？</p>
+    <p class="md" lang="zh">陈先生想租什么样的房子呢？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="130.62" tabindex="0">
+    <div class="line-head"><span class="speaker">志良</span></div>
+    <p class="cn"><ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>想<rt>séung</rt></ruby><ruby>租個<rt>jōugo</rt></ruby><ruby>八九<rt>baatgáu</rt></ruby><ruby>百尺<rt>baakchek</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>單位<rt>dāanwaih</rt></ruby>，<ruby>要<rt>yiu</rt></ruby><ruby>開揚<rt>hōiyèuhng</rt></ruby><ruby>啲<rt>dī</rt></ruby>、<ruby>靜啲<rt>jihngdī</rt></ruby><ruby>嘅<rt>ge</rt></ruby>，<ruby>向南<rt>heungnàahm</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>最好<rt>jeuihóu</rt></ruby><ruby>啦<rt>lā</rt></ruby>。<ruby>睡房<rt>seuihfóng</rt></ruby><ruby>兩間<rt>léuhnghàahn</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>夠<rt>gau</rt></ruby><ruby>喇<rt>la</rt></ruby>，<ruby>廚房<rt>chỳuhfóng</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>沖涼房<rt>chūnglèuhngfòhng</rt></ruby><ruby>唔好<rt>mhóu</rt></ruby><ruby>太細<rt>taaisai</rt></ruby>。</p>
+    <p class="md" lang="zh">我们想租一套八九百尺的房子，要开阔些、安静些的，朝南就最好了。睡房两间就够了，厨房和浴室别太小。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="144.73" tabindex="0">
+    <div class="line-head"><span class="speaker">黃先生</span></div>
+    <p class="cn"><ruby>係<rt>haih</rt></ruby><ruby>呀<rt>ā</rt></ruby>，<ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>有<rt>yáuh</rt></ruby><ruby>業主<rt>yihpjýu</rt></ruby><ruby>放<rt>fong</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>幾個<rt>géigo</rt></ruby><ruby>盤<rt>pùhn</rt></ruby>，<ruby>好<rt>hóu</rt></ruby><ruby>啱<rt>ngāam</rt></ruby><ruby>陳生<rt>chàhnsāang</rt></ruby><ruby>你<rt>néih</rt></ruby>，<ruby>一陣間<rt>yātjahngāan</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>帶<rt>daai</rt></ruby><ruby>你<rt>néih</rt></ruby><ruby>睇<rt>tái</rt></ruby><ruby>吓<rt>há</rt></ruby>。<ruby>呢個<rt>nēgo</rt></ruby><ruby>屋苑<rt>ūkyún</rt></ruby><ruby>真係<rt>jānhaih</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>唔錯<rt>mcho</rt></ruby><ruby>㗎<rt>ga</rt></ruby>，<ruby>旺中帶靜<rt>wohngjūngdaaijihng</rt></ruby>，<ruby>交通<rt>gāautūng</rt></ruby><ruby>方便<rt>fōngbihn</rt></ruby>，<ruby>附近<rt>fuhgahn</rt></ruby><ruby>有<rt>yáuh</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>大<rt>daaih</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>百佳<rt>baakgāai</rt></ruby><ruby>同街市<rt>tùhnggāaisíh</rt></ruby>，<ruby>有油站<rt>yáuhyàuhjaahm</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>車房<rt>chēfòhng</rt></ruby>。<ruby>入便<rt>yahpbihn</rt></ruby><ruby>有<rt>yáuh</rt></ruby><ruby>停車場<rt>tìhngchēchèuhng</rt></ruby>，<ruby>有<rt>yáuh</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>大<rt>daaih</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>花園<rt>fāyùhn</rt></ruby>，<ruby>有住客會<rt>yáuhjyuhhaakwuih</rt></ruby><ruby>所<rt>só</rt></ruby>、<ruby>泳池<rt>wihngchìh</rt></ruby>、<ruby>網<rt>móhng</rt></ruby><ruby>球場<rt>kàuhchèuhng</rt></ruby>、<ruby>健身<rt>gihnsān</rt></ruby><ruby>室<rt>sāt</rt></ruby><ruby>等等<rt>dángdáng</rt></ruby>。<ruby>啲<rt>dī</rt></ruby><ruby>設施<rt>chitsī</rt></ruby><ruby>又<rt>yauh</rt></ruby><ruby>新<rt>sān</rt></ruby>，<ruby>升降機<rt>sīnggonggēi</rt></ruby><ruby>都係<rt>dōuhaih</rt></ruby><ruby>新<rt>sān</rt></ruby><ruby>整<rt>jíng</rt></ruby><ruby>嘅<rt>ge</rt></ruby>。</p>
+    <p class="md" lang="zh">是啊，我们有业主放了几个盘，很适合陈先生你，一会儿可以带你看看。这个屋苑真的很不错，闹中带静，交通便利，附近有一家很大的百佳超市和街市，还有加油站和修车房。里面有停车场，有个很大的花园，有住户会所、游泳池、网球场、健身房等等。设施都很新，电梯也是新装的。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="180.80" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>黃<rt>wòhng</rt></ruby><ruby>先生<rt>sīnsāang</rt></ruby><ruby>跟住<rt>gānjyuh</rt></ruby><ruby>打<rt>dá</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>幾個<rt>géigo</rt></ruby><ruby>電話<rt>dihnwá</rt></ruby>，<ruby>約<rt>yeuk</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>業主<rt>yihpjýu</rt></ruby>，<ruby>就<rt>jauh</rt></ruby><ruby>帶<rt>daai</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>哋<rt>deih</rt></ruby><ruby>去<rt>heui</rt></ruby><ruby>睇樓<rt>táiláu</rt></ruby>。<ruby>呢<rt>nē</rt></ruby><ruby>兩三<rt>léuhngsāam</rt></ruby><ruby>日<rt>yaht</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>哋<rt>deih</rt></ruby><ruby>一共<rt>yātguhng</rt></ruby><ruby>睇<rt>tái</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>十幾<rt>sahpgéi</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>單位<rt>dāanwaih</rt></ruby>，<ruby>卒之<rt>jēutjī</rt></ruby><ruby>搵到<rt>wándou</rt></ruby><ruby>一間<rt>yāthàahn</rt></ruby><ruby>相當<rt>sēungdōng</rt></ruby><ruby>合適<rt>hahpsīk</rt></ruby><ruby>嘅<rt>ge</rt></ruby>。<ruby>雖然<rt>sēuiyìhn</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>單位<rt>dāanwaih</rt></ruby><ruby>冇<rt>móuh</rt></ruby><ruby>裝修<rt>jōngsāu</rt></ruby>，<ruby>但係<rt>daahnhaih</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>乾淨<rt>gōnjihng</rt></ruby>，<ruby>有齊<rt>yáuhchàih</rt></ruby><ruby>成屋<rt>sìhngūk</rt></ruby><ruby>電器<rt>dihnhei</rt></ruby>，<ruby>廚房<rt>chỳuhfóng</rt></ruby><ruby>裏便<rt>léuihbihn</rt></ruby><ruby>雪櫃<rt>sutgwaih</rt></ruby>、<ruby>洗衣機<rt>sáiyīgēi</rt></ruby>、<ruby>煮食爐<rt>jýusihklòuh</rt></ruby><ruby>樣樣<rt>yeuhngyeuhng</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>有<rt>yáuh</rt></ruby>。<ruby>而且<rt>yìhché</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>單位<rt>dāanwaih</rt></ruby><ruby>向東南<rt>heungdūngnàahm</rt></ruby>，<ruby>望<rt>mohng</rt></ruby><ruby>到<rt>dou</rt></ruby><ruby>花園<rt>fāyùhn</rt></ruby><ruby>同泳池<rt>tùhngwihngchìh</rt></ruby>。<ruby>八<rt>baat</rt></ruby><ruby>百幾<rt>baakgéi</rt></ruby><ruby>尺<rt>chek</rt></ruby><ruby>一萬<rt>yātmaahn</rt></ruby><ruby>蚊<rt>mān</rt></ruby><ruby>租<rt>jōu</rt></ruby>，<ruby>管理<rt>gúnléih</rt></ruby><ruby>費<rt>fai</rt></ruby>、<ruby>差餉全包<rt>chāhéungchỳuhnbāau</rt></ruby>，<ruby>水電<rt>séuidihn</rt></ruby><ruby>另計<rt>lihnggai</rt></ruby>。<ruby>佢<rt>kéuih</rt></ruby><ruby>哋<rt>deih</rt></ruby><ruby>落<rt>lohk</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>訂<rt>dihng</rt></ruby>，<ruby>第二<rt>daihyih</rt></ruby><ruby>日<rt>yaht</rt></ruby>，<ruby>就<rt>jauh</rt></ruby><ruby>同個<rt>tùhnggo</rt></ruby><ruby>業主<rt>yihpjýu</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>地產<rt>deihcháan</rt></ruby><ruby>公司<rt>gūngsī</rt></ruby><ruby>簽咗<rt>chīmjó</rt></ruby><ruby>兩年<rt>léuhngnìhn</rt></ruby><ruby>租約<rt>jōuyeuk</rt></ruby>，<ruby>解決<rt>gáaikut</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>住<rt>jyuh</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>問題<rt>mahntàih</rt></ruby>。</p>
+    <p class="md" lang="zh">黄先生接着打了几个电话，约好业主，就带他们去看房。这两三天他们一共看了十几套房子，终于找到一套相当合适的。虽然房子没有装修，但很干净，全屋电器齐全，厨房里冰箱、洗衣机、炉灶样样都有。而且房子朝东南，能看到花园和游泳池。八百多尺月租一万，管理费、差饷全包，水电另算。他们交了订金，第二天就和业主、地产公司签了两年租约，解决了住的问题。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="225.50" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>志良美玲下<rt>jilèuhngméihlìhnghah</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>禮拜<rt>láihbaai</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>有<rt>yáuh</rt></ruby><ruby>新屋<rt>sānūk</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>鎖匙<rt>sósìh</rt></ruby><ruby>喇<rt>la</rt></ruby>，<ruby>所以<rt>sóyíh</rt></ruby><ruby>今晚<rt>gāmmáahn</rt></ruby><ruby>食<rt>sihk</rt></ruby><ruby>完飯<rt>yùhnfaahn</rt></ruby><ruby>之後<rt>jīhauh</rt></ruby>，<ruby>佢<rt>kéuih</rt></ruby><ruby>哋<rt>deih</rt></ruby><ruby>傾起<rt>kīnghéi</rt></ruby><ruby>點樣<rt>dímyéung</rt></ruby><ruby>裝修<rt>jōngsāu</rt></ruby><ruby>佈置<rt>bouji</rt></ruby><ruby>新居<rt>sāngēui</rt></ruby>。<ruby>禮拜日<rt>láihbaaiyaht</rt></ruby>，<ruby>佢<rt>kéuih</rt></ruby><ruby>哋<rt>deih</rt></ruby><ruby>打電話<rt>dádihnwá</rt></ruby><ruby>俾<rt>béi</rt></ruby><ruby>搬屋<rt>būnūk</rt></ruby><ruby>公司<rt>gūngsī</rt></ruby><ruby>嗌架車<rt>aaigachē</rt></ruby>，<ruby>又<rt>yauh</rt></ruby><ruby>請<rt>chíng</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>幾個<rt>géigo</rt></ruby><ruby>朋友<rt>pàhngyáuh</rt></ruby><ruby>幫手<rt>bōngsáu</rt></ruby>，<ruby>一日<rt>yātyaht</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>搬<rt>būn</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>晒<rt>saai</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>嘢<rt>yéh</rt></ruby>。<ruby>美玲<rt>méihlìhng</rt></ruby><ruby>仲<rt>juhng</rt></ruby><ruby>喺<rt>hái</rt></ruby><ruby>客廳<rt>haaktēng</rt></ruby><ruby>掛起<rt>gwahéi</rt></ruby><ruby>兩幅<rt>léuhngfūk</rt></ruby><ruby>風景<rt>fūnggíng</rt></ruby><ruby>畫<rt>waahk</rt></ruby>，<ruby>擺<rt>báai</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>兩盆盆栽<rt>léuhngpùhnpùhnjōi</rt></ruby>，<ruby>窗外便<rt>chēungngoihbihn</rt></ruby><ruby>又<rt>yauh</rt></ruby><ruby>望<rt>mohng</rt></ruby><ruby>到<rt>dou</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>花園<rt>fāyùhn</rt></ruby>，<ruby>個個<rt>gogo</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>話<rt>wah</rt></ruby><ruby>佢<rt>kéuih</rt></ruby><ruby>哋<rt>deih</rt></ruby><ruby>間<rt>hàahn</rt></ruby><ruby>新居<rt>sāngēui</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>靚<rt>leng</rt></ruby>，<ruby>好<rt>hóu</rt></ruby><ruby>舒服<rt>sȳufuhk</rt></ruby>。</p>
+    <p class="md" lang="zh">志良和美玲下个星期就能拿到新房子的钥匙了，所以今晚吃过饭，他们就聊起怎样装修布置新家。星期天，他们打电话给搬家公司叫了辆车，又请了几个朋友帮忙，一天就把东西全搬好了。美玲还在客厅挂起两幅风景画，摆了两盆盆栽，窗外又能看到花园，大家都说他们的新家很漂亮、很舒服。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="235.71" tabindex="0">
+    <div class="line-head"><span class="speaker">志良</span></div>
+    <p class="cn"><ruby>美玲<rt>méihlìhng</rt></ruby>，<ruby>你<rt>néih</rt></ruby><ruby>話<rt>wah</rt></ruby><ruby>嗰<rt>gó</rt></ruby><ruby>層樓<rt>chàhnglàuh</rt></ruby><ruby>使<rt>sí</rt></ruby><ruby>唔使<rt>msái</rt></ruby><ruby>裝修<rt>jōngsāu</rt></ruby><ruby>呀<rt>ā</rt></ruby>？</p>
+    <p class="md" lang="zh">美玲，你说那房子要不要装修啊？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="239.48" tabindex="0">
+    <div class="line-head"><span class="speaker">美玲</span></div>
+    <p class="cn"><ruby>當然<rt>dōngyìhn</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>啦<rt>lā</rt></ruby>！<ruby>雖然<rt>sēuiyìhn</rt></ruby><ruby>層樓係<rt>chàhnglàuhhaih</rt></ruby><ruby>租<rt>jōu</rt></ruby><ruby>嘅<rt>ge</rt></ruby>，<ruby>但係<rt>daahnhaih</rt></ruby><ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>想<rt>séung</rt></ruby><ruby>住<rt>jyuh</rt></ruby><ruby>得<rt>dāk</rt></ruby><ruby>舒舒服服<rt>sȳusȳufuhkfuhk</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>㗎<rt>ga</rt></ruby>，<ruby>而且<rt>yìhché</rt></ruby><ruby>爸爸<rt>bàhbā</rt></ruby><ruby>又<rt>yauh</rt></ruby><ruby>話<rt>wah</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>幫<rt>bōng</rt></ruby><ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>裝修<rt>jōngsāu</rt></ruby>。<ruby>你<rt>néih</rt></ruby><ruby>請<rt>chíng</rt></ruby><ruby>幾日<rt>géiyaht</rt></ruby><ruby>假<rt>gá</rt></ruby><ruby>幫<rt>bōng</rt></ruby><ruby>吓<rt>há</rt></ruby><ruby>佢<rt>kéuih</rt></ruby>，<ruby>我<rt>ngóh</rt></ruby><ruby>放<rt>fong</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>工<rt>gūng</rt></ruby><ruby>嚟<rt>làih</rt></ruby><ruby>埋<rt>màaih</rt></ruby><ruby>幫手<rt>bōngsáu</rt></ruby>，<ruby>大家<rt>daaihgā</rt></ruby><ruby>夾手夾腳<rt>gaapsáugaapgeuk</rt></ruby><ruby>做<rt>jouh</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>得<rt>dāk</rt></ruby><ruby>㗎<rt>ga</rt></ruby><ruby>喇<rt>la</rt></ruby>！</p>
+    <p class="md" lang="zh">当然要啦！虽然房子是租的，但我们也想住得舒舒服服的，而且爸爸也说可以帮我们装修。你请几天假帮帮他，我下了班也来帮忙，大家一起动手就行了！</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="257.76" tabindex="0">
+    <div class="line-head"><span class="speaker">志良</span></div>
+    <p class="cn"><ruby>都啱<rt>dōungāam</rt></ruby><ruby>嘅<rt>ge</rt></ruby>。<ruby>咁<rt>gam</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>牆點整<rt>chèuhngdímjíng</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>呢<rt>nē</rt></ruby>？</p>
+    <p class="md" lang="zh">也对。那墙面怎么弄好呢？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="261.67" tabindex="0">
+    <div class="line-head"><span class="speaker">美玲</span></div>
+    <p class="cn"><ruby>貼牆紙啦<rt>tipchèuhngjílā</rt></ruby>，<ruby>啲<rt>dī</rt></ruby><ruby>牆紙<rt>chèuhngjí</rt></ruby><ruby>靚過<rt>lenggwo</rt></ruby><ruby>髹灰水<rt>yāufūiséui</rt></ruby>，<ruby>最好<rt>jeuihóu</rt></ruby><ruby>天花板<rt>tīnfābáan</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>貼埋<rt>tipmàaih</rt></ruby>。<ruby>主人<rt>jýuyàhn</rt></ruby><ruby>房鋪地氈<rt>fòhngpōudeihjīn</rt></ruby>，<ruby>舒服<rt>sȳufuhk</rt></ruby><ruby>啲<rt>dī</rt></ruby>；<ruby>個廳<rt>gotēng</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>另外<rt>lihngngoih</rt></ruby><ruby>兩間睡房啲<rt>léuhnghàahnseuihfòhngdī</rt></ruby><ruby>木地板打吓蠟<rt>muhkdeihbáandáhálaahp</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>得<rt>dāk</rt></ruby><ruby>嘅<rt>ge</rt></ruby>。<ruby>大房改做書房<rt>daaihfòhnggóijouhsȳufòhng</rt></ruby>，<ruby>細<rt>sai</rt></ruby><ruby>嗰<rt>gó</rt></ruby><ruby>間<rt>hàahn</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>拆<rt>chaak</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>張牀<rt>jēungchòhng</rt></ruby>，<ruby>改<rt>gói</rt></ruby><ruby>做士多<rt>jouhsihdō</rt></ruby><ruby>房<rt>fòhng</rt></ruby>。<ruby>個廳<rt>gotēng</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>大<rt>daaih</rt></ruby>，<ruby>不如<rt>bātyùh</rt></ruby><ruby>間開<rt>hàahnhōi</rt></ruby><ruby>佢<rt>kéuih</rt></ruby>，<ruby>嗰<rt>gó</rt></ruby><ruby>便<rt>bihn</rt></ruby><ruby>做飯廳<rt>jouhfaahntēng</rt></ruby>，<ruby>呢便<rt>nēbihn</rt></ruby><ruby>做<rt>jouh</rt></ruby><ruby>客廳<rt>haaktēng</rt></ruby>。</p>
+    <p class="md" lang="zh">贴墙纸吧，墙纸比刷灰水好看，最好天花板也一起贴。主人房铺地毯，舒服一点；客厅和另外两间睡房的木地板打打蜡就行了。大房改做书房，小的那间可以拆掉床，改做储物间。客厅这么大，不如隔开，那边做饭厅，这边做客厅。</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="288.69" tabindex="0">
+    <div class="line-head"><span class="speaker">志良</span></div>
+    <p class="cn"><ruby>書房<rt>sȳufòhng</rt></ruby><ruby>裏便<rt>léuihbihn</rt></ruby><ruby>可以<rt>hóyíh</rt></ruby><ruby>擺<rt>báai</rt></ruby><ruby>兩<rt>léuhng</rt></ruby><ruby>張書枱<rt>jēungsȳutói</rt></ruby>，<ruby>兩<rt>léuhng</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>書櫃<rt>sȳugwaih</rt></ruby><ruby>或者<rt>waahkjé</rt></ruby><ruby>書架<rt>sȳuga</rt></ruby>。<ruby>主人<rt>jýuyàhn</rt></ruby><ruby>房<rt>fòhng</rt></ruby><ruby>已經<rt>yíhgīng</rt></ruby><ruby>有<rt>yáuh</rt></ruby><ruby>兩<rt>léuhng</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>大<rt>daaih</rt></ruby><ruby>衣櫃<rt>yīgwaih</rt></ruby>，<ruby>仲有<rt>juhngyáuh</rt></ruby><ruby>幾個<rt>géigo</rt></ruby><ruby>櫃桶<rt>gwaihtúng</rt></ruby>，<ruby>我<rt>ngóh</rt></ruby><ruby>諗<rt>nám</rt></ruby><ruby>夠<rt>gau</rt></ruby><ruby>擺<rt>báai</rt></ruby><ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>衫<rt>sāam</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>噃<rt>bo</rt></ruby>。<ruby>客廳<rt>haaktēng</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>要<rt>yiu</rt></ruby><ruby>擺張<rt>báaijēung</rt></ruby><ruby>梳化<rt>sōfá</rt></ruby><ruby>同<rt>tùhng</rt></ruby><ruby>放<rt>fong</rt></ruby><ruby>張茶几<rt>jēungchàhgēi</rt></ruby>。<ruby>飯廳<rt>faahntēng</rt></ruby><ruby>我<rt>ngóh</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>想<rt>séung</rt></ruby><ruby>擺張<rt>báaijēung</rt></ruby><ruby>圓<rt>yùhn</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>餐枱<rt>chāantói</rt></ruby>。<ruby>係<rt>haih</rt></ruby><ruby>嘞<rt>lāak</rt></ruby>，<ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>買<rt>máaih</rt></ruby><ruby>乜<rt>māt</rt></ruby><ruby>嘢<rt>yéh</rt></ruby><ruby>燈好<rt>dānghóu</rt></ruby><ruby>呀<rt>ā</rt></ruby>？</p>
+    <p class="md" lang="zh">书房里可以摆两张书桌，两个书柜或者书架。主人房已经有两个大衣柜，还有几个抽屉，我想够放我们的衣服了。客厅就要放一张沙发和一张茶几。饭厅我想摆一张圆餐桌。对了，我们买什么灯好呢？</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="313.60" tabindex="0">
+    <div class="line-head"><span class="speaker">美玲</span></div>
+    <p class="cn"><ruby>客廳<rt>haaktēng</rt></ruby><ruby>用射燈<rt>yuhngsehdāng</rt></ruby>，<ruby>飯廳用吊燈<rt>faahntēngyuhngdiudāng</rt></ruby>，<ruby>噉<rt>gám</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>夠<rt>gau</rt></ruby><ruby>晒光猛啦<rt>saaigwōngmáahnglā</rt></ruby>。<ruby>係<rt>haih</rt></ruby><ruby>嘞<rt>lāak</rt></ruby>，<ruby>唔好<rt>mhóu</rt></ruby><ruby>唔<rt>m</rt></ruby><ruby>記得<rt>geidāk</rt></ruby>，<ruby>我哋<rt>ngóhdeih</rt></ruby><ruby>仲要<rt>juhngyiu</rt></ruby><ruby>買窗簾噃<rt>máaihchēunglímbo</rt></ruby>……</p>
+    <p class="md" lang="zh">客厅用射灯，饭厅用吊灯，这样就够亮了。对了，别忘了，我们还要买窗帘呢……</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="324.32" tabindex="0">
+    <div class="line-head"><span class="speaker">旁白</span></div>
+    <p class="cn"><ruby>好在<rt>hóujoih</rt></ruby>，<ruby>志良<rt>jilèuhng</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>爸爸<rt>bàhbā</rt></ruby><ruby>係<rt>haih</rt></ruby><ruby>裝修<rt>jōngsāu</rt></ruby><ruby>師傅<rt>sīfuh</rt></ruby>，<ruby>有時<rt>yáuhsìh</rt></ruby><ruby>水喉<rt>séuihàuh</rt></ruby><ruby>或者<rt>waahkjé</rt></ruby><ruby>電掣<rt>dihnjai</rt></ruby><ruby>壞<rt>waaih</rt></ruby><ruby>咗<rt>jó</rt></ruby>，<ruby>佢<rt>kéuih</rt></ruby><ruby>三<rt>sāam</rt></ruby><ruby>兩<rt>léuhng</rt></ruby><ruby>下<rt>hah</rt></ruby><ruby>手腳<rt>sáugeuk</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>整<rt>jíng</rt></ruby><ruby>返<rt>fáan</rt></ruby><ruby>好<rt>hóu</rt></ruby>。<ruby>所以<rt>sóyíh</rt></ruby><ruby>志良<rt>jilèuhng</rt></ruby><ruby>呢<rt>nē</rt></ruby><ruby>間<rt>hàahn</rt></ruby><ruby>新屋<rt>sānūk</rt></ruby><ruby>唔使<rt>msái</rt></ruby><ruby>請人<rt>chéngyàhn</rt></ruby><ruby>裝修<rt>jōngsāu</rt></ruby>。<ruby>兩父子<rt>léuhngfuhjí</rt></ruby><ruby>帶齊<rt>daaichàih</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>鉗仔<rt>kìhmjái</rt></ruby>、<ruby>螺絲批<rt>lòhsīpāi</rt></ruby>、<ruby>鉗<rt>kìhm</rt></ruby>、<ruby>電鑽<rt>dihnjyun</rt></ruby>、<ruby>釘<rt>dīng</rt></ruby><ruby>等等<rt>dángdáng</rt></ruby><ruby>噃<rt>bo</rt></ruby>，<ruby>總共一<rt>júngguhngyāt</rt></ruby><ruby>個<rt>go</rt></ruby><ruby>禮拜<rt>láihbaai</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>搞掂<rt>gáaudihm</rt></ruby><ruby>晒啦<rt>saailā</rt></ruby>。<ruby>志良對<rt>jilèuhngdeui</rt></ruby><ruby>爸爸<rt>bàhbā</rt></ruby><ruby>話<rt>wah</rt></ruby>：<ruby>爸爸<rt>bàhbā</rt></ruby>，<ruby>你<rt>néih</rt></ruby><ruby>啲<rt>dī</rt></ruby><ruby>工夫<rt>gūngfū</rt></ruby><ruby>果然<rt>gwóyìhn</rt></ruby><ruby>好<rt>hóu</rt></ruby><ruby>呀<rt>ā</rt></ruby>！</p>
+    <p class="md" lang="zh">幸好志良的爸爸是装修师傅，有时水管或者电器坏了，他三两下就修好了。所以志良的新家不用请人装修。父子俩带齐了钳子、螺丝刀、电钻、钉子等等，总共一个星期就全搞定了。志良对爸爸说：爸爸，你的手艺果然好啊！</p>
+  </article>
+  <article class="line-block" data-audio="lesson" data-start="355.78" tabindex="0">
+    <div class="line-head"><span class="speaker">老陳</span></div>
+    <p class="cn"><ruby>唉<rt>āai</rt></ruby>！<ruby>我<rt>ngóh</rt></ruby><ruby>做<rt>jouh</rt></ruby><ruby>呢<rt>nē</rt></ruby><ruby>行<rt>hohng</rt></ruby><ruby>一路<rt>yātlouh</rt></ruby><ruby>做<rt>jouh</rt></ruby><ruby>咗<rt>jó</rt></ruby><ruby>幾十<rt>géisahp</rt></ruby><ruby>年<rt>nìhn</rt></ruby><ruby>呀<rt>ā</rt></ruby>，<ruby>有<rt>yáuh</rt></ruby><ruby>咩<rt>mē</rt></ruby><ruby>工程<rt>gūngchìhng</rt></ruby><ruby>未<rt>meih</rt></ruby><ruby>做<rt>jouh</rt></ruby><ruby>過<rt>gwo</rt></ruby><ruby>吖<rt>ā</rt></ruby>！<ruby>半山豪宅<rt>bunsāanhòuhjaahk</rt></ruby><ruby>做<rt>jouh</rt></ruby><ruby>過<rt>gwo</rt></ruby>，<ruby>板間房<rt>báanhàahnfòhng</rt></ruby><ruby>亦做<rt>yihkjouh</rt></ruby><ruby>過<rt>gwo</rt></ruby>。<ruby>講開又講<rt>gónghōiyauhgóng</rt></ruby><ruby>吖<rt>ā</rt></ruby>，<ruby>香港<rt>hēunggóng</rt></ruby><ruby>地<rt>deih</rt></ruby><ruby>真係<rt>jānhaih</rt></ruby><ruby>貧富懸殊<rt>pàhnfuyùhnsỳuh</rt></ruby><ruby>嘅<rt>ge</rt></ruby>。<ruby>有錢佬<rt>yáuhchínlóu</rt></ruby><ruby>嘅<rt>ge</rt></ruby><ruby>屋有二<rt>ūkyáuhyih</rt></ruby><ruby>三千<rt>sāamchīn</rt></ruby><ruby>尺<rt>chek</rt></ruby><ruby>咁<rt>gam</rt></ruby><ruby>大<rt>daaih</rt></ruby>，<ruby>連<rt>lìhn</rt></ruby><ruby>沖涼房<rt>chūnglèuhngfòhng</rt></ruby><ruby>都<rt>dōu</rt></ruby><ruby>鋪晒雲石<rt>pōusaaiwàhnsehk</rt></ruby>。<ruby>窮人<rt>kùhngyàhn</rt></ruby><ruby>就<rt>jauh</rt></ruby><ruby>成<rt>sìhng</rt></ruby><ruby>家人<rt>gāyàhn</rt></ruby><ruby>迫埋<rt>bīkmàaih</rt></ruby><ruby>一間<rt>yāthàahn</rt></ruby><ruby>細房<rt>saifòhng</rt></ruby>，<ruby>逼狹<rt>bīkgihp</rt></ruby><ruby>到<rt>dou</rt></ruby><ruby>不得了<rt>bātdāklíuh</rt></ruby>。</p>
+    <p class="md" lang="zh">唉！我干这行一干就是几十年，有什么工程没做过！半山的豪宅做过，板间房也做过。说起来，香港真是贫富悬殊。有钱人的房子有两三千尺那么大，连浴室都铺满云石。穷人却是一家几口挤在一间小房子里，挤得不得了。</p>
+  </article>
+</div>
+</section>
+<section class="section" id="vocab">
+  <h2 class="section-title" id="vocab-title">2.1 生詞</h2>
+  <audio data-section="vocab" preload="none" src="../../audio/intermediate/Lesson01_2.mp3"></audio>
+<div class="table-wrap" role="region" aria-labelledby="vocab">
+<table class="tbl-3">
+<colgroup><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th><th scope="col">釋義</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="vocab" data-start="9.04" tabindex="0"><th class="word" scope="row">居住環境</th><td class="jyutping" style='--label:"粵拼"'>gēuijyuhwàahngíng</td><td class="meaning" style='--label:"釋義"'>居住條件</td></tr>
+    <tr data-audio="vocab" data-start="14.17" tabindex="0"><th class="word" scope="row">屋邨</th><td class="jyutping" style='--label:"粵拼"'>ūkchȳun</td><td class="meaning" style='--label:"釋義"'>住宅小區，尤指政府公屋</td></tr>
+    <tr data-audio="vocab" data-start="22.65" tabindex="0"><th class="word" scope="row">屋苑</th><td class="jyutping" style='--label:"粵拼"'>ūkyún</td><td class="meaning" style='--label:"釋義"'>住宅小區，尤指私人樓宇</td></tr>
+    <tr data-audio="vocab" data-start="30.11" tabindex="0"><th class="word" scope="row">闊落</th><td class="jyutping" style='--label:"粵拼"'>futlohk</td><td class="meaning" style='--label:"釋義"'>寬敞</td></tr>
+    <tr data-audio="vocab" data-start="35.22" tabindex="0"><th class="word" scope="row">搬開</th><td class="jyutping" style='--label:"粵拼"'>būnhōi</td><td class="meaning" style='--label:"釋義"'>搬出去</td></tr>
+    <tr data-audio="vocab" data-start="40.70" tabindex="0"><th class="word" scope="row">逼狹</th><td class="jyutping" style='--label:"粵拼"'>bīkgihp</td><td class="meaning" style='--label:"釋義"'>狹小，擠</td></tr>
+    <tr data-audio="vocab" data-start="45.42" tabindex="0"><th class="word" scope="row">招呼</th><td class="jyutping" style='--label:"粵拼"'>jīufū</td><td class="meaning" style='--label:"釋義"'>招待，接待</td></tr>
+    <tr data-audio="vocab" data-start="50.26" tabindex="0"><th class="word" scope="row">咭片</th><td class="jyutping" style='--label:"粵拼"'>kāatpín</td><td class="meaning" style='--label:"釋義"'>名片</td></tr>
+    <tr data-audio="vocab" data-start="55.75" tabindex="0"><th class="word" scope="row">開揚</th><td class="jyutping" style='--label:"粵拼"'>hōiyèuhng</td><td class="meaning" style='--label:"釋義"'>視線無阻擋，敞亮</td></tr>
+    <tr data-audio="vocab" data-start="60.54" tabindex="0"><th class="word" scope="row">睡房</th><td class="jyutping" style='--label:"粵拼"'>seuihfóng</td><td class="meaning" style='--label:"釋義"'>臥室</td></tr>
+    <tr data-audio="vocab" data-start="65.85" tabindex="0"><th class="word" scope="row">沖涼房</th><td class="jyutping" style='--label:"粵拼"'>chūnglèuhngfòhng</td><td class="meaning" style='--label:"釋義"'>浴室</td></tr>
+    <tr data-audio="vocab" data-start="72.11" tabindex="0"><th class="word" scope="row">業主</th><td class="jyutping" style='--label:"粵拼"'>yihpjýu</td><td class="meaning" style='--label:"釋義"'>房主；房東</td></tr>
+    <tr data-audio="vocab" data-start="77.71" tabindex="0"><th class="word" scope="row">放盤</th><td class="jyutping" style='--label:"粵拼"'>fongpún</td><td class="meaning" style='--label:"釋義"'>把物業放到市場上出售或出租</td></tr>
+    <tr data-audio="vocab" data-start="84.33" tabindex="0"><th class="word" scope="row">油站</th><td class="jyutping" style='--label:"粵拼"'>yàuhjaahm</td><td class="meaning" style='--label:"釋義"'>加油站</td></tr>
+    <tr data-audio="vocab" data-start="90.02" tabindex="0"><th class="word" scope="row">車房</th><td class="jyutping" style='--label:"粵拼"'>chēfòhng</td><td class="meaning" style='--label:"釋義"'>汽車維修站</td></tr>
+    <tr data-audio="vocab" data-start="93.54" tabindex="0"><th class="word" scope="row">𨋢</th><td class="jyutping" style='--label:"粵拼"'></td><td class="meaning" style='--label:"釋義"'>升降機，電梯</td></tr>
+    <tr data-audio="vocab" data-start="101.35" tabindex="0"><th class="word" scope="row">跟住</th><td class="jyutping" style='--label:"粵拼"'>gānjyuh</td><td class="meaning" style='--label:"釋義"'>接着，然後</td></tr>
+    <tr data-audio="vocab" data-start="106.73" tabindex="0"><th class="word" scope="row">另計</th><td class="jyutping" style='--label:"粵拼"'>lihnggai</td><td class="meaning" style='--label:"釋義"'>另算</td></tr>
+    <tr data-audio="vocab" data-start="113.15" tabindex="0"><th class="word" scope="row">落訂</th><td class="jyutping" style='--label:"粵拼"'>lohkdehng</td><td class="meaning" style='--label:"釋義"'>付訂金</td></tr>
+    <tr data-audio="vocab" data-start="119.64" tabindex="0"><th class="word" scope="row">鎖匙</th><td class="jyutping" style='--label:"粵拼"'>sósìh</td><td class="meaning" style='--label:"釋義"'>鑰匙</td></tr>
+    <tr data-audio="vocab" data-start="124.74" tabindex="0"><th class="word" scope="row">夾手夾腳</th><td class="jyutping" style='--label:"粵拼"'>gaapsáugaapgeuk</td><td class="meaning" style='--label:"釋義"'>一起動手</td></tr>
+    <tr data-audio="vocab" data-start="128.08" tabindex="0"><th class="word" scope="row">埲</th><td class="jyutping" style='--label:"粵拼"'>bohng</td><td class="meaning" style='--label:"釋義"'>牆的量詞</td></tr>
+    <tr data-audio="vocab" data-start="133.50" tabindex="0"><th class="word" scope="row">貼</th><td class="jyutping" style='--label:"粵拼"'>tip</td><td class="meaning" style='--label:"釋義"'>貼</td></tr>
+    <tr data-audio="vocab" data-start="137.93" tabindex="0"><th class="word" scope="row">髹灰水</th><td class="jyutping" style='--label:"粵拼"'>yāufūiséui</td><td class="meaning" style='--label:"釋義"'>刷牆</td></tr>
+    <tr data-audio="vocab" data-start="143.69" tabindex="0"><th class="word" scope="row">髹</th><td class="jyutping" style='--label:"粵拼"'>yāu</td><td class="meaning" style='--label:"釋義"'>刷，塗</td></tr>
+    <tr data-audio="vocab" data-start="150.86" tabindex="0"><th class="word" scope="row">士多房</th><td class="jyutping" style='--label:"粵拼"'>sihdōfòhng</td><td class="meaning" style='--label:"釋義"'>儲物間</td></tr>
+    <tr data-audio="vocab" data-start="157.12" tabindex="0"><th class="word" scope="row">間開</th><td class="jyutping" style='--label:"粵拼"'>hàahnhōi</td><td class="meaning" style='--label:"釋義"'>隔開</td></tr>
+    <tr data-audio="vocab" data-start="162.83" tabindex="0"><th class="word" scope="row">光猛</th><td class="jyutping" style='--label:"粵拼"'>gwōngmáahng</td><td class="meaning" style='--label:"釋義"'>亮堂</td></tr>
+    <tr data-audio="vocab" data-start="168.43" tabindex="0"><th class="word" scope="row">講開又講</th><td class="jyutping" style='--label:"粵拼"'>gónghōiyauhgóng</td><td class="meaning" style='--label:"釋義"'>說起來</td></tr>
+    <tr data-audio="vocab" data-start="175.21" tabindex="0"><th class="word" scope="row">板間房</th><td class="jyutping" style='--label:"粵拼"'>báanhàahnfòhng</td><td class="meaning" style='--label:"釋義"'>房中房</td></tr>
+    <tr data-audio="vocab" data-start="181.93" tabindex="0"><th class="word" scope="row">搬屋</th><td class="jyutping" style='--label:"粵拼"'>būnūk</td><td class="meaning" style='--label:"釋義"'>搬家</td></tr>
+    <tr data-audio="vocab" data-start="190.71" tabindex="0"><th class="word" scope="row">幫手</th><td class="jyutping" style='--label:"粵拼"'>bōngsáu</td><td class="meaning" style='--label:"釋義"'>幫忙；幫忙的人</td></tr>
+    <tr data-audio="vocab" data-start="196.21" tabindex="0"><th class="word" scope="row">成竇人</th><td class="jyutping" style='--label:"粵拼"'>sìhngdauyàhn</td><td class="meaning" style='--label:"釋義"'>一家子（人）</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section class="section" id="difficult">
+  <h2 class="section-title" id="difficult-title">2.2 難讀字詞</h2>
+  <audio data-section="difficult" preload="none" src="../../audio/intermediate/Lesson01_3.mp3"></audio>
+<div class="table-wrap" role="region" aria-labelledby="difficult">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">字詞</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="difficult" data-start="5.64" tabindex="0"><th class="word" scope="row">稱呼</th><td class="jyutping" style='--label:"粵拼"'>chīngfū</td></tr>
+    <tr data-audio="difficult" data-start="11.88" tabindex="0"><th class="word" scope="row">百佳</th><td class="jyutping" style='--label:"粵拼"'>baakgāai</td></tr>
+    <tr data-audio="difficult" data-start="16.01" tabindex="0"><th class="word" scope="row">解決</th><td class="jyutping" style='--label:"粵拼"'>gáaikut</td></tr>
+    <tr data-audio="difficult" data-start="21.83" tabindex="0"><th class="word" scope="row">拆</th><td class="jyutping" style='--label:"粵拼"'>chaak</td></tr>
+    <tr data-audio="difficult" data-start="29.59" tabindex="0"><th class="word" scope="row">窗簾</th><td class="jyutping" style='--label:"粵拼"'>chēunglìhm</td></tr>
+    <tr data-audio="difficult" data-start="31.90" tabindex="0"><th class="word" scope="row">行</th><td class="jyutping" style='--label:"粵拼"'>hohng</td></tr>
+    <tr data-audio="difficult" data-start="38.85" tabindex="0"><th class="word" scope="row">豪華</th><td class="jyutping" style='--label:"粵拼"'>hòuhwàh</td></tr>
+    <tr data-audio="difficult" data-start="44.36" tabindex="0"><th class="word" scope="row">貧富懸殊</th><td class="jyutping" style='--label:"粵拼"'>pàhnfuyùhnsỳuh</td></tr>
+    <tr data-audio="difficult" data-start="48.15" tabindex="0"><th class="word" scope="row">窮人</th><td class="jyutping" style='--label:"粵拼"'>kùhngyàhn</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section class="section" id="extra">
+  <h2 class="section-title" id="extra-title">3 附加詞彙</h2>
+  <audio data-section="extra" preload="none" src="../../audio/intermediate/Lesson01_4.mp3"></audio>
+<h3 id="extra-1">3.1 家居與裝修</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-1">
+<table class="tbl-2">
+<colgroup><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="extra" data-start="6.90" tabindex="0"><th class="word" scope="row">地氈</th><td class="jyutping" style='--label:"粵拼"'>deihjīn</td></tr>
+    <tr data-audio="extra" data-start="10.64" tabindex="0"><th class="word" scope="row">階梯</th><td class="jyutping" style='--label:"粵拼"'>gāaitāi</td></tr>
+    <tr data-audio="extra" data-start="15.22" tabindex="0"><th class="word" scope="row">柚木地板</th><td class="jyutping" style='--label:"粵拼"'>yáumuhkdeihbáan</td></tr>
+    <tr data-audio="extra" data-start="17.74" tabindex="0"><th class="word" scope="row">雲石</th><td class="jyutping" style='--label:"粵拼"'>wàhnsehk</td></tr>
+    <tr data-audio="extra" data-start="19.95" tabindex="0"><th class="word" scope="row">天台</th><td class="jyutping" style='--label:"粵拼"'>tīntói</td></tr>
+    <tr data-audio="extra" data-start="22.35" tabindex="0"><th class="word" scope="row">露台</th><td class="jyutping" style='--label:"粵拼"'>louhtòih</td></tr>
+    <tr data-audio="extra" data-start="24.43" tabindex="0"><th class="word" scope="row">鋅盆</th><td class="jyutping" style='--label:"粵拼"'>sīngpún</td></tr>
+    <tr data-audio="extra" data-start="26.61" tabindex="0"><th class="word" scope="row">花灑</th><td class="jyutping" style='--label:"粵拼"'>fāsá</td></tr>
+    <tr data-audio="extra" data-start="28.81" tabindex="0"><th class="word" scope="row">浴缸</th><td class="jyutping" style='--label:"粵拼"'>yuhkgōng</td></tr>
+    <tr data-audio="extra" data-start="29.84" tabindex="0"><th class="word" scope="row">企缸</th><td class="jyutping" style='--label:"粵拼"'>kéihgōng</td></tr>
+    <tr data-audio="extra" data-start="31.13" tabindex="0"><th class="word" scope="row">水喉</th><td class="jyutping" style='--label:"粵拼"'>séuihàuh</td></tr>
+    <tr data-audio="extra" data-start="35.93" tabindex="0"><th class="word" scope="row">水龍頭</th><td class="jyutping" style='--label:"粵拼"'>séuilùhngtàuh</td></tr>
+    <tr data-audio="extra" data-start="38.39" tabindex="0"><th class="word" scope="row">水掣</th><td class="jyutping" style='--label:"粵拼"'>séuijai</td></tr>
+    <tr data-audio="extra" data-start="40.99" tabindex="0"><th class="word" scope="row">電掣</th><td class="jyutping" style='--label:"粵拼"'>dihnjai</td></tr>
+    <tr data-audio="extra" data-start="43.26" tabindex="0"><th class="word" scope="row">鋁窗</th><td class="jyutping" style='--label:"粵拼"'>léuihchēung</td></tr>
+    <tr data-audio="extra" data-start="45.55" tabindex="0"><th class="word" scope="row">鐵閘</th><td class="jyutping" style='--label:"粵拼"'>titjaahp</td></tr>
+    <tr data-audio="extra" data-start="47.75" tabindex="0"><th class="word" scope="row">玻璃</th><td class="jyutping" style='--label:"粵拼"'>bōlēi</td></tr>
+    <tr data-audio="extra" data-start="49.97" tabindex="0"><th class="word" scope="row">打通</th><td class="jyutping" style='--label:"粵拼"'>dátūng</td></tr>
+    <tr data-audio="extra" data-start="51.88" tabindex="0"><th class="word" scope="row">瀘水</th><td class="jyutping" style='--label:"粵拼"'>lòuhséui</td></tr>
+    <tr data-audio="extra" data-start="54.89" tabindex="0"><th class="word" scope="row">罅</th><td class="jyutping" style='--label:"粵拼"'>la</td></tr>
+    <tr data-audio="extra" data-start="56.98" tabindex="0"><th class="word" scope="row">窿</th><td class="jyutping" style='--label:"粵拼"'>lūng</td></tr>
+    <tr data-audio="extra" data-start="59.00" tabindex="0"><th class="word" scope="row">烏煙瘴氣</th><td class="jyutping" style='--label:"粵拼"'>wūyīnjeunghei</td></tr>
+    <tr data-audio="extra" data-start="61.72" tabindex="0"><th class="word" scope="row">執手尾</th><td class="jyutping" style='--label:"粵拼"'>jāpsáuméih</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="extra-2">3.2 傢俬與電器</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-2">
+<table class="tbl-3">
+<colgroup><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th><th scope="col">釋義</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="extra" data-start="72.51" tabindex="0"><th class="word" scope="row">梳化</th><td class="jyutping" style='--label:"粵拼"'>sōfá</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="74.70" tabindex="0"><th class="word" scope="row">茶几</th><td class="jyutping" style='--label:"粵拼"'>chàhgēi</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="76.90" tabindex="0"><th class="word" scope="row">餐枱</th><td class="jyutping" style='--label:"粵拼"'>chāantói</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="79.26" tabindex="0"><th class="word" scope="row">凳</th><td class="jyutping" style='--label:"粵拼"'>dang</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="80.92" tabindex="0"><th class="word" scope="row">挨拼椅</th><td class="jyutping" style='--label:"粵拼"'>āaipēngyí</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="83.72" tabindex="0"><th class="word" scope="row">挨拼凳</th><td class="jyutping" style='--label:"粵拼"'>óipingdang</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="92.19" tabindex="0"><th class="word" scope="row">吊櫃</th><td class="jyutping" style='--label:"粵拼"'>diugwaih</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="94.43" tabindex="0"><th class="word" scope="row">碌架牀</th><td class="jyutping" style='--label:"粵拼"'>lūkgáchòhng</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="96.87" tabindex="0"><th class="word" scope="row">梳妝枱</th><td class="jyutping" style='--label:"粵拼"'>sōjōngtói</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="99.86" tabindex="0"><th class="word" scope="row">牀頭櫃</th><td class="jyutping" style='--label:"粵拼"'>chòhngtàuhgwaih</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="102.78" tabindex="0"><th class="word" scope="row">櫃桶</th><td class="jyutping" style='--label:"粵拼"'>gwaihtúng</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="103.75" tabindex="0"><th class="word" scope="row">鉈</th><td class="jyutping" style='--label:"粵拼"'>sī</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="104.52" tabindex="0"><th class="word" scope="row">咕順</th><td class="jyutping" style='--label:"粵拼"'>gūseuhn</td><td class="meaning" style='--label:"釋義"'>靠墊</td></tr>
+    <tr data-audio="extra" data-start="105.39" tabindex="0"><th class="word" scope="row">鏡架</th><td class="jyutping" style='--label:"粵拼"'>genggá</td><td class="meaning" style='--label:"釋義"'>鏡框</td></tr>
+    <tr data-audio="extra" data-start="111.49" tabindex="0"><th class="word" scope="row">花樽</th><td class="jyutping" style='--label:"粵拼"'>fājēun</td><td class="meaning" style='--label:"釋義"'>花瓶</td></tr>
+    <tr data-audio="extra" data-start="114.04" tabindex="0"><th class="word" scope="row">座地燈</th><td class="jyutping" style='--label:"粵拼"'>johdeihdāng</td><td class="meaning" style='--label:"釋義"'>落地燈</td></tr>
+    <tr data-audio="extra" data-start="116.37" tabindex="0"><th class="word" scope="row">座枱燈</th><td class="jyutping" style='--label:"粵拼"'>johtóidāng</td><td class="meaning" style='--label:"釋義"'>枱燈</td></tr>
+    <tr data-audio="extra" data-start="119.11" tabindex="0"><th class="word" scope="row">雪櫃</th><td class="jyutping" style='--label:"粵拼"'>sutgwaih</td><td class="meaning" style='--label:"釋義"'>冰箱</td></tr>
+    <tr data-audio="extra" data-start="121.10" tabindex="0"><th class="word" scope="row">風筒</th><td class="jyutping" style='--label:"粵拼"'>fūngtúng</td><td class="meaning" style='--label:"釋義"'>電吹風</td></tr>
+    <tr data-audio="extra" data-start="123.55" tabindex="0"><th class="word" scope="row">風扇</th><td class="jyutping" style='--label:"粵拼"'>fūngsin</td><td class="meaning" style='--label:"釋義"'>電扇</td></tr>
+    <tr data-audio="extra" data-start="126.50" tabindex="0"><th class="word" scope="row">抽濕機</th><td class="jyutping" style='--label:"粵拼"'>chāusāpgēi</td><td class="meaning" style='--label:"釋義"'>除湿机</td></tr>
+    <tr data-audio="extra" data-start="128.35" tabindex="0"><th class="word" scope="row">吸塵機</th><td class="jyutping" style='--label:"粵拼"'>kāpchàhngēi</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="131.77" tabindex="0"><th class="word" scope="row">熱水爐</th><td class="jyutping" style='--label:"粵拼"'>yihtséuilòuh</td><td class="meaning" style='--label:"釋義"'>電熱水器</td></tr>
+    <tr data-audio="extra" data-start="134.22" tabindex="0"><th class="word" scope="row">抽氣扇</th><td class="jyutping" style='--label:"粵拼"'>chāuheisin</td><td class="meaning" style='--label:"釋義"'>排气扇</td></tr>
+    <tr data-audio="extra" data-start="137.09" tabindex="0"><th class="word" scope="row">電磁爐</th><td class="jyutping" style='--label:"粵拼"'>dihnchìhlòuh</td><td class="meaning" style='--label:"釋義"'>电磁炉</td></tr>
+    <tr data-audio="extra" data-start="139.58" tabindex="0"><th class="word" scope="row">微波爐</th><td class="jyutping" style='--label:"粵拼"'>mèihbōlòuh</td><td class="meaning" style='--label:"釋義"'>微波炉</td></tr>
+    <tr data-audio="extra" data-start="142.12" tabindex="0"><th class="word" scope="row">石油氣爐</th><td class="jyutping" style='--label:"粵拼"'>sehkyàuhheilòuh</td><td class="meaning" style='--label:"釋義"'>煤气炉</td></tr>
+    <tr data-audio="extra" data-start="144.74" tabindex="0"><th class="word" scope="row">煮食爐</th><td class="jyutping" style='--label:"粵拼"'>jýusihklòuh</td><td class="meaning" style='--label:"釋義"'>炉子</td></tr>
+    <tr data-audio="extra" data-start="147.18" tabindex="0"><th class="word" scope="row">拖板</th><td class="jyutping" style='--label:"粵拼"'>tōbáan</td><td class="meaning" style='--label:"釋義"'>接线板</td></tr>
+    <tr data-audio="extra" data-start="149.67" tabindex="0"><th class="word" scope="row">插座</th><td class="jyutping" style='--label:"粵拼"'>chaapjó</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="154.26" tabindex="0"><th class="word" scope="row">插頭</th><td class="jyutping" style='--label:"粵拼"'>chaaptáu</td><td class="meaning" style='--label:"釋義"'>插头</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="extra-3">3.3 工具及其使用</h3>
+<div class="table-wrap" role="region" aria-labelledby="extra-3">
+<table class="tbl-3">
+<colgroup><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">詞語</th><th scope="col">粵拼</th><th scope="col">釋義</th></tr>  </thead>
+  <tbody>
+    <tr data-audio="extra" data-start="166.80" tabindex="0"><th class="word" scope="row">鉗</th><td class="jyutping" style='--label:"粵拼"'>kìhm</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="168.95" tabindex="0"><th class="word" scope="row">刨</th><td class="jyutping" style='--label:"粵拼"'>pàauh</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="170.91" tabindex="0"><th class="word" scope="row">釘</th><td class="jyutping" style='--label:"粵拼"'>dīng</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="176.93" tabindex="0"><th class="word" scope="row">鑿</th><td class="jyutping" style='--label:"粵拼"'>johk</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="182.93" tabindex="0"><th class="word" scope="row">鋸</th><td class="jyutping" style='--label:"粵拼"'>geu</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="187.55" tabindex="0"><th class="word" scope="row">夾</th><td class="jyutping" style='--label:"粵拼"'>gaap</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="12.78" tabindex="0"><th class="word" scope="row">鑽</th><td class="jyutping" style='--label:"粵拼"'>jyun</td><td class="meaning" style='--label:"釋義"'></td></tr>
+    <tr data-audio="extra" data-start="199.50" tabindex="0"><th class="word" scope="row">刀</th><td class="jyutping" style='--label:"粵拼"'>dōu</td><td class="meaning" style='--label:"釋義"'>斲</td></tr>
+    <tr data-audio="extra" data-start="201.75" tabindex="0"><th class="word" scope="row">錘</th><td class="jyutping" style='--label:"粵拼"'>chèuih</td><td class="meaning" style='--label:"釋義"'>枕</td></tr>
+    <tr data-audio="extra" data-start="210.63" tabindex="0"><th class="word" scope="row">士巴拿</th><td class="jyutping" style='--label:"粵拼"'>sihbāná</td><td class="meaning" style='--label:"釋義"'>擰</td></tr>
+    <tr data-audio="extra" data-start="218.22" tabindex="0"><th class="word" scope="row">螺絲批</th><td class="jyutping" style='--label:"粵拼"'>lòhsīpāi</td><td class="meaning" style='--label:"釋義"'>擰</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<section class="section" id="phonetic">
+  <h2 class="section-title" id="phonetic-title">4 語音練習：粵普聲母相異字例</h2>
+  <audio data-section="phonetic" preload="none" src="../../audio/intermediate/Lesson01_5.mp3"></audio>
+<h3 id="phon-1">4.1 d — t（粵→普）</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-1">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="25.07" tabindex="0">貸</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="25.07">taai</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="25.37" tabindex="0">借貸</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="25.37">jetaai</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="26.73" tabindex="0">提</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="26.73">tàih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="27.19" tabindex="0">提防</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="27.19">tàihfòhng</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="29.46" tabindex="0">淡</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="29.46">táahm</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="29.73" tabindex="0">口淡淡</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="29.73">háudaahmdaahm</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="31.03" tabindex="0">禱</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="31.03">tóu</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="31.55" tabindex="0">禱告</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="31.55">tóugou</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="33.76" tabindex="0">斷</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="33.76">dyuhn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="34.05" tabindex="0">斷裂</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="34.05">týuhnliht</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="35.27" tabindex="0">盾</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="35.27">téuhn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="35.94" tabindex="0">矛盾</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="35.94">màauhtéuhn</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="38.08" tabindex="0">怠</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="38.08">tóih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="38.36" tabindex="0">怠慢</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="38.36">tóihmaahn</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="39.87" tabindex="0">殆</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="39.87">tóih</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="40.36" tabindex="0">危殆</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="40.36">ngàihtóih</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="42.34" tabindex="0">肚</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="42.34">tóuh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="44.20" tabindex="0">肚餓</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="44.20">tóuhngoh</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="48.21" tabindex="0">舵</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="48.21">tòh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="48.21" tabindex="0">舵手</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="48.21">tòhsáu</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phon-2">4.2 t — d（普→粵）</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-2">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="54.25" tabindex="0">踏</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="54.25">daahp</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="55.65" tabindex="0">踏腳石</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="55.65">daahpgeuksehk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="58.15" tabindex="0">特</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="58.15">dahk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="59.50" tabindex="0">特殊</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="59.50">dahksỳuh</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="61.60" tabindex="0">凸</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="61.60">daht</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="63.05" tabindex="0">凹凸</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="63.05">nāpdaht</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="66.88" tabindex="0">突</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="66.88">daht</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="66.88" tabindex="0">突襲</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="66.88">dahtjaahp</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="69.46" tabindex="0">彈</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="69.46">tàahn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="71.22" tabindex="0">彈性</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="71.22">daahnsing</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phon-3">4.3 p — b（粵→普）</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-3">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="74.64" tabindex="0">葩</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="74.64">bā</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="75.16" tabindex="0">奇葩</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="75.16">kèihbā</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="80.36" tabindex="0">品</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="80.36">bán</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="81.58" tabindex="0">食品</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="81.58">sihkbán</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="83.82" tabindex="0">坡</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="83.82">bō</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="85.74" tabindex="0">山坡</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="85.74">sāanbō</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="88.34" tabindex="0">僕</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="88.34">buhk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="89.83" tabindex="0">公僕</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="89.83">gūngbuhk</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="92.34" tabindex="0">瀑</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="92.34">buhk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="94.15" tabindex="0">瀑布</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="94.15">buhkbou</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="96.58" tabindex="0">胖</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="96.58">buhn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="98.21" tabindex="0">肥胖</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="98.21">fèihbuhn</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="100.91" tabindex="0">叛</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="100.91">buhn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="101.20" tabindex="0">背叛</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="101.20">buibuhn</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="105.37" tabindex="0">乒</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="105.37">bīng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="105.56" tabindex="0">乒乓波</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="105.56">bīngbāmbō</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="109.89" tabindex="0">畔</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="109.89">buhn</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="110.16" tabindex="0">湖畔</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="110.16">wùhbuhn</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phon-4">4.4 b — p（普→粵）</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-4">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="114.02" tabindex="0">瀕</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="114.02">bān</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="114.58" tabindex="0">瀕臨</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="114.58">pàhnlàhm</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="118.24" tabindex="0">鄙</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="118.24">péi</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="118.61" tabindex="0">卑鄙</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="118.61">bēipéi</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="124.00" tabindex="0">抱</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="124.00">póuh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="125.54" tabindex="0">擁抱</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="125.54">yúngpóuh</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="127.81" tabindex="0">蚌</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="127.81">póhng</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="128.10" tabindex="0">鷸蚌相爭</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="128.10">wahtpóhngsēungjāng</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="132.73" tabindex="0">遍</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="132.73">pin</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="133.25" tabindex="0">普遍</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="133.25">póupin</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="136.85" tabindex="0">豹</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="136.85">paau</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="137.27" tabindex="0">花豹</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="137.27">fāpaau</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="143.39" tabindex="0">刨</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="143.39">pàauh</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="143.39" tabindex="0">鬚刨</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="143.39">sōupáau</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="147.84" tabindex="0">撥</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="147.84">buht</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="148.55" tabindex="0">撥扇</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="148.55">buhtsin</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phon-5">4.5 m — b（粵→普）</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-5">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="154.18" tabindex="0">秘</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="154.18">bei</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="154.54" tabindex="0">秘撈</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="154.54">beilòuh</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="155.42" tabindex="0">泌</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="155.42">bei</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="157.35" tabindex="0">內分泌</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="157.35">noihfānbei</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h3 id="phon-6">4.6 b — m（普→粵）</h3>
+<div class="table-wrap" role="region" aria-labelledby="phon-6">
+<table class="tbl-4">
+<colgroup><col><col><col><col></colgroup>
+  <thead>  <tr><th scope="col">字</th><th scope="col">粵拼</th><th scope="col">詞例</th><th scope="col">粵拼</th></tr>  </thead>
+  <tbody>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="164.51" tabindex="0">擘</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="164.51">maak</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="164.77" tabindex="0">擘大口得個窿</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="164.77">maakdaaih háudāk go lūng</td></tr>
+    <tr><th class="word" scope="row" data-audio="phonetic" data-start="170.10" tabindex="0">剝</th><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="170.10">mōk</td><td class="word" style='--label:"詞例"' data-audio="phonetic" data-start="170.37" tabindex="0">剝皮</td><td class="jyutping" style='--label:"粵拼"' data-audio="phonetic" data-start="170.37">mōkpèih</td></tr>
+  </tbody>
+</table>
+</div>
+</section>
+<footer>粵語速成 中級教材 · 第1課 · Generated by LeoneZhu</footer>
+</div>
+<button id="global-stop" type="button" title="繼續播放" aria-label="繼續播放" data-state="paused">
+  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5h4v14H7zM14 5h4v14h-4z"/></svg>
+  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z"/></svg>
+</button>
+<button id="global-locate" type="button" title="定位到當前播放" aria-label="定位到當前播放"></button>
+<script>(function(){
+try{var m=location.pathname.match(/lessons\/[^\/]+\/ch\d\d\.html/);if(m){localStorage.setItem('visited:'+m[0],'1');localStorage.setItem('last-lesson',m[0])}}catch(e){}
+var audios={},list=[];
+Array.prototype.forEach.call(document.querySelectorAll('audio[data-section]'),function(a){audios[a.getAttribute('data-section')]=a;list.push(a)});
+var btn=document.getElementById('global-stop'),locateBtn=document.getElementById('global-locate'),playingSection=null,lastAudio=null,lastTarget=null;
+function updateBtn(){var playing=list.filter(function(a){return !a.paused}),any=playing.length>0;if(any){lastAudio=playing[0]}playingSection=any?playing[0].getAttribute('data-section'):null;btn.setAttribute('data-state',any?'playing':'paused');btn.setAttribute('aria-label',any?'暫停':'繼續播放');btn.title=any?'暫停':'繼續播放';updateLocate()}
+document.addEventListener('play',function(e){if(e.target&&e.target.tagName==='AUDIO'){list.forEach(function(a){if(a!==e.target){a.pause()}})}},true);
+list.forEach(function(a){a.addEventListener('play',updateBtn);a.addEventListener('pause',updateBtn);a.addEventListener('ended',function(){var next=list[list.indexOf(a)+1];if(next){lastAudio=next;next.currentTime=0;next.play().catch(function(){})}updateBtn()})});
+btn.addEventListener('click',function(){var playing=list.filter(function(a){return !a.paused});if(playing.length){playing.forEach(function(a){a.pause()})}else if(lastAudio){lastAudio.play().catch(function(){})}});
+function seek(a,t){
+  var go=function(){if(a.seekable.length&&a.seekable.end(a.seekable.length-1)>=t){a.currentTime=t;a.play();return}var p=a.play();if(p&&p.catch){p.catch(function(){})}setTimeout(go,150)};
+  if(a.readyState>=1){go()}else{a.addEventListener('loadedmetadata',go,{once:true});a.load()}}
+var targets=Array.prototype.slice.call(document.querySelectorAll('[data-start][data-audio]'));
+var nav=document.querySelector('.nav');
+if(nav){var syncNav=function(){document.documentElement.style.setProperty('--nav-h',nav.offsetHeight+'px')};if(window.ResizeObserver){new ResizeObserver(syncNav).observe(nav)}window.addEventListener('resize',syncNav);syncNav()}
+var lastUserScroll=0;
+['wheel','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){lastUserScroll=Date.now()},{passive:true})});
+function reveal(el,force){if(!el||(!force&&Date.now()-lastUserScroll<2000)){return}var r=el.getBoundingClientRect(),top=Math.max(80,innerHeight*0.18),bottom=innerHeight*0.82;if(force||r.top<top||r.bottom>bottom){el.scrollIntoView({behavior:(document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'center'})}}
+function updateLocate(){var el=currents[playingSection]||item;if(!playingSection||!el){locateBtn.style.display='none';return}var r=el.getBoundingClientRect(),top=(nav?nav.getBoundingClientRect().bottom:0)+8,bottom=innerHeight-88;locateBtn.style.display=(r.bottom>top&&r.top<bottom)?'none':'flex'}
+window.addEventListener('scroll',updateLocate,{passive:true});window.addEventListener('resize',updateLocate);
+targets.forEach(function(el){var a=audios[el.getAttribute('data-audio')],t=parseFloat(el.getAttribute('data-start'));if(!a||isNaN(t)){return}
+  el.classList.add('playable');
+  el.addEventListener('click',function(){lastTarget=el;lastAudio=a;seek(a,t)});
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();lastTarget=el;lastAudio=a;seek(a,t)}else if(e.key===' '){e.preventDefault();el._spaceDown=true}});
+  el.addEventListener('keyup',function(e){if(e.key===' '){e.preventDefault();if(!el._spaceDown){return}el._spaceDown=false;if(!a.paused){a.pause()}else if(lastTarget===el&&lastAudio===a&&a.currentTime>0){a.play().catch(function(){})}else{lastTarget=el;lastAudio=a;seek(a,t)}}});
+});
+var currents={};
+Object.keys(audios).filter(function(k){return k.indexOf('lesson')===0}).forEach(function(key){var lesson=audios[key];
+  var blocks=targets.filter(function(el){return el.getAttribute('data-audio')===key}),current=null;
+  function highlight(){var t=lesson.currentTime,act=null;if(!lesson.paused&&!lesson.ended){for(var i=blocks.length-1;i>=0;i--){if(t>=parseFloat(blocks[i].getAttribute('data-start'))-0.05){act=blocks[i];break}}}
+    if(act!==current&&(act||lesson.ended)){if(current){current.classList.remove('active')}current=act;currents[key]=current;if(current){current.classList.add('active');reveal(current)}updateLocate()}}
+  lesson.addEventListener('timeupdate',highlight);lesson.addEventListener('seeked',highlight);lesson.addEventListener('pause',highlight);lesson.addEventListener('ended',highlight);
+});
+var items=targets.filter(function(el){return el.tagName!=='ARTICLE'}),item=null;
+function highlightItem(){var act=null,tt=-Infinity;list.forEach(function(a){if(!a.paused){var t=a.currentTime;items.forEach(function(el){var s=parseFloat(el.getAttribute('data-start'));if(el.getAttribute('data-audio')===a.getAttribute('data-section')&&t>=s-0.05&&s>tt){act=el;tt=s}})}});
+  if(act&&act!==item){if(item){item.classList.remove('active')}item=act;item.classList.add('active');reveal(item);updateLocate()}}
+list.forEach(function(a){a.addEventListener('timeupdate',highlightItem);a.addEventListener('seeked',highlightItem);a.addEventListener('pause',highlightItem);a.addEventListener('ended',highlightItem)});
+locateBtn.addEventListener('click',function(){var el=currents[playingSection]||item;if(el){reveal(el,true)}else if(playingSection){var sec=document.getElementById(playingSection);if(sec){sec.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}});
+updateBtn()})();</script>
+</body>
+</html>

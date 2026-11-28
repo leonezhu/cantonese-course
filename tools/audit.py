@@ -26,6 +26,7 @@ def duration(path):
 def audit(path, course):
     n = int(re.search(r"ch(\d\d)\.html", path).group(1))
     level, label, audio_dir = course["level"], course["label"], course["audio_dir"]
+    root = "../" * (course["out_dir"].count("/") + 1)
     s = open(path, encoding="utf-8").read()
     errs, warns = [], []
     body = s[s.index("<body>"):]
@@ -44,7 +45,7 @@ def audit(path, course):
     titles = {**DEFAULT_TITLES, **course.get("section_titles", {})}
     m = re.search(r'<nav class="nav"[^>]*>(.*?)</nav>', s, re.S)
     present = re.findall(r'<section class="section" id="([a-z0-9]+)">', s)
-    if not m or re.findall(r'href="([^"]+)"', m.group(1)) != ["../index.html"] + [f"#{k}" for k in present]:
+    if not m or re.findall(r'href="([^"]+)"', m.group(1)) != [f"{root}index.html"] + [f"#{k}" for k in present]:
         errs.append("nav")
     if present != [k for k in course.get("sections", DEFAULT_SECTIONS) if k in present]:
         errs.append("section order")
@@ -71,7 +72,7 @@ def audit(path, course):
         for akey, idx in audio_index.items():
             if akey == key or (akey.startswith("lesson") and key == "lesson"):
                 expected_audio += 1
-                if not re.search(rf'<audio data-section="{akey}" preload="none" src="\.\./{re.escape(audio_dir)}/Lesson{n:02d}_{idx}\.mp3"></audio>', sec):
+                if not re.search(rf'<audio data-section="{akey}" preload="none" src="{re.escape(root)}{re.escape(audio_dir)}/Lesson{n:02d}_{idx}\.mp3"></audio>', sec):
                     errs.append(f"audio {akey} in section {key}")
     if s.count("<audio data-section=") != expected_audio:
         errs.append(f"hidden audio count {s.count('<audio data-section=')} != {expected_audio}")
